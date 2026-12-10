@@ -20,9 +20,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.8 var(--font
 <style>
 #bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(1200px 700px at 80% -10%,var(--bg2),var(--bg))}
 #bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:fl 24s ease-in-out infinite alternate}
-#bg i:nth-child(1){width:46vmax;height:46vmax;background:var(--pink);top:-14vmax;left:-10vmax;opacity:.28}
-#bg i:nth-child(2){width:40vmax;height:40vmax;background:var(--teal);bottom:-14vmax;right:-8vmax;opacity:.25;animation-duration:30s}
-#bg i:nth-child(3){width:30vmax;height:30vmax;background:var(--amber);top:35%;left:40%;opacity:.14;animation-duration:36s}
+#bg i:nth-child(1){transition:background 1.4s;width:46vmax;height:46vmax;background:var(--b1,var(--pink));top:-14vmax;left:-10vmax;opacity:.28}
+#bg i:nth-child(2){transition:background 1.4s;width:40vmax;height:40vmax;background:var(--b2,var(--teal));bottom:-14vmax;right:-8vmax;opacity:.25;animation-duration:30s}
+#bg i:nth-child(3){transition:background 1.4s;width:30vmax;height:30vmax;background:var(--b3,var(--amber));top:35%;left:40%;opacity:.14;animation-duration:36s}
 @keyframes fl{to{transform:translate(8vmax,6vmax) scale(1.15)}}
 #app{position:relative;z-index:1;height:100%;display:grid;grid-template-columns:300px 1fr}
 #side{margin:14px;border-radius:24px;background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
@@ -90,6 +90,45 @@ svg text{fill:var(--ink);font-family:var(--font)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font:700 15px var(--font);padding:6px 14px;border-radius:99px;border:1px solid var(--gb);background:var(--glass2);color:var(--ink);cursor:pointer;direction:ltr;transition:transform .15s,background .2s}
 .chip:hover{transform:translateY(-2px)}.chip.on{background:var(--mc);color:#fff;border-color:transparent}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .12em;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.fr>span{padding:0 .18em}.fr>span:first-child{border-bottom:.09em solid currentColor}
+.mx{display:inline-flex;align-items:center;gap:.08em;direction:ltr;unicode-bidi:isolate;vertical-align:middle}
+.rep{text-decoration:overline;text-decoration-thickness:.09em}
+.eq{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;font-size:28px;font-weight:800;margin:12px 0}
+.eqi{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;vertical-align:middle}
+.eqi small,.cvt small{color:var(--mc);font-weight:700;font-size:13px}
+.eqs{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.cvt{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:16px;background:var(--glass2);border:1px solid var(--gb);font-size:22px;font-weight:800}
+.hint{margin:6px 0 0;color:var(--mute);font-size:13px}
+.grps{display:flex;flex-wrap:wrap;gap:12px;direction:ltr;justify-content:center;margin:12px 0}
+.gp{display:grid;gap:4px;padding:6px;border-radius:14px;background:color-mix(in srgb,var(--mc),transparent 82%);border:2px solid var(--mc)}
+.gp.part{border-style:dashed;background:transparent}
+.gp span{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:var(--cell);font-weight:800;border:1px solid var(--gb)}
+.gp span.e{background:transparent;border-style:dashed}
+.mrow{display:flex;gap:6px;align-items:center;direction:ltr;margin:6px 0}
+.mrow>b{min-width:34px;color:var(--mc)}
+.mrow span{min-width:40px;padding:5px 8px;border-radius:10px;background:var(--cell);border:1px solid var(--gb);text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.mrow span.h{background:none;border:0;min-width:0;color:var(--mute)}
+.mrow span.L{background:var(--mc);color:#fff;transform:scale(1.12);box-shadow:0 6px 16px color-mix(in srgb,var(--mc),transparent 60%)}
+.hb{display:grid;grid-template-columns:60px 1fr 70px;gap:10px;align-items:center;margin:6px 0;direction:ltr;font-size:20px;font-weight:800}
+.hb i{display:block;height:26px;border-radius:10px;background:linear-gradient(90deg,var(--mc),color-mix(in srgb,var(--mc),#fff 35%));transition:width .5s}
+.hb small{color:var(--mute);font-size:13px}
+.stk{display:flex;height:40px;border-radius:12px;overflow:hidden;margin:10px 0;direction:ltr}
+.stk i{display:grid;place-items:center;color:#fff;font-weight:800;font-style:normal;font-size:13px;min-width:0;overflow:hidden;transition:flex .4s}
+.calc{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:12px 0;font-size:26px;font-weight:800}
+.calc>span:first-child{padding:8px 16px;border-radius:12px;background:#b9d36b;color:#18210a;letter-spacing:.06em;font-family:ui-monospace,Consolas,monospace}
+.calc .arr{color:var(--mute)}
+.tbl{border-collapse:separate;border-spacing:0 6px;width:100%;max-width:520px;margin:auto;text-align:center}
+.tbl th{font-size:13px;color:var(--mute);font-weight:600;padding:4px}
+.tbl td{background:var(--glass2);padding:8px;font-size:20px;font-weight:700}
+.tbl tr td:first-child{border-radius:0 12px 12px 0}.tbl tr td:last-child{border-radius:12px 0 0 12px}
+[dir=ltr] .tbl tr td:first-child{border-radius:12px 0 0 12px}[dir=ltr] .tbl tr td:last-child{border-radius:0 12px 12px 0}
+.tbl tbody tr{cursor:pointer}.tbl tbody tr:hover td{background:color-mix(in srgb,var(--mc),transparent 80%)}
+.qq{flex:1 1 220px}
+.fin{display:inline-flex;flex-wrap:wrap;gap:10px;align-items:center;direction:ltr}
+#nav h4 .cd{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:7px;vertical-align:middle}
+#nav .soon{display:flex;gap:10px;align-items:center;padding:7px 10px;margin:2px 0;border-radius:14px;color:var(--mute);font-size:14px;border:1px dashed var(--gb);opacity:.85}
+#nav .soon .ic{opacity:.6}
 @media (max-width:860px){
  #app{grid-template-columns:1fr}
  #side{position:fixed;inset:10px 10px 10px 10px;z-index:20;transform:translateX(110%);transition:transform .3s;background:var(--bg2)}
@@ -175,17 +214,19 @@ const box=(w,h,d,col,op)=>{const g=new THREE.BoxGeometry(w,h,d);const m=new THRE
 const MODS=[];const reg=m=>MODS.push(m);
 function card(root,title,html,cls){const d=document.createElement('section');d.className='glass '+(cls||'');d.innerHTML=(title?`<h3>${tr(title)}</h3>`:'')+html;root.appendChild(d);return d}
 const q=(r,s)=>r.querySelector(s);
-function build(){const nav=$('nav');nav.innerHTML='';let last=null;
- MODS.forEach((m,i)=>{if(m.ch!==last){last=m.ch;nav.insertAdjacentHTML('beforeend',`<h4>${tr(m.chT)}</h4>`)}
+function build(){const nav=$('nav');nav.innerHTML='';const fd=n=>S.lang==='fa'?String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]):n;
+ (window.CHS||[{t:CH,n:1,c:'#ff5fa2'}]).forEach(ch=>{nav.insertAdjacentHTML('beforeend',`<h4><i class="cd" style="background:${ch.c}"></i>${tr(B('فصل '+fd(ch.n),'Chapter '+ch.n))} · ${tr(ch.t)}</h4>`);
+  if(ch.soon){nav.insertAdjacentHTML('beforeend',`<div class="soon" style="--c:${ch.c}"><span class="ic">${fd(ch.n)}</span><span>${tr(B('به‌زودی','Coming soon'))}</span></div>`);return}
+  MODS.filter(m=>m.chT===ch.t).forEach(m=>{
   const b=document.createElement('button');b.style.setProperty('--c',m.c);b.setAttribute('aria-current',S.cur===m.id);
-  b.innerHTML=`<span class="ic">${m.ic}</span><span>${tr(m.t)}</span>`;b.onclick=()=>{go(m.id);$('side').classList.remove('open')};nav.appendChild(b)});
+  b.innerHTML=`<span class="ic">${m.ic}</span><span>${tr(m.t)}</span>`;b.onclick=()=>{go(m.id);$('side').classList.remove('open')};nav.appendChild(b)})});
  $('bt').textContent=tr(B('کارگاه اعداد و حساب','Number & Arithmetic Lab'));$('bs').textContent=tr(B('ریاضی تعاملی، گام‌به‌گام','Interactive maths, step by step'));
  $('lang').textContent=S.lang==='fa'?'EN':'فا';
  document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='fa'?'rtl':'ltr'}
 function go(id){S.clean.forEach(f=>{try{f()}catch(e){}});S.clean=[];S.cur=id;
  const m=MODS.find(x=>x.id===id)||MODS[0];S.cur=m.id;try{history.replaceState(null,'','#'+m.id)}catch(e){}
- document.documentElement.style.setProperty('--mc',m.c);
- const v=$('view');v.innerHTML=`<header class="hero"><span class="tag">${tr(m.chT)}</span><h1>${tr(m.t)}</h1><p>${tr(m.d)}</p></header>`;
+ document.documentElement.style.setProperty('--mc',m.c);{const ch=(window.CHS||[]).find(x=>x.t===m.chT);if(ch&&ch.bg)ch.bg.forEach((c,i)=>document.documentElement.style.setProperty('--b'+(i+1),c))}
+ const v=$('view');v.innerHTML=`<header class="hero"><span class="tag">${(()=>{const ch=(window.CHS||[]).find(x=>x.t===m.chT);return ch?tr(B('فصل '+'۰۱۲۳۴۵۶۷۸۹'[ch.n]+' · ','Chapter '+ch.n+' · ')):''})()}${tr(m.chT)}</span><h1>${tr(m.t)}</h1><p>${tr(m.d)}</p></header>`;
  if(m.f)v.insertAdjacentHTML('beforeend',`<ul class="facts">${m.f.map(x=>`<li>${tr(x)}</li>`).join('')}</ul>`);
  m.run(v);build();{const st=$('stage');st.scrollTo?st.scrollTo({top:0}):(st.scrollTop=0)}}
 $('lang').onclick=()=>{S.lang=S.lang==='fa'?'en':'fa';try{localStorage.setItem('lang',S.lang)}catch(e){}go(S.cur)};
@@ -498,6 +539,432 @@ reg({id:'quiz',chT:CH,c:'#ff5fa2',ic:'★',t:B('آزمون','Quiz'),
   const c=card(v,null,`<div id="qz"></div><div class="row"><button class="btn" id="chk">${tr(B('بررسی','Check'))}</button><button class="btn alt" id="nw">${tr(B('پرسش‌های جدید','New questions'))}</button></div><div class="note" id="t"></div>`);
   let Q=[];const nw=()=>{Q=[...G.keys()].sort(()=>Math.random()-.5).slice(0,6).map(i=>G[i]());q(c,'#qz').innerHTML=Q.map((x,i)=>`<div class="q"><b>${i+1}.</b><span class="math">${tr(x.q)}</span><input id="a${i}" inputmode="decimal" aria-label="${i+1}"><span id="r${i}"></span></div>`).join('');q(c,'#t').textContent=''};
   q(c,'#nw').onclick=nw;q(c,'#chk').onclick=()=>{let ok=0;Q.forEach((x,i)=>{const val=parseFloat(q(c,'#a'+i).value.replace('−','-')),g=Math.abs(val-x.a)<1e-6;if(g){ok++;sparkEl(q(c,'#a'+i))}q(c,'#r'+i).innerHTML=g?'<span class="ok">✓</span>':`<span class="bad">✗ <span class="math">${x.a}</span></span>`});q(c,'#t').textContent=`${ok} / ${Q.length}`};nw()}});
+</script>
+<script>
+{
+/* ===== فصل ۳: کسر، اعشار و درصد ===== */
+const CH3=B('کسر، اعشار و درصد','Fractions, decimals & percentages');
+window.CHS=[{t:CH,n:1,c:'#ff5fa2',bg:['var(--pink)','var(--teal)','var(--amber)']},{t:B('زاویه‌ها و شکل‌ها','Angles and shapes'),n:2,c:'#c2378f',soon:true},{t:CH3,n:3,c:'#7cb518',bg:['#9ccc2a','#f0d21c','#2fa36b']}];
+const gd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a||1};
+const lc=(a,b)=>a/gd(a,b)*b;
+const red=(n,d)=>{if(d<0){n=-n;d=-d}const g=gd(n,d);return[n/g,d/g]};
+const nf=x=>(+(+x).toFixed(6)).toLocaleString('en-US',{maximumFractionDigits:6});
+const F=(n,d,k)=>(d===1&&!k)?`<span>${n}</span>`:`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const RF=(n,d)=>{const[a,b]=red(n,d);return F(a<0?'−'+(-a):a,b)};
+const MX=(n,d)=>{[n,d]=red(n,d);const s=n<0?'−':'';n=Math.abs(n);const w=Math.floor(n/d),r=n%d;return `<span class="mx">${s}${w||!r?`<span>${w}</span>`:''}${r?F(r,d):''}</span>`};
+const parseQ=s=>{s=String(s).trim().replace(/−/g,'-').replace(/\s+/g,' ');let m;
+ if(m=s.match(/^(-?)(\d+) (\d+)\/(\d+)$/)){const d=+m[4];if(!d)return null;const n=+m[2]*d+ +m[3];return{n:m[1]?-n:n,d,w:+m[2],a:+m[3],mixed:true}}
+ if(m=s.match(/^(-?\d+)\/(\d+)$/)){const d=+m[2];if(!d)return null;return{n:+m[1],d}}
+ if(m=s.match(/^(-?)(\d+)(?:\.(\d+))?$/)){const f=m[3]||'',d=10**f.length,n=+(m[2]+f);return{n:m[1]?-n:n,d,dec:!!f}}
+ return null};
+const FQ=o=>o.mixed?`<span class="mx"><span>${o.w}</span>${F(o.a,o.d)}</span>`:F(o.n,o.d);
+const cur=x=>S.lang==='fa'?`${nf(x)} تومان`:`$${nf(x)}`;
+const df=(fa,en)=>S.lang==='fa'?fa:en;
+const wire=(c,fn)=>{c.querySelectorAll('input,select').forEach(i=>i.oninput=fn);fn()};
+const V=(c,id)=>q(c,'#'+id).value.trim();
+const MC='var(--mc)';
+const err=(el,t)=>{el.innerHTML=`<span class="bad">${tr(t)}</span>`};
+const BADN=B('عدد معتبر بنویسید.','Enter a valid number.');
+const BADF=B('کسر معتبر بنویسید، مثل 3/4 یا 1 1/2.','Enter a valid fraction, like 3/4 or 1 1/2.');
+const SL=(c,sel)=>{let A=[];const p=stepper(c,k=>{q(c,sel).innerHTML=A.map((s,i)=>`<li class="${i<k?'on':''}">${s}</li>`).join('')});return a=>{A=a;p.set(A.length,1)}};
+const chipsEx=(c,sel,list,fn)=>{q(c,sel).innerHTML=list.map((x,i)=>{const t=tr(x.l||x);return `<button class="chip" data-i="${i}" style="direction:${/[\u0600-\u06FF]/.test(t)?'rtl':'ltr'}">${t}</button>`}).join('');q(c,sel).querySelectorAll('button').forEach(b=>b.onclick=()=>{fn(list[+b.dataset.i]);sparkEl(b)})};
+const TX=x=>`<span dir="${S.lang==='fa'?'rtl':'ltr'}" style="unicode-bidi:isolate">${x}</span>`;
+const E=x=>`<span class="math eqi">${x}</span>`;
+const QM=()=>S.lang==='fa'?'؟':'?';
+const hint=t=>`<p class="hint">${tr(t)}</p>`;
+/* recurring-decimal expansion */
+const dex=(n,d)=>{n=Math.abs(n);const ip=Math.floor(n/d);let r=n%d;const seen=new Map();let digs='';const rows=[];
+ while(r&&!seen.has(r)&&digs.length<40){seen.set(r,digs.length);const R10=r*10,dg=Math.floor(R10/d);rows.push({r,R10,dg,nr:R10%d});digs+=dg;r=R10%d}
+ if(!r)return{ip,pre:digs,rep:'',rows};const k=seen.get(r);if(k==null)return{ip,pre:digs,rep:'',cut:true,rows};return{ip,pre:digs.slice(0,k),rep:digs.slice(k),rows,back:r}};
+const decH=(o,neg)=>`${neg?'−':''}${o.ip}${o.pre||o.rep?'.':''}${o.pre}${o.rep?`<span class="rep">${o.rep}</span>`:''}${o.cut?'…':''}`;
+const decS=(n,d)=>decH(dex(n,d),n<0);
+/* svg pieces */
+const pie=(n,d,r,click)=>{const R0=r||80,cx=R0+4,cy=R0+4,W=2*R0+8;let s=`<svg viewBox="0 0 ${W} ${W}" width="${W}" height="${W}" style="max-width:100%">`;
+ if(d===1)s+=`<circle ${click?'data-i="0" ':''}cx="${cx}" cy="${cy}" r="${R0}" style="cursor:pointer;fill:${n>=1?MC:'var(--cell)'};stroke:var(--ink);stroke-opacity:.45;stroke-width:1.5"/>`;
+ else for(let i=0;i<d;i++){const a0=-Math.PI/2+i*2*Math.PI/d,a1=a0+2*Math.PI/d,P=a=>`${(cx+R0*Math.cos(a)).toFixed(2)} ${(cy+R0*Math.sin(a)).toFixed(2)}`;
+  s+=`<path ${click?`data-i="${i}" `:''}style="${click?'cursor:pointer;':''}fill:${i<n?MC:'var(--cell)'};stroke:var(--ink);stroke-opacity:.45;stroke-width:1.5;transition:fill .25s" d="M${cx} ${cy}L${P(a0)}A${R0} ${R0} 0 0 1 ${P(a1)}Z"/>`}
+ return s+'</svg>'};
+const bar=(n,d,o={})=>{const W=o.w||520,H=o.h||42,w=W/d;let s=`<svg viewBox="0 0 ${W} ${H+(o.lab?22:2)}" width="100%" style="max-width:${W}px;direction:ltr;display:block;margin:6px auto">`;
+ for(let i=0;i<d;i++)s+=`<rect x="${(i*w+1).toFixed(2)}" y="1" width="${Math.max(.5,w-2).toFixed(2)}" height="${H-2}" rx="${Math.min(8,w/4).toFixed(1)}" style="fill:${i<n?(o.col||MC):'var(--cell)'};stroke:var(--ink);stroke-opacity:.3"/>`+(o.lab?`<text x="${(i*w+w/2).toFixed(1)}" y="${H+16}" font-size="12" text-anchor="middle">${o.lab}</text>`:'');
+ return s+'</svg>'};
+/* bar/line chart */
+const ax=v=>{const a=Math.abs(v);return a>=1e9?nf(+(v/1e9).toFixed(2))+'B':a>=1e6?nf(+(v/1e6).toFixed(2))+'M':a>=1e4?nf(+(v/1e3).toFixed(1))+'K':nf(Math.round(v))};
+const chart=(labels,series,o={})=>{const W=560,H=260,pl=70,pb=30,pt=14,iw=W-pl-12,ih=H-pb-pt;const mx=Math.max(...series.flatMap(s=>s.v))*1.08||1;
+ const Y=v=>pt+ih-ih*v/mx,n=labels.length,bw=iw/n;let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="direction:ltr;display:block">`;
+ for(let k=0;k<=4;k++){const v=mx/1.08*k/4,y=Y(v);s+=`<line x1="${pl}" x2="${W-10}" y1="${y}" y2="${y}" stroke="currentColor" opacity=".12"/><text x="${pl-6}" y="${y+4}" font-size="11" text-anchor="end">${ax(v)}</text>`}
+ const bs=series.filter(x=>x.type==='bar');
+ series.forEach(se=>{if(se.type==='bar'){const j=bs.indexOf(se),w=bw*.7/bs.length;se.v.forEach((v,i)=>{const x=pl+i*bw+bw*.15+j*w;s+=`<rect x="${x}" y="${Y(v)}" width="${w-2}" height="${pt+ih-Y(v)}" rx="3" style="fill:${se.col};opacity:.85"><title>${nf(v)}</title></rect>`})}
+  else{const pts=se.v.map((v,i)=>`${(pl+i*bw+bw/2).toFixed(1)},${Y(v).toFixed(1)}`);s+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${se.col}" stroke-width="3" stroke-linejoin="round" ${se.dash?'stroke-dasharray="6 5"':''}/>`}});
+ const step=Math.ceil(n/14);labels.forEach((l,i)=>{if(i%step===0)s+=`<text x="${pl+i*bw+bw/2}" y="${H-10}" font-size="11" text-anchor="middle">${l}</text>`});
+ s+=`<line x1="${pl}" x2="${pl}" y1="${pt}" y2="${pt+ih}" stroke="currentColor" opacity=".5"/><line x1="${pl}" x2="${W-10}" y1="${pt+ih}" y2="${pt+ih}" stroke="currentColor" opacity=".5"/>`;
+ return s+'</svg>'};
+const legend=a=>`<div class="row" style="gap:16px;font-size:14px">${a.map(x=>`<span><i style="display:inline-block;width:14px;height:14px;border-radius:4px;background:${x[0]};vertical-align:middle;margin-inline-end:6px"></i>${tr(x[1])}</span>`).join('')}</div>`;
+const G1='#2fa36b',G2='#f0b400',G3='#9b59b6';
+
+/* 1 fractions */
+reg({id:'frac',chT:CH3,c:'#7cb518',ic:'½',t:B('کسرها','Fractions'),
+ d:B('کسر بخشی از یک واحد را نشان می‌دهد: یک عدد بالا (صورت) و یک عدد پایین (مخرج).','A fraction shows part of a whole: a top number (numerator) over a bottom number (denominator).'),
+ f:[B('مخرج می‌گوید واحد به چند بخش مساوی تقسیم شده است.','The denominator tells how many equal parts the whole is split into.'),B('صورت می‌گوید چند بخش از آن‌ها را داریم.','The numerator tells how many of those parts we have.'),B('کسرهای هم‌ارز ظاهر متفاوت ولی مقدار یکسان دارند.','Equivalent fractions look different but have the same value.')],
+ run(v){
+  const c=card(v,B('کسر چیست؟','What is a fraction?'),`<div class="row"><label for="d">${tr(B('مخرج','Denominator'))}</label><input id="d" type="range" min="1" max="12" value="4"><b class="math" id="dv"></b><label for="n">${tr(B('صورت','Numerator'))}</label><input id="n" type="range" min="0" max="4" value="3"><b class="math" id="nv"></b></div>
+   <div class="row" style="justify-content:center;gap:28px"><div id="p"></div><span style="font-size:34px;color:var(--mute)">${S.lang==='fa'?'←':'→'}</span><div class="big math" id="f" style="font-size:52px"></div></div><div class="note" id="t"></div>${hint(B('روی بخش‌های دایره هم می‌توانید بزنید.','You can also tap the slices.'))}`);
+  const dr=()=>{const d=+q(c,'#d').value,ni=q(c,'#n');ni.max=d;if(+ni.value>d)ni.value=d;const n=+ni.value;q(c,'#dv').textContent=d;q(c,'#nv').textContent=n;
+   q(c,'#p').innerHTML=pie(n,d,95,1);q(c,'#f').innerHTML=F(n,d,1);
+   q(c,'#t').innerHTML=tr(B(`واحد به <b>${d}</b> بخش مساوی تقسیم شده (مخرج) و <b>${n}</b> بخش رنگی است (صورت).`,`The whole is split into <b>${d}</b> equal parts (denominator) and <b>${n}</b> are shaded (numerator).`))+(n===d?' '+tr(B('همهٔ بخش‌ها رنگی است؛ این کسر برابر ۱ است.','All parts are shaded, so this fraction equals 1.')):'');
+   q(c,'#p').querySelectorAll('[data-i]').forEach(p=>p.onclick=()=>{const i=+p.dataset.i;ni.value=(i+1===n)?i:i+1;dr();sparkEl(p)})};
+  wire(c,dr);
+  const e=card(v,B('کسرهای هم‌ارز: بزرگ کردن','Equivalent fractions: scaling up'),`<p>${tr(B('صورت و مخرج را در یک عدد ضرب کنید؛ بخش‌ها ریزتر می‌شوند ولی مقدار رنگی همان می‌ماند.','Multiply the numerator and denominator by the same number: the parts get smaller but the shaded amount stays the same.'))}</p>
+   <div class="row"><span class="fin"><input id="n" type="number" min="0" max="20" value="2"><span class="big">/</span><input id="d" type="number" min="1" max="20" value="3"></span><label for="k">${tr(B('ضرب در','Multiply by'))}</label><input id="k" type="range" min="1" max="8" value="8"><b class="math" id="kv"></b></div><div id="b1"></div><div id="b2"></div><div class="eq math" id="q1"></div>`);
+  wire(e,()=>{const n=+V(e,'n'),d=+V(e,'d'),k=+V(e,'k');q(e,'#kv').textContent=k;if(!Number.isInteger(n)||!Number.isInteger(d)||d<1||n<0||n>d)return err(q(e,'#q1'),B('صورت از ۰ تا مخرج، مخرج از ۱ تا ۲۰.','Numerator 0 to the denominator; denominator 1 to 20.'));
+   q(e,'#b1').innerHTML=bar(n,d);q(e,'#b2').innerHTML=d*k<=160?bar(n*k,d*k):'';
+   q(e,'#q1').innerHTML=`${F(n,d,1)}<span>=</span>${F(n+'×'+k,d+'×'+k,1)}<span>=</span><b style="color:var(--mc)">${F(n*k,d*k,1)}</b>`});
+  const s=card(v,B('کسرهای هم‌ارز: ساده کردن','Equivalent fractions: scaling down'),`<p>${tr(B('صورت و مخرج را بر یک عدد مشترک تقسیم کنید. با تقسیم بر ب.م.م، کسر یک‌باره به ساده‌ترین شکلش می‌رسد.','Divide the numerator and denominator by the same number. Dividing by the HCF takes the fraction straight to its simplest form.'))}</p>
+   <div class="row"><span class="fin"><input id="n" type="number" min="1" max="99" value="9"><span class="big">/</span><input id="d" type="number" min="1" max="99" value="12"></span></div><div id="b1"></div><div id="b2"></div><div class="eq math" id="q2"></div><div class="note" id="t2"></div>`);
+  wire(s,()=>{const n=+V(s,'n'),d=+V(s,'d');if(!Number.isInteger(n)||!Number.isInteger(d)||d<1||n<1){q(s,'#b1').innerHTML=q(s,'#b2').innerHTML='';q(s,'#t2').innerHTML='';return err(q(s,'#q2'),BADN)}
+   const g=gd(n,d);q(s,'#b1').innerHTML=n<=d&&d<=60?bar(n,d):'';q(s,'#b2').innerHTML=n<=d&&g>1?bar(n/g,d/g):'';
+   q(s,'#q2').innerHTML=g===1?F(n,d,1):`${F(n,d,1)}<span>=</span>${F(n+'÷'+g,d+'÷'+g,1)}<span>=</span><b style="color:var(--mc)">${F(n/g,d/g,1)}</b>`;
+   q(s,'#t2').innerHTML=g===1?tr(B('صورت و مخرج عامل مشترکی جز ۱ ندارند؛ این کسر از قبل ساده‌ترین شکل است.','The numerator and denominator share no factor except 1, so this is already the simplest form.')):tr(B(`ب.م.م ${n} و ${d} برابر <b>${g}</b> است، پس هر دو را بر ${g} تقسیم می‌کنیم.`,`The HCF of ${n} and ${d} is <b>${g}</b>, so we divide both by ${g}.`))})}});
+
+/* 2 improper & mixed */
+const grp=(tot,d)=>{const cols=d<=3?d:Math.ceil(d/2);let h='<div class="grps">';const G=Math.max(1,Math.ceil(tot/d));for(let g=0;g<G;g++){h+=`<div class="gp${(g+1)*d>tot?' part':''}" style="grid-template-columns:repeat(${cols},1fr)">`;for(let i=1;i<=d;i++){const k=g*d+i;h+=`<span class="${k<=tot?'':'e'}">${k<=tot?k:''}</span>`}h+='</div>'}return h+'</div>'};
+reg({id:'mixed',chT:CH3,c:'#2fa36b',ic:'1½',t:B('کسر ناسره و عدد مخلوط','Improper fractions & mixed numbers'),
+ d:B('کسری که از ۱ بزرگ‌تر است را می‌توان به دو شکل نوشت: کسر ناسره یا عدد مخلوط.','A fraction bigger than 1 can be written two ways: as an improper fraction or as a mixed number.'),
+ f:[B('کسر سره همیشه از ۱ کوچک‌تر است.','A proper fraction is always less than 1.'),B('در کسر ناسره صورت از مخرج بزرگ‌تر است.','In an improper fraction the numerator is bigger than the denominator.'),B('عدد مخلوط از یک عدد صحیح و یک کسر سره ساخته می‌شود.','A mixed number is made of a whole number and a proper fraction.')],
+ run(v){
+  const T=card(v,B('سه شکل کسر','Three kinds of fraction'),`<div class="row" style="justify-content:space-around;text-align:center">
+   <div><div class="big math">${F(1,4)}</div><b>${tr(B('کسر سره','Proper'))}</b><br><small>${tr(B('صورت < مخرج','numerator < denominator'))}</small></div>
+   <div><div class="big math">${F(35,4)}</div><b>${tr(B('کسر ناسره','Improper'))}</b><br><small>${tr(B('صورت > مخرج','numerator > denominator'))}</small></div>
+   <div><div class="big math">${MX(35,4)}</div><b>${tr(B('عدد مخلوط','Mixed number'))}</b><br><small>${tr(B('عدد صحیح + کسر سره','whole + proper fraction'))}</small></div></div>`);
+  const c=card(v,B('تبدیل کسر ناسره به عدد مخلوط','Improper fraction → mixed number'),`<p>${tr(B('کسر یعنی تقسیم؛ صورت را بر مخرج تقسیم کنید.','A fraction is a division: divide the numerator by the denominator.'))}</p>
+   <div class="row"><span class="fin"><input id="n" type="number" min="1" max="60" value="11"><span class="big">/</span><input id="d" type="number" min="1" max="12" value="4"></span></div><div id="g"></div><ol class="steps" id="s"></ol><div class="eq math" id="r"></div>`);
+  wire(c,()=>{const n=+V(c,'n'),d=+V(c,'d');if(!Number.isInteger(n)||!Number.isInteger(d)||n<1||d<1||n>60||d>12){q(c,'#g').innerHTML=q(c,'#s').innerHTML='';return err(q(c,'#r'),B('صورت ۱ تا ۶۰ و مخرج ۱ تا ۱۲.','Numerator 1–60, denominator 1–12.'))}
+   const w=Math.floor(n/d),r=n%d;q(c,'#g').innerHTML=grp(n,d);
+   if(n<d){q(c,'#s').innerHTML=`<li class="on">${tr(B('صورت از مخرج کوچک‌تر است؛ این کسر سره است و از ۱ کمتر.','The numerator is smaller than the denominator: this is a proper fraction, less than 1.'))}</li>`;q(c,'#r').innerHTML=F(n,d);return}
+   q(c,'#s').innerHTML=[B(`صورت را بر مخرج تقسیم کنید: <span class="math">${n} ÷ ${d} = ${w}</span> با باقی‌ماندهٔ <span class="math">${r}</span>`,`Divide the numerator by the denominator: <span class="math">${n} ÷ ${d} = ${w}</span> remainder <span class="math">${r}</span>`),
+    B(`هر گروه ${d}تایی یک واحد کامل است؛ ${w} گروه کامل داریم${r?` و ${r} خانه از ${d} خانه باقی می‌ماند`:''}.`,`Each group of ${d} is one whole: there are ${w} full groups${r?` and ${r} of ${d} squares left over`:''}.`),
+    r?B(`خارج‌قسمت عدد صحیح است و باقی‌مانده صورتِ کسر می‌شود.`,`The quotient is the whole number and the remainder becomes the numerator.`):B('باقی‌مانده صفر است؛ جواب یک عدد صحیح است.','No remainder: the answer is a whole number.')].map(x=>`<li class="on">${tr(x)}</li>`).join('');
+   q(c,'#r').innerHTML=`${F(n,d,1)}<span>=</span><b style="color:var(--mc)">${r?`<span class="mx"><span>${w}</span>${F(r,d)}</span>`:w}</b>`});
+  const m=card(v,B('تبدیل عدد مخلوط به کسر ناسره','Mixed number → improper fraction'),`<p>${tr(B('عدد صحیح را در مخرج ضرب کنید و حاصل را با صورت جمع کنید.','Multiply the whole number by the denominator, then add the numerator.'))}</p>
+   <div class="row"><span class="fin"><input id="w" type="number" min="0" max="9" value="3"><input id="n" type="number" min="0" max="11" value="2"><span class="big">/</span><input id="d" type="number" min="2" max="12" value="3"></span></div><div id="g"></div><ol class="steps" id="s"></ol><div class="eq math" id="r"></div>`);
+  wire(m,()=>{const w=+V(m,'w'),n=+V(m,'n'),d=+V(m,'d');if(![w,n,d].every(Number.isInteger)||w<0||w>9||d<2||d>12||n<0||n>=d){q(m,'#g').innerHTML=q(m,'#s').innerHTML='';return err(q(m,'#r'),B('عدد صحیح ۰ تا ۹، صورت کوچک‌تر از مخرج، مخرج ۲ تا ۱۲.','Whole 0–9, numerator smaller than denominator, denominator 2–12.'))}
+   const t=w*d+n;q(m,'#g').innerHTML=grp(t,d);
+   q(m,'#s').innerHTML=[B(`عدد صحیح × مخرج: <span class="math">${w} × ${d} = ${w*d}</span> (${w} گروه ${d}تایی)`,`Whole × denominator: <span class="math">${w} × ${d} = ${w*d}</span> (${w} groups of ${d})`),
+    B(`صورت را اضافه کنید: <span class="math">${w*d} + ${n} = ${t}</span>`,`Add the numerator: <span class="math">${w*d} + ${n} = ${t}</span>`),
+    B(`مخرج تغییر نمی‌کند: ${d}`,`The denominator stays the same: ${d}`)].map(x=>`<li class="on">${tr(x)}</li>`).join('');
+   q(m,'#r').innerHTML=`<span class="mx"><span>${w}</span>${F(n,d)}</span><span>=</span>${F(`${w} × ${d} + ${n}`,d,1)}<span>=</span><b style="color:var(--mc)">${F(t,d,1)}</b>`})}});
+
+/* 3 comparing */
+reg({id:'cmpf',chT:CH3,c:'#a5a810',ic:'⇅',t:B('مقایسهٔ کسرها','Comparing fractions'),
+ d:B('برای مقایسهٔ کسرهایی با مخرج‌های مختلف، همه را هم‌مخرج می‌کنیم.','To compare fractions with different denominators, give them all the same denominator.'),
+ f:[B('ک.م.م کوچک‌ترین عددی است که بر همهٔ مخرج‌ها بخش‌پذیر است.','The LCM is the smallest number that all the denominators divide into.'),B('ک.م.م را با نوشتن مضرب‌های هر مخرج پیدا می‌کنیم.','Find the LCM by listing the multiples of each denominator.'),B('با مخرج مشترک، کسری که صورت بزرگ‌تری دارد بزرگ‌تر است.','With a common denominator, the bigger numerator is the bigger fraction.')],
+ run(v){
+  const c=card(v,B('مرتب کردن کسرها','Ordering fractions'),`<div class="row"><label for="l">${tr(B('کسرها (با ویرگول جدا کنید)','Fractions (separate with commas)'))}</label><input id="l" value="5/6, 7/12, 5/8, 2/3" style="width:min(100%,320px);direction:ltr"></div><div class="chips" id="ex"></div>
+   <h3 style="margin-top:14px">${tr(B('۱. مضرب‌های هر مخرج','1. Multiples of each denominator'))}</h3><div class="scroll" id="m"></div>
+   <h3>${tr(B('۲. هم‌مخرج کردن','2. Make the denominators the same'))}</h3><div class="eqs" id="cv2"></div>
+   <h3>${tr(B('۳. از بزرگ به کوچک','3. Largest to smallest'))}</h3><div id="o"></div><div class="note math" id="t"></div>`);
+  chipsEx(c,'#ex',['5/6, 7/12, 5/8, 2/3','8/11, 5/7','1/2, 3/5, 2/3','3/4, 5/6, 7/9'],x=>{q(c,'#l').value=x;run()});
+  const run=()=>{const P=V(c,'l').split(/[,،]/).map(s=>s.trim()).filter(Boolean).map(parseQ);const clr=()=>{['#m','#cv2','#o'].forEach(s=>q(c,s).innerHTML='')};
+   if(P.length<2||P.length>5||P.some(p=>!p||p.n<0||p.d>40||p.dec)){clr();return err(q(c,'#t'),B('۲ تا ۵ کسر مثبت با مخرج حداکثر ۴۰ بنویسید.','Enter 2 to 5 positive fractions with denominators up to 40.'))}
+   const L=P.map(p=>p.d).reduce(lc,1);if(L>720){clr();return err(q(c,'#t'),B('ک.م.م خیلی بزرگ است؛ مخرج‌های کوچک‌تری امتحان کنید.','The LCM is too big; try smaller denominators.'))}
+   q(c,'#m').innerHTML=`<p>${tr(B(`اولین عددی که در همهٔ ردیف‌ها هست: ک.م.م = <b class="math">${L}</b>`,`The first number in every row: LCM = <b class="math">${L}</b>`))}</p>`+[...new Set(P.map(p=>p.d))].map(d=>{const cnt=L/d;let ks=[];for(let k=1;k<=cnt+1;k++)ks.push(k);if(ks.length>13)ks=[1,2,3,4,0,cnt-1,cnt,cnt+1];return `<div class="mrow"><b>${d}</b><span class="h">→</span>${ks.map(k=>k?`<span class="${d*k===L?'L':''}">${d*k}</span>`:'<span class="h">…</span>').join('')}</div>`}).join('');
+   q(c,'#cv2').innerHTML=P.map(p=>{const k=L/p.d;return `<div class="cvt math">${F(p.n,p.d,1)}<small>×${k}</small><span>=</span>${F(p.n*k,L,1)}</div>`}).join('');
+   const o=P.map(p=>({p,N:p.n*L/p.d})).sort((a,b)=>b.N-a.N),mx=o[0].N||1;
+   q(c,'#o').innerHTML=o.map((z,i)=>`<div class="hb"><span class="math">${F(z.p.n,z.p.d)}</span><i style="width:${Math.max(2,z.N/mx*100)}%;opacity:${1-i*.15}"></i><small class="math">${z.N}/${L}</small></div>`).join('');
+   q(c,'#t').innerHTML=`<span class="big eqi">${o.map((z,i)=>(i?(z.N===o[i-1].N?' = ':' &gt; '):'')+F(z.p.n,z.p.d)).join('')}</span>`};
+  q(c,'#l').oninput=run;run()}});
+
+/* 4 add & subtract */
+reg({id:'addf',chT:CH3,c:'#3fa34d',ic:'±',t:B('جمع و تفریق کسرها','Adding & subtracting fractions'),
+ d:B('کسرها هم مثل عددهای صحیح جمع و تفریق می‌شوند. اگر مخرج‌ها فرق دارند، اول هم‌مخرجشان کنید.','Fractions add and subtract like whole numbers. If the denominators differ, make them the same first.'),
+ f:[B('با مخرج یکسان، فقط صورت‌ها را جمع یا تفریق کنید.','With the same denominator, just add or subtract the numerators.'),B('مخرج تغییر نمی‌کند.','The denominator stays the same.'),B('با مخرج‌های مختلف، اول با ک.م.م هم‌مخرج کنید.','With different denominators, use the LCM to make them the same first.')],
+ run(v){
+  const c=card(v,B('کسرهای هم‌مخرج','Same denominator'),`<div class="row"><span class="fin"><input id="a" type="number" min="0" max="12" value="1"><select id="o"><option value="+">+</option><option value="-">−</option></select><input id="b" type="number" min="0" max="12" value="2"></span><label for="d">${tr(B('مخرج','Denominator'))}</label><input id="d" type="number" min="2" max="12" value="4"></div>
+   <div class="row" id="p" style="justify-content:center;gap:12px;direction:ltr"></div><div class="eq math" id="r"></div>`);
+  wire(c,()=>{const a=+V(c,'a'),b=+V(c,'b'),d=+V(c,'d'),o=V(c,'o');if(![a,b,d].every(Number.isInteger)||d<2||d>12||a<0||b<0||a>d||b>d){q(c,'#p').innerHTML='';return err(q(c,'#r'),B('صورت‌ها از ۰ تا مخرج، مخرج ۲ تا ۱۲.','Numerators 0 to the denominator, denominator 2–12.'))}
+   const r=o==='+'?a+b:a-b,op=o==='+'?'+':'−';const ps=k=>{let h='',x=k;do{h+=pie(Math.min(x,d),d,48);x-=d}while(x>0);return h};
+   q(c,'#p').innerHTML=`${ps(a)}<b class="big">${op}</b>${ps(b)}<b class="big">=</b>${r<0?'<b class="big">?</b>':ps(r)}`;
+   q(c,'#r').innerHTML=`${F(a,d,1)}<span>${op}</span>${F(b,d,1)}<span>=</span>${F(`${a} ${op} ${b}`,d,1)}<span>=</span><b style="color:var(--mc)">${r<0?'−'+F(-r,d,1):F(r,d,1)}</b>`+(r&&gd(r,d)>1||r>d?`<span>=</span>${MX(r,d)}`:'')});
+  const g=card(v,B('مخرج‌های مختلف، گام‌به‌گام','Different denominators, step by step'),`<div class="row"><span class="fin"><input id="x" value="1 1/2" style="width:120px;direction:ltr"><select id="o"><option value="+">+</option><option value="-">−</option></select><input id="y" value="2 2/3" style="width:120px;direction:ltr"></span></div><div class="chips" id="ex"></div><ol class="steps" id="s"></ol><div class="eq math" id="r"></div>`);
+  const ss=SL(g,'#s');
+  chipsEx(g,'#ex',[{l:'1 1/2 + 2 2/3',x:'1 1/2',o:'+',y:'2 2/3'},{l:'1 3/4 − 1/8',x:'1 3/4',o:'-',y:'1/8'},{l:'2/3 + 3/4',x:'2/3',o:'+',y:'3/4'},{l:'5/6 − 1/4',x:'5/6',o:'-',y:'1/4'}],z=>{q(g,'#x').value=z.x;q(g,'#y').value=z.y;q(g,'#o').value=z.o;go2()});
+  const go2=()=>{const X=parseQ(V(g,'x')),Y=parseQ(V(g,'y')),o=V(g,'o'),op=o==='+'?'+':'−';if(!X||!Y||X.n<0||Y.n<0||X.dec||Y.dec||X.d>50||Y.d>50){ss([]);return err(q(g,'#r'),BADF)}
+   const A=[];if(X.mixed||Y.mixed)A.push(tr(B('عددهای مخلوط را به کسر ناسره تبدیل کنید: ','Change mixed numbers into improper fractions: '))+`<span class="math eqi">${X.mixed?FQ(X)+'='+F(X.n,X.d)+'&nbsp; ':''}${Y.mixed?FQ(Y)+'='+F(Y.n,Y.d):''}</span>`);
+   const L=lc(X.d,Y.d),kx=L/X.d,ky=L/Y.d,xn=X.n*kx,yn=Y.n*ky;
+   A.push(X.d===Y.d?tr(B(`مخرج‌ها از قبل یکسان‌اند: ${L}`,`The denominators are already the same: ${L}`)):tr(B(`ک.م.م مخرج‌ها ${L} است؛ هر کسر را هم‌مخرج کنید: `,`The LCM of the denominators is ${L}; convert each fraction: `))+`<span class="math eqi">${F(X.n,X.d,1)}<small>×${kx}</small>=${F(xn,L,1)}&nbsp; ${F(Y.n,Y.d,1)}<small>×${ky}</small>=${F(yn,L,1)}</span>`);
+   const N=o==='+'?xn+yn:xn-yn;A.push(tr(B('صورت‌ها را '+(o==='+'?'جمع':'تفریق')+' کنید: ','Now '+(o==='+'?'add':'subtract')+' the numerators: '))+`<span class="math eqi">${F(xn,L,1)}${op}${F(yn,L,1)}=${N<0?'−'+F(-N,L,1):F(N,L,1)}</span>`);
+   const[rn,rd]=red(N,L);A.push(tr(B('ساده کنید و در صورت نیاز به عدد مخلوط تبدیل کنید: ','Simplify, and change to a mixed number if needed: '))+`<span class="math eqi">${N<0?'−'+F(-N,L,1):F(N,L,1)}=${MX(N,L)}</span>`);ss(A);
+   q(g,'#r').innerHTML=`${FQ(X)}<span>${op}</span>${FQ(Y)}<span>=</span><b style="color:var(--mc)">${MX(rn,rd)}</b>`};
+  ['x','y','o'].forEach(i=>q(g,'#'+i).oninput=go2);go2()}});
+
+/* 5 fraction of an amount */
+reg({id:'fofa',chT:CH3,c:'#21a179',ic:'⅘',t:B('کسری از یک مقدار','Fraction of an amount'),
+ d:B('برای پیدا کردن کسری از یک مقدار، مقدار را بر مخرج تقسیم و در صورت ضرب کنید.','To find a fraction of an amount, divide by the denominator and multiply by the numerator.'),
+ f:[B('کل مقدار ÷ مخرج = اندازهٔ یک بخش.','Total ÷ denominator = the size of one part.'),B('یک بخش × صورت = جواب.','One part × numerator = the answer.'),B('ترتیب مهم نیست: می‌توانید اول ضرب و بعد تقسیم کنید.','The order doesn’t matter: you can multiply first, then divide.')],
+ run(v){
+  const c=card(v,B('چقدر آرد؟','How much flour?'),`<div class="row"><span class="fin"><input id="a" type="number" min="1" max="20" value="4"><span class="big">/</span><input id="b" type="number" min="1" max="20" value="5"></span><span>${tr(B('از','of'))}</span><input id="N" type="number" min="1" value="800"><span>${tr(B('گرم','g'))}</span></div><div id="g"></div>
+   <div class="row" style="align-items:flex-start;gap:24px"><div><b>${tr(B('روش ۱: اول تقسیم','Method 1: divide first'))}</b><div class="note math" id="m1"></div></div><div><b>${tr(B('روش ۲: اول ضرب','Method 2: multiply first'))}</b><div class="note math" id="m2"></div></div></div><div class="eq math" id="r"></div>`);
+  wire(c,()=>{const a=+V(c,'a'),b=+V(c,'b'),N=+V(c,'N');if(![a,b].every(Number.isInteger)||a<1||b<1||b>20||!(N>0)){q(c,'#g').innerHTML='';return err(q(c,'#r'),BADN)}
+   const one=N/b,res=one*a;q(c,'#g').innerHTML=a<=b?bar(a,b,{lab:nf(one)}):'';
+   q(c,'#m1').innerHTML=`${nf(N)} ÷ ${b} = ${nf(one)}<br>${nf(one)} × ${a} = <b>${nf(res)}</b>`;q(c,'#m2').innerHTML=`${nf(N)} × ${a} = ${nf(N*a)}<br>${nf(N*a)} ÷ ${b} = <b>${nf(res)}</b>`;
+   q(c,'#r').innerHTML=`${F(a,b)}<span>×</span><span>${nf(N)}</span><span>=</span><b style="color:var(--mc)">${TX(nf(res)+' '+tr(B('گرم','g')))}</b>`});
+  const t=card(v,B('تقسیم گنج','Dividing treasure'),`<p>${tr(B('ناخدای دزدان دریایی سکه‌های طلا را نابرابر بین ملوانان تقسیم می‌کند: ملوان ۱ نصف، ملوان ۲ یک‌چهارم، ملوان ۳ یک‌پنجم و ملوان ۴ یک‌بیستم. سهم هر کدام چقدر است؟','A pirate captain shares gold coins unequally: crewmate 1 gets ½, crewmate 2 gets ¼, crewmate 3 gets ⅕ and crewmate 4 gets 1/20. What is each share?'))}</p>
+   <div class="row"><label for="T">${tr(B('تعداد کل سکه‌ها','Total coins'))}</label><input id="T" type="number" min="1" value="220"></div><div class="stk" id="sb"></div><div id="rows"></div><div class="note" id="sum"></div>`);
+  const SH=[[1,2,'#f0b400'],[1,4,'#2fa36b'],[1,5,'#7cb518'],[1,20,'#21a179']];
+  wire(t,()=>{const T=+V(t,'T');if(!(T>0)){q(t,'#rows').innerHTML='';return err(q(t,'#sum'),BADN)}const sh=SH.map(([a,b])=>T*a/b);
+   q(t,'#sb').innerHTML=SH.map(([a,b,col],i)=>`<i style="flex:${a/b};background:${col}" title="${nf(sh[i])}"><span class="math">${nf(sh[i])}</span></i>`).join('');
+   q(t,'#rows').innerHTML=SH.map(([a,b,col],i)=>`<div class="q"><b style="color:${col}">${tr(B('ملوان','Crewmate'))} ${i+1}</b><span class="math">${F(a,b)} × ${nf(T)} = ${a} × ${nf(T)} ÷ ${b} = <b>${nf(sh[i])}</b></span></div>`).join('');
+   const s=sh.reduce((x,y)=>x+y,0);q(t,'#sum').innerHTML=`${tr(B('بررسی','Check'))}: <span class="math">${sh.map(nf).join(' + ')} = ${nf(s)}</span> ${Math.abs(s-T)<1e-9?'<span class="ok">✓</span>':''}`+(T%20?`<br>${tr(B('برای اینکه سهم‌ها عدد صحیح شوند، کل باید مضرب ۲۰ باشد.','For whole-number shares the total must be a multiple of 20.'))}`:'')})}});
+
+/* 6 multiplying */
+reg({id:'mulf',chT:CH3,c:'#8bb31d',ic:'×',t:B('ضرب کسرها','Multiplying fractions'),
+ d:B('ضرب در کسر یعنی پیدا کردن آن کسر از عدد. ضرب در ½ عدد را نصف می‌کند.','Multiplying by a fraction means finding that fraction of the number. Multiplying by ½ halves it.'),
+ f:[B('ضرب یک عدد در کسر یعنی آن کسر از عدد.','Multiplying a number by a fraction finds that fraction of the number.'),B('صورت‌ها در هم و مخرج‌ها در هم ضرب می‌شوند.','Multiply the numerators together and the denominators together.'),B('جواب را اغلب می‌شود ساده کرد.','The answer can often be simplified.')],
+ run(v){
+  const c=card(v,B('کسر × عدد صحیح','Fraction × whole number'),`<p>${tr(B('ضرب کسر در عدد صحیح مثل چند بار جمع کردن همان کسر است.','Multiplying a fraction by a whole number is like adding the fraction to itself that many times.'))}</p><div class="row"><span class="fin"><input id="a" type="number" min="1" max="9" value="1"><span class="big">/</span><input id="b" type="number" min="2" max="12" value="6"><span class="big">×</span><input id="k" type="number" min="1" max="6" value="3"></span></div><div class="row" id="g" style="justify-content:center;direction:ltr"></div><div id="g2"></div><div class="eq math" id="r"></div>`);
+  wire(c,()=>{const a=+V(c,'a'),b=+V(c,'b'),k=+V(c,'k');if(![a,b,k].every(Number.isInteger)||a<1||b<2||b>12||k<1||k>6||a>b){q(c,'#g').innerHTML=q(c,'#g2').innerHTML='';return err(q(c,'#r'),B('کسر سره (مخرج ۲ تا ۱۲) و عدد ۱ تا ۶.','A proper fraction (denominator 2–12) and a number 1–6.'))}
+   q(c,'#g').innerHTML=Array(k).fill(`<div style="width:130px">${bar(a,b,{w:130,h:30})}<div class="math" style="text-align:center">${F(a,b)}</div></div>`).join('<b class="big">+</b>');
+   q(c,'#g2').innerHTML=a*k<=b?bar(a*k,b):'';
+   q(c,'#r').innerHTML=`${F(a,b)}<span>×</span><span>${k}</span><span>=</span>${F(a*k,b,1)}`+(gd(a*k,b)>1||a*k>b?`<span>=</span><b style="color:var(--mc)">${MX(a*k,b)}</b>`:'')});
+  const m=card(v,B('کسر × کسر: مدل مساحت','Fraction × fraction: area model'),`<p>${tr(B('صورت‌ها را در هم و مخرج‌ها را در هم ضرب کنید. ناحیهٔ هم‌پوشانیِ دو رنگ جواب است.','Multiply the numerators and multiply the denominators. The overlap of the two colours is the answer.'))}</p>
+   <div class="row"><span class="fin"><input id="a" type="number" min="1" max="10" value="2"><span class="big">/</span><input id="b" type="number" min="1" max="10" value="3"><span class="big">×</span><input id="c" type="number" min="1" max="10" value="3"><span class="big">/</span><input id="d" type="number" min="1" max="10" value="4"></span></div>
+   <div class="row" style="justify-content:center;gap:24px"><div id="g"></div><div class="note" id="t" style="max-width:340px"></div></div><div class="eq math" id="r"></div>`);
+  wire(m,()=>{const a=+V(m,'a'),b=+V(m,'b'),cc=+V(m,'c'),d=+V(m,'d');if(![a,b,cc,d].every(Number.isInteger)||a<1||cc<1||b<1||d<1||a>b||cc>d||b>10||d>10){q(m,'#g').innerHTML='';return err(q(m,'#r'),B('دو کسر سره با مخرج حداکثر ۱۰.','Two proper fractions with denominators up to 10.'))}
+   const S0=260,cw=S0/b,rh=S0/d;let s=`<svg viewBox="-2 -2 ${S0+4} ${S0+4}" width="${S0}" style="direction:ltr;max-width:100%">`;
+   for(let i=0;i<b;i++)for(let j=0;j<d;j++){const inA=i<a,inC=j<cc;s+=`<rect x="${i*cw}" y="${j*rh}" width="${cw}" height="${rh}" style="fill:${inA&&inC?MC:inA?G2:inC?G1:'var(--cell)'};opacity:${inA&&inC?1:inA||inC?.45:1};stroke:var(--ink);stroke-opacity:.35"/>`}
+   q(m,'#g').innerHTML=s+'</svg>';
+   q(m,'#t').innerHTML=tr(B(`ستون‌های زرد: ${F(a,b)} — ردیف‌های سبز: ${F(cc,d)}<br>هم‌پوشانی: <b>${a*cc}</b> خانه از <b>${b*d}</b> خانه.<br>یعنی ${F(a,b)} از ${F(cc,d)}.`,`Yellow columns: ${F(a,b)} — green rows: ${F(cc,d)}<br>Overlap: <b>${a*cc}</b> of <b>${b*d}</b> squares.<br>That is ${F(a,b)} of ${F(cc,d)}.`));
+   q(m,'#r').innerHTML=`${F(a,b,1)}<span>×</span>${F(cc,d,1)}<span>=</span>${F(a+'×'+cc,b+'×'+d,1)}<span>=</span>${F(a*cc,b*d,1)}`+(gd(a*cc,b*d)>1?`<span>=</span><b style="color:var(--mc)">${RF(a*cc,b*d)}</b>`:'')});
+  const x=card(v,B('ضرب عددهای مخلوط','Multiplying mixed numbers'),`<div class="row"><span class="fin"><input id="x" value="4 1/4" style="width:120px;direction:ltr"><span class="big">×</span><input id="y" value="2/5" style="width:120px;direction:ltr"></span></div><ol class="steps" id="s"></ol><div class="eq math" id="r"></div>`);
+  wire(x,()=>{const X=parseQ(V(x,'x')),Y=parseQ(V(x,'y'));if(!X||!Y||X.n<0||Y.n<0||X.dec||Y.dec){q(x,'#s').innerHTML='';return err(q(x,'#r'),BADF)}
+   const N=X.n*Y.n,D=X.d*Y.d;q(x,'#s').innerHTML=[tr(B('عددهای مخلوط را به کسر ناسره تبدیل کنید: ','Turn mixed numbers into improper fractions: '))+`<span class="math eqi">${FQ(X)}=${F(X.n,X.d,1)}&nbsp; ${FQ(Y)}=${F(Y.n,Y.d,1)}</span>`,
+    tr(B('صورت‌ها را در هم و مخرج‌ها را در هم ضرب کنید: ','Multiply numerators and denominators: '))+`<span class="math eqi">${F(X.n,X.d,1)}×${F(Y.n,Y.d,1)}=${F(N,D,1)}</span>`,
+    tr(B('ساده کنید و به عدد مخلوط برگردانید: ','Simplify and write as a mixed number: '))+`<span class="math eqi">${F(N,D,1)}=${RF(N,D)}=${MX(N,D)}</span>`].map(s=>`<li class="on">${s}</li>`).join('');
+   q(x,'#r').innerHTML=`${FQ(X)}<span>×</span>${FQ(Y)}<span>=</span><b style="color:var(--mc)">${MX(N,D)}</b>`})}});
+
+/* 7 dividing */
+reg({id:'divf',chT:CH3,c:'#1e9e8a',ic:'÷',t:B('تقسیم کسرها','Dividing fractions'),
+ d:B('تقسیم یعنی «چند بار عدد دوم در عدد اول جا می‌شود؟» برای کسرها هم همین است.','Dividing asks “how many times does the second number fit into the first?” It is the same for fractions.'),
+ f:[B('برای تقسیم بر یک کسر، آن را برعکس کنید و ضرب کنید.','To divide by a fraction, flip it over and multiply.'),B('کسرِ برعکس‌شده را «معکوس» آن کسر می‌گویند.','The flipped fraction is called the reciprocal.'),B('قبل از تقسیم، عددهای مخلوط را به کسر ناسره تبدیل کنید.','Change mixed numbers into improper fractions before dividing.')],
+ run(v){
+  const c=card(v,null,`<div class="row"><span class="fin"><input id="x" value="3" style="width:120px;direction:ltr"><span class="big">÷</span><input id="y" value="3/4" style="width:120px;direction:ltr"></span></div><div class="chips" id="ex"></div>
+   <h3 style="margin-top:12px">${tr(B('چند تا جا می‌شود؟','How many fit?'))}</h3><div id="g"></div><div class="note" id="t"></div>
+   <h3>${tr(B('روش سریع: برعکس کن و ضرب کن','Quick method: flip and multiply'))}</h3><ol class="steps" id="s"></ol><div class="eq math" id="r"></div>`);
+  const ss=SL(c,'#s');
+  chipsEx(c,'#ex',['3 ÷ 3/4','3/4 ÷ 2','1/4 ÷ 1/3','1 1/2 ÷ 3 1/3'],z=>{const[a,b]=z.split(' ÷ ');q(c,'#x').value=a;q(c,'#y').value=b;run()});
+  const run=()=>{const X=parseQ(V(c,'x')),Y=parseQ(V(c,'y'));if(!X||!Y||X.n<0||Y.n<=0||X.dec||Y.dec||X.d>60||Y.d>60){ss([]);q(c,'#g').innerHTML='';q(c,'#t').innerHTML='';return err(q(c,'#r'),BADF)}
+   const x=X.n/X.d,y=Y.n/Y.d,k=x/y,N=X.n*Y.d,D=X.d*Y.n;
+   if(k<=24&&x>0){const W=560,mx=Math.max(x,y)*1.04,sc=(W-20)/mx,X0=10;let s=`<svg viewBox="0 0 ${W} 120" width="100%" style="direction:ltr">`;
+    s+=`<rect x="${X0}" y="10" width="${x*sc}" height="34" rx="8" style="fill:${MC};opacity:.85"/><text x="${X0+x*sc/2}" y="32" font-size="14" text-anchor="middle" style="fill:#fff;font-weight:800">${V(c,'x')}</text>`;
+    const full=Math.floor(k+1e-9);for(let i=0;i<Math.ceil(k-1e-9);i++){const w=Math.min(y,x-i*y)*sc;s+=`<rect x="${X0+i*y*sc+1}" y="54" width="${Math.max(1,w-2)}" height="34" rx="8" style="fill:${i<full?G2:'var(--cell)'};stroke:${G2};stroke-width:2;${i<full?'':'stroke-dasharray:5 4'}"/>${y*sc>26?`<text x="${X0+i*y*sc+w/2}" y="76" font-size="13" text-anchor="middle">${i+1}</text>`:''}`}
+    for(let t=0;t<=Math.floor(mx);t++)s+=`<line x1="${X0+t*sc}" x2="${X0+t*sc}" y1="94" y2="102" stroke="currentColor"/><text x="${X0+t*sc}" y="116" font-size="12" text-anchor="middle">${t}</text>`;
+    q(c,'#g').innerHTML=s+'</svg>';q(c,'#t').innerHTML=tr(B(`<b>${nf(+k.toFixed(4))}</b> تا ${V(c,'y')} در ${V(c,'x')} جا می‌شود.`,`${V(c,'y')} fits into ${V(c,'x')} <b>${nf(+k.toFixed(4))}</b> times.`))+(Math.abs(k-Math.round(k))>1e-9?' '+tr(B('آخری کامل جا نمی‌شود (نقطه‌چین).','The last one does not fit completely (dashed).')):'')}else{q(c,'#g').innerHTML='';q(c,'#t').innerHTML=''}
+   const A=[];A.push(tr(B('هر دو را به شکل کسر بنویسید (عدد صحیح روی ۱، عدد مخلوط ناسره): ','Write both as fractions (a whole number over 1, mixed numbers as improper): '))+`<span class="math eqi">${F(X.n,X.d,1)} ÷ ${F(Y.n,Y.d,1)}</span>`);
+   A.push(tr(B('کسر دوم را برعکس کنید (معکوس) و ÷ را به × تبدیل کنید: ','Flip the second fraction (its reciprocal) and change ÷ to ×: '))+`<span class="math eqi">${F(X.n,X.d,1)} × ${F(Y.d,Y.n,1)}</span>`);
+   A.push(tr(B('صورت‌ها و مخرج‌ها را در هم ضرب کنید: ','Multiply the numerators and the denominators: '))+`<span class="math eqi">${F(N,D,1)}</span>`);
+   A.push(tr(B('ساده کنید: ','Simplify: '))+`<span class="math eqi">${F(N,D,1)} = ${MX(N,D)}</span>`);ss(A);
+   q(c,'#r').innerHTML=`${FQ(X)}<span>÷</span>${FQ(Y)}<span>=</span><b style="color:var(--mc)">${MX(N,D)}</b>`};
+  ['x','y'].forEach(i=>q(c,'#'+i).oninput=run);run();
+  const w=card(v,B('کسر ÷ عدد صحیح','Fraction ÷ whole number'),`<p>${tr(B('تقسیم کسر بر یک عدد صحیح یعنی هر بخش را به همان تعداد تکه کنیم: صورت ثابت می‌ماند و مخرج ضرب می‌شود.','Dividing a fraction by a whole number splits every part into that many pieces: the numerator stays and the denominator is multiplied.'))}</p><div class="row"><span class="fin"><input id="a" type="number" min="1" max="8" value="3"><span class="big">/</span><input id="b" type="number" min="1" max="8" value="4"><span class="big">÷</span><input id="k" type="number" min="1" max="4" value="2"></span></div><div class="row" style="justify-content:center;direction:ltr" id="g"></div><div class="eq math" id="r"></div>`);
+  wire(w,()=>{const a=+V(w,'a'),b=+V(w,'b'),k=+V(w,'k');if(![a,b,k].every(Number.isInteger)||a<1||b<1||k<1||a>b||b>8||k>4){q(w,'#g').innerHTML='';return err(q(w,'#r'),B('کسر سره با مخرج حداکثر ۸ و عدد ۱ تا ۴.','A proper fraction with denominator up to 8 and a number 1–4.'))}
+   q(w,'#g').innerHTML=pie(a,b,70)+'<b class="big">÷ '+k+' =</b>'+pie(a,b*k,70);q(w,'#r').innerHTML=`${F(a,b,1)}<span>÷</span><span>${k}</span><span>=</span>${F(a,`${b}×${k}`,1)}<span>=</span><b style="color:var(--mc)">${F(a,b*k,1)}</b>`})}});
+
+/* 8 percentages */
+reg({id:'pct',chT:CH3,c:'#6aa84f',ic:'%',t:B('درصد','Percentages'),
+ d:B('درصد یعنی «از صد». درصد مقدار را به‌صورت چند قسمت از ۱۰۰ نشان می‌دهد.','Per cent means “per hundred”. A percentage shows an amount as a number out of 100.'),
+ f:[B('درصد مقدار را از ۱۰۰ نشان می‌دهد.','A percentage represents an amount out of 100.'),B('علامت درصد % است.','The symbol for percentage is %.'),B('کسر و اعشار را هم می‌شود به درصد تبدیل کرد.','Fractions and decimals can be written as percentages.')],
+ run(v){let P=25,tgt=.25,cur3=0;
+  const c=card(v,B('قسمت‌هایی از ۱۰۰','Parts of 100'),`<div class="row"><label for="p">${tr(B('درصد','Percentage'))}</label><input id="p" type="range" min="0" max="100" value="25"><b class="big math" id="pv"></b></div><div class="row" style="justify-content:center;gap:28px"><div id="g"></div><div class="note math" id="t" style="font-size:20px;line-height:2.2;text-align:center"></div></div>${hint(B('روی خانه‌های جدول هم می‌توانید بزنید.','You can also tap the squares.'))}`);
+  const b=card(v,B('ستون درصد سه‌بعدی','3D percentage column'),`<div class="cv" id="cv"></div><div class="note" id="t3"></div>${hint(B('بکشید تا بچرخد؛ با چرخ ماوس زوم کنید.','Drag to rotate; scroll to zoom.'))}`);
+  const S3=scene3(q(b,'#cv'),{dist:12,rx:-.3,auto:true});
+  if(S3){const col=new THREE.Color((getComputedStyle(document.documentElement).getPropertyValue('--mc')||'#6aa84f').trim());
+   S3.pivot.add(new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,6,48,1,true),new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.18,side:THREE.DoubleSide,roughness:.1})));
+   const base=new THREE.Mesh(new THREE.CylinderGeometry(1.65,1.65,.16,48),new THREE.MeshStandardMaterial({color:0x8a90a8,roughness:.4}));base.position.y=-3.08;S3.pivot.add(base);
+   const fill=new THREE.Mesh(new THREE.CylinderGeometry(1.42,1.42,1,48),new THREE.MeshStandardMaterial({color:col,roughness:.3,metalness:.1,emissive:col,emissiveIntensity:.18}));S3.pivot.add(fill);
+   for(let k=1;k<10;k++){const r=new THREE.Mesh(new THREE.TorusGeometry(1.53,k===5?.045:.022,8,64),new THREE.MeshBasicMaterial({color:k===5?0xffffff:0xbfc4d8,transparent:true,opacity:.75}));r.rotation.x=Math.PI/2;r.position.y=-3+k*.6;S3.pivot.add(r)}
+   S3.tick=()=>{cur3+=(tgt-cur3)*.08;const h=Math.max(.001,6*cur3);fill.scale.y=h;fill.position.y=-3+h/2}}
+  const dr=()=>{q(c,'#pv').textContent=P+'%';tgt=P/100;let s=`<svg viewBox="0 0 262 262" width="262" style="direction:ltr;max-width:100%">`;
+   for(let i=0;i<100;i++){const r=Math.floor(i/10),cc=i%10;s+=`<rect data-i="${i}" x="${1+cc*26}" y="${1+r*26}" width="24" height="24" rx="4" style="cursor:pointer;fill:${i<P?MC:'var(--cell)'};stroke:var(--ink);stroke-opacity:.2;transition:fill .2s"/>`}
+   s+=`<line x1="131" x2="131" y1="0" y2="262" style="stroke:${G1};stroke-width:2"/><line y1="131" y2="131" x1="0" x2="262" style="stroke:${G1};stroke-width:2"/>`;q(c,'#g').innerHTML=s+'</svg>';
+   q(c,'#g').querySelectorAll('[data-i]').forEach(e=>e.onclick=()=>{const i=+e.dataset.i;P=(i+1===P)?i:i+1;q(c,'#p').value=P;dr()});
+   const fr=P===0?'0':RF(P,100),dec=nf(P/100);q(c,'#t').innerHTML=`${P}% = ${F(P,100,1)} ${gd(P,100)>1&&P?'= '+fr:''}<br>= ${dec}<br><small style="font-size:14px">${TX(tr(B(`${P} قسمت از ۱۰۰ قسمت`,`${P} parts out of 100`)))}</small>`;
+   q(b,'#t3').innerHTML=`${tr(B('کسر','Fraction'))}: ${E(P?fr:'0')} &nbsp;|&nbsp; ${tr(B('اعشار','Decimal'))}: ${E(dec)} &nbsp;|&nbsp; ${tr(B('درصد','Percentage'))}: <b class="math">${P}%</b>`};
+  q(c,'#p').oninput=e=>{P=+e.target.value;dr()};dr();
+  const f=card(v,B('تبدیل کسر به درصد','Fraction → percentage'),`<p>${tr(B('کسر را به اعشار تبدیل کنید (صورت ÷ مخرج)، بعد در ۱۰۰ ضرب کنید.','Change the fraction to a decimal (numerator ÷ denominator), then multiply by 100.'))}</p><div class="row"><input id="x" value="3/4" style="width:120px;direction:ltr"></div><ol class="steps" id="s"></ol><div class="eq math" id="r"></div>`);
+  wire(f,()=>{const X=parseQ(V(f,'x'));if(!X||X.n<0||X.dec||X.d>999){q(f,'#s').innerHTML='';return err(q(f,'#r'),BADF)}
+   q(f,'#s').innerHTML=[tr(B('صورت را بر مخرج تقسیم کنید: ','Divide the numerator by the denominator: '))+`<span class="math">${X.n} ÷ ${X.d} = ${decS(X.n,X.d)}</span>`,tr(B('در ۱۰۰ ضرب کنید: ','Multiply by 100: '))+`<span class="math">${decS(X.n,X.d)} × 100 = ${decS(X.n*100,X.d)}%</span>`].map(s=>`<li class="on">${s}</li>`).join('');
+   q(f,'#r').innerHTML=`${FQ(X)}<span>=</span><b style="color:var(--mc)">${decS(X.n*100,X.d)}%</b>`})}});
+
+/* 9 FDP triangle */
+const COMMON=[[1,10],[1,4],[1,3],[1,2],[2,3],[3,4],[1,5],[1,8]];
+reg({id:'fdp',chT:CH3,c:'#21a1a1',ic:'⟲',t:B('کسر، اعشار و درصد','Fractions, decimals & percentages'),
+ d:B('هر عدد را می‌شود به‌صورت کسر، اعشار یا درصد نوشت؛ هر کدام کاربرد خودش را دارد.','Any number can be written as a fraction, a decimal or a percentage; each has its own everyday uses.'),
+ f:[B('این سه شکل با هم برابرند و به هم تبدیل می‌شوند.','The three forms are equal and interchangeable.'),B('برای تبدیل هر شکل به دیگری روش مشخصی وجود دارد.','There is a set method for converting between each type.')],
+ run(v){
+  const c=card(v,B('مثلث تبدیل','Conversion triangle'),`<div class="row"><label for="x">${tr(B('یک کسر، اعشار یا درصد بنویسید','Type a fraction, decimal or percentage'))}</label><input id="x" value="1/2" style="width:140px;direction:ltr"></div><div class="chips" id="ex"></div><div id="tri"></div><ol class="steps" id="s"></ol>`);
+  chipsEx(c,'#ex',['1/2','0.75','40%','1/3','0.125','2/7'],z=>{q(c,'#x').value=z;run()});
+  const run=()=>{let s=V(c,'x').replace(/٪/g,'%'),pc=/%$/.test(s);if(pc)s=s.slice(0,-1).trim();const X=parseQ(s);if(!X||X.n<0||X.d>9999){q(c,'#tri').innerHTML='';q(c,'#s').innerHTML='';return err(q(c,'#tri'),B('مثل 3/4 یا 0.75 یا 75% بنویسید.','Type something like 3/4, 0.75 or 75%.'))}
+   let[n,d]=pc?red(X.n,X.d*100):red(X.n,X.d);const fr=d===1?String(n):`${n}/${d}`,dc=decS(n,d),pv=decS(n*100,d)+'%';
+   const ex=dex(n,d),dsv=`${ex.ip}${ex.pre||ex.rep?'.':''}${ex.pre}${ex.rep?`<tspan text-decoration="overline">${ex.rep}</tspan>`:''}`,ep=dex(n*100,d),psv=`${ep.ip}${ep.pre||ep.rep?'.':''}${ep.pre}${ep.rep?`<tspan text-decoration="overline">${ep.rep}</tspan>`:''}%`;
+   const fs=t=>Math.max(14,Math.min(30,190/String(t).replace(/<[^>]+>/g,'').length));
+   const nd=(x,y,col,lab,body)=>`<circle cx="${x}" cy="${y}" r="62" style="fill:color-mix(in srgb,${col},transparent 78%);stroke:${col};stroke-width:3"/>${body}<text x="${x}" y="${y+40}" font-size="13" text-anchor="middle" style="font-weight:700">${tr(lab)}</text>`;
+   const ar=(x1,y1,x2,y2,col,lab,lx,ly)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${col};stroke-width:5;stroke-linecap:round" marker-end="url(#ah${col.slice(1)})"/><text x="${lx}" y="${ly}" font-size="12" text-anchor="middle" style="font-weight:700">${lab}</text>`;
+   const mk=col=>`<marker id="ah${col.slice(1)}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${col}"/></marker>`;
+   const A1='#f0a500',A2='#c2378f';
+   let svg=`<svg viewBox="0 0 600 400" width="100%" style="direction:ltr;max-width:640px;display:block;margin:auto"><defs>${mk(A1)}${mk(A2)}</defs>`;
+   svg+=ar(255,105,120,280,A2,tr(B('صورت ÷ مخرج','num ÷ den')),150,170)+ar(140,300,275,125,A1,tr(B('روی 10، 100، … و ساده','over 10, 100… simplify')),245,230);
+   svg+=ar(345,105,480,280,A2,tr(B('اعشار، بعد ×100','decimal, then ×100')),455,170)+ar(460,300,325,125,A1,tr(B('روی 100 و ساده','over 100, simplify')),355,230);
+   svg+=ar(170,345,420,345,A1,'× 100',300,335)+ar(420,375,170,375,A2,'÷ 100',300,395);
+   svg+=nd(300,72,'#7cb518',B('کسر','Fraction'),d===1?`<text x="300" y="80" font-size="30" text-anchor="middle" style="font-weight:800">${n}</text>`:`<text x="300" y="62" font-size="${fs(n)}" text-anchor="middle" style="font-weight:800">${n}</text><line x1="${300-Math.max(String(n).length,String(d).length)*9-6}" x2="${300+Math.max(String(n).length,String(d).length)*9+6}" y1="70" y2="70" stroke="currentColor" stroke-width="2.5"/><text x="300" y="${70+fs(d)}" font-size="${fs(d)}" text-anchor="middle" style="font-weight:800">${d}</text>`);
+   svg+=nd(105,330,'#21a1a1',B('اعشار','Decimal'),`<text x="105" y="338" font-size="${fs(dsv)}" text-anchor="middle" style="font-weight:800">${dsv}</text>`)+nd(495,330,'#f0b400',B('درصد','Percentage'),`<text x="495" y="338" font-size="${fs(psv)}" text-anchor="middle" style="font-weight:800">${psv}</text>`);
+   q(c,'#tri').innerHTML=svg+'</svg>';
+   const L=[];if(X.dec&&!pc){const k=s.split('.')[1].length;L.push(tr(B('اعشار به کسر: ','Decimal → fraction: '))+`<span class="math eqi">${s} = ${F(X.n,X.d,1)} = ${F(n,d)}</span> `+tr(B(`(${k} رقم اعشار، پس مخرج ${X.d})`,`(${k} decimal place${k>1?'s':''}, so the denominator is ${X.d})`)));L.push(tr(B('اعشار به درصد: ','Decimal → percentage: '))+`<span class="math">${s} × 100 = ${pv}</span>`)}
+   else if(pc){L.push(tr(B('درصد به اعشار: ','Percentage → decimal: '))+`<span class="math">${s} ÷ 100 = ${dc}</span>`);L.push(tr(B('درصد به کسر: ','Percentage → fraction: '))+`<span class="math eqi">${F(s,100,1)} = ${F(n,d)}</span>`)}
+   else{L.push(tr(B('کسر به اعشار: ','Fraction → decimal: '))+`<span class="math">${n} ÷ ${d} = ${dc}</span>`);L.push(tr(B('اعشار به درصد: ','Decimal → percentage: '))+`<span class="math">${dc} × 100 = ${pv}</span>`)}
+   if(ex.rep)L.push(tr(B('خط روی رقم‌ها یعنی آن رقم‌ها تا بی‌نهایت تکرار می‌شوند.','The bar over digits means they repeat forever.')));
+   q(c,'#s').innerHTML=L.map(x=>`<li class="on">${x}</li>`).join('')};
+  q(c,'#x').oninput=run;run();
+  const t=card(v,B('عددهای روزمره','Everyday numbers to remember'),`<div class="scroll"><table class="tbl"><thead><tr><th>${tr(B('اعشار','Decimal'))}</th><th>${tr(B('کسر','Fraction'))}</th><th>${tr(B('درصد','Percentage'))}</th></tr></thead><tbody>${COMMON.map(([n,d])=>`<tr data-f="${n}/${d}" tabindex="0"><td class="math">${decS(n,d)}</td><td class="math">${F(n,d)}</td><td class="math">${decS(n*100,d)}%</td></tr>`).join('')}</tbody></table></div>${hint(B('روی هر ردیف بزنید تا در مثلث نمایش داده شود.','Tap a row to show it on the triangle.'))}`);
+  t.querySelectorAll('tr[data-f]').forEach(r=>r.onclick=r.onkeydown=e=>{if(e.key&&e.key!=='Enter')return;q(c,'#x').value=r.dataset.f;run();sparkEl(r);c.scrollIntoView({behavior:'smooth'})})}});
+
+/* 10 percentage of an amount + mental */
+reg({id:'pctof',chT:CH3,c:'#f0a500',ic:'%×',t:B('درصدی از یک مقدار و محاسبهٔ ذهنی','Percentage of an amount & mental methods'),
+ d:B('درصدی از یک مقدار یعنی آن درصد چه مقداری از کل را نشان می‌دهد. چند ترفند ساده هم محاسبه را آسان می‌کند.','A percentage of an amount tells you how much of the whole that percentage is. A few simple tricks make it easier.'),
+ f:[B('درصد را به اعشار تبدیل کنید و در کل ضرب کنید.','Change the percentage to a decimal and multiply by the total.'),B('یا درصد را به کسر تبدیل کنید و در کل ضرب کنید.','Or change it to a fraction and multiply by the total.'),B('درصدهای سخت را به ۱۰٪، ۵٪ و ۱٪ بشکنید.','Break hard percentages into 10%, 5% and 1%.'),B('a٪ از b همان b٪ از a است.','a% of b is the same as b% of a.')],
+ run(v){
+  const c=card(v,B('درصدی از یک مقدار','Percentage of an amount'),`<p>${tr(B('در یک پایه ۸۰ دانش‌آموز هستند و ۶۰٪ آن‌ها ساز می‌زنند. چند نفر ساز می‌زنند؟','A year group has 80 students and 60% play an instrument. How many play?'))}</p>
+   <div class="row"><span class="fin"><input id="p" type="number" min="0" max="500" value="60"><span class="big">%</span></span><span>${tr(B('از','of'))}</span><input id="N" type="number" min="0" value="80"></div><div id="g"></div>
+   <div class="row" style="align-items:flex-start;gap:24px"><div><b>${tr(B('با اعشار','Using a decimal'))}</b><div class="note math" id="m1"></div></div><div><b>${tr(B('با کسر','Using a fraction'))}</b><div class="note math" id="m2"></div></div></div>
+   <div class="facts" style="text-align:center">${tr(B('درصدی از مقدار = درصد ÷ ۱۰۰ × کل','Percentage of amount = percentage ÷ 100 × total'))}</div>`);
+  wire(c,()=>{const p=+V(c,'p'),N=+V(c,'N');if(!(p>=0)||!(N>=0)||V(c,'p')===''||V(c,'N')===''){q(c,'#g').innerHTML='';return err(q(c,'#m1'),BADN)}const r=p*N/100;
+   const W=560,mxp=Math.max(100,p),X=x=>20+x/mxp*(W-40);let s=`<svg viewBox="0 0 ${W} 150" width="100%" style="direction:ltr">`;
+   s+=`<rect x="20" y="16" width="${W-40}" height="30" rx="8" style="fill:var(--cell);stroke:var(--gb)"/><rect x="20" y="16" width="${X(p)-20}" height="30" rx="8" style="fill:${G2}"/><text x="14" y="36" font-size="12" text-anchor="end">%</text>`;
+   s+=`<rect x="20" y="86" width="${X(100)-20}" height="30" rx="8" style="fill:var(--cell);stroke:var(--gb)"/><rect x="20" y="86" width="${X(p)-20}" height="30" rx="8" style="fill:${MC}"/>`;
+   s+=`<line x1="${X(p)}" x2="${X(p)}" y1="8" y2="124" stroke="currentColor" stroke-dasharray="5 4"/><text x="${X(p)}" y="62" font-size="14" text-anchor="middle" style="font-weight:800">${p}%</text><text x="${X(p)}" y="142" font-size="14" text-anchor="middle" style="font-weight:800">${nf(r)}</text><text x="${X(100)}" y="142" font-size="12" text-anchor="middle">${nf(N)}</text><text x="${X(100)}" y="62" font-size="12" text-anchor="middle">100%</text>`;
+   q(c,'#g').innerHTML=s+'</svg>';
+   q(c,'#m1').innerHTML=`${p}% = ${p} ÷ 100 = ${nf(p/100)}<br>${nf(p/100)} × ${nf(N)} = <b>${nf(r)}</b>`;
+   q(c,'#m2').innerHTML=`<span class="eqi">${p}% = ${F(p,100,1)}${gd(p,100)>1&&p?' = '+RF(p,100):''}<br>${RF(p,100)} × ${nf(N)} = <b>${nf(r)}</b></span>`});
+  const m=card(v,B('ساده کردن: شکستن درصد','Simplifying: break the percentage up'),`<p>${tr(B('قیمت یک دوچرخه ۲۱٪ افزایش می‌یابد. ۲۱٪ را به ۱۰٪ + ۱۰٪ + ۱٪ بشکنید.','A bike’s price rises by 21%. Break 21% into 10% + 10% + 1%.'))}</p>
+   <div class="row"><span class="fin"><input id="p" type="number" min="1" max="100" value="21"><span class="big">%</span></span><span>${tr(B('از','of'))}</span><input id="N" type="number" min="1" value="${df(25000000,600)}" style="width:170px"><span>${df('تومان','$')}</span><label><input id="inc" type="checkbox" checked style="width:auto"> ${tr(B('به قیمت اضافه شود','add to the price'))}</label></div><ol class="steps" id="s"></ol><div class="eq math" id="r"></div>`);
+  wire(m,()=>{const p=+V(m,'p'),N=+V(m,'N'),inc=q(m,'#inc').checked;if(!Number.isInteger(p)||p<1||p>100||!(N>0)){q(m,'#s').innerHTML='';return err(q(m,'#r'),BADN)}
+   const parts=[];let r=p;[50,10,5,1].forEach(k=>{while(r>=k){parts.push(k);r-=k}});const val=k=>N*k/100,how=k=>k===50?B('نصف کل','half the total'):k===10?B('کل ÷ ۱۰','total ÷ 10'):k===5?B('نصفِ ۱۰٪','half of 10%'):B('کل ÷ ۱۰۰','total ÷ 100');
+   const sum=p*N/100;const L=[tr(B(`${p}٪ را بشکنید: `,`Split ${p}%: `))+`<span class="math">${parts.map(k=>k+'%').join(' + ')}</span>`];
+   [...new Set(parts)].forEach(k=>L.push(`${k}% ${tr(B('از','of'))} ${nf(N)} = <b>${cur(val(k))}</b> <small>(${tr(how(k))})</small>`));
+   L.push(tr(B('جمع کنید: ','Add them up: '))+`<span class="math">${parts.map(k=>nf(val(k))).join(' + ')} = ${nf(sum)}</span> → <b>${cur(sum)}</b>`);if(inc)L.push(tr(B('به قیمت اولیه اضافه کنید: ','Add to the original price: '))+`<span class="math">${nf(N)} + ${nf(sum)} = ${nf(N+sum)}</span> → <b>${cur(N+sum)}</b>`);
+   q(m,'#s').innerHTML=L.map(x=>`<li class="on">${x}</li>`).join('');q(m,'#r').innerHTML=`<b style="color:var(--mc)">${cur(inc?N+sum:sum)}</b>`});
+  const w=card(v,B('جابه‌جایی، دوبرابر و نصف','Switching, doubling and halving'),`<div class="row"><span class="fin"><input id="a" type="number" min="1" max="100" value="30"><span class="big">%</span></span><span>${tr(B('از','of'))}</span><input id="b" type="number" min="1" value="10"></div><div class="row" id="dots" style="justify-content:center;gap:30px"></div><div class="note" id="t"></div><ol class="steps" id="s"></ol>`);
+  wire(w,()=>{const a=+V(w,'a'),b=+V(w,'b');if(!(a>0)||!(b>0)){q(w,'#s').innerHTML=q(w,'#dots').innerHTML='';return err(q(w,'#t'),BADN)}const r=a*b/100;
+   const dg=(n,k)=>{if(n>60||!Number.isInteger(n))return'';const cols=n<=12?2:6;let s=`<div style="display:grid;grid-template-columns:repeat(${cols},16px);gap:5px;direction:ltr">`;for(let i=0;i<n;i++)s+=`<i style="width:16px;height:16px;border-radius:50%;background:${i<k?MC:'color-mix(in srgb,var(--mc),transparent 70%)'}"></i>`;return s+'</div>'};
+   q(w,'#dots').innerHTML=Number.isInteger(r)&&Number.isInteger(a)&&Number.isInteger(b)?`<div>${dg(b,r)}<small>${a}% ${tr(B('از','of'))} ${b}</small></div><b class="big">=</b><div>${dg(a,r)}<small>${b}% ${tr(B('از','of'))} ${a}</small></div>`:'';
+   q(w,'#t').innerHTML=`<span class="big">${a}٪ ${tr(B('از','of'))} ${b} = ${b}٪ ${tr(B('از','of'))} ${a} = ${nf(r)}</span>`.replace(/٪/g,S.lang==='fa'?'٪':'%');
+   const L=[];if(Number.isInteger(10/a)&&a<10){const f=10/a;L.push(tr(B('دوبرابر و نصف: درصد را ×','Doubling and halving: multiply the percentage by '))+f+tr(B(' و مقدار را ÷',' and divide the amount by '))+f+`: ${a}% ${tr(B('از','of'))} ${b} = 10% ${tr(B('از','of'))} ${nf(b/f)} = ${nf(r)}`)}
+   else if(a%10===0&&a>10){const f=a/10;L.push(tr(B('دوبرابر و نصف: درصد را ÷','Doubling and halving: divide the percentage by '))+f+tr(B(' و مقدار را ×',' and multiply the amount by '))+f+`: ${a}% ${tr(B('از','of'))} ${b} = 10% ${tr(B('از','of'))} ${nf(b*f)} = ${nf(r)}`)}
+   L.push(tr(B('یک طرف را بزرگ و طرف دیگر را به همان نسبت کوچک کنید؛ جواب تغییر نمی‌کند.','Scale one side up and the other down by the same factor: the answer does not change.')));q(w,'#s').innerHTML=L.map(x=>`<li class="on">${x}</li>`).join('')})}});
+
+/* 11 percentage change */
+const twoBars=(items,mx)=>{const W=560,H=170,bw=90,gap=(W-items.length*bw)/(items.length+1);let s=`<svg viewBox="0 0 ${W} ${H+40}" width="100%" style="direction:ltr;max-width:${W}px;display:block;margin:auto">`;
+ items.forEach((it,i)=>{const x=gap+i*(bw+gap);let y=H;(it.parts||[[it.v,it.col]]).forEach(([v,col])=>{const h=Math.max(1,v/mx*(H-20));y-=h;s+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="6" style="fill:${col}"/>`});
+  s+=`<text x="${x+bw/2}" y="${y-6}" font-size="14" text-anchor="middle" style="font-weight:800">${it.top||''}</text><text x="${x+bw/2}" y="${H+20}" font-size="13" text-anchor="middle">${it.lab}</text>`});return s+'</svg>'};
+reg({id:'pchg',chT:CH3,c:'#c2a514',ic:'↗',t:B('تغییر درصدی، افزایش، کاهش و درصد معکوس','Percentage change, increase, decrease & reverse'),
+ d:B('با درصد می‌توان تغییر را اندازه گرفت، مقدار جدید را حساب کرد، یا از مقدار جدید به مقدار اولیه برگشت.','Percentages measure a change, give the new value after an increase or decrease, or take you back to the original amount.'),
+ f:[B('تغییر درصدی = (افزایش یا کاهش ÷ مقدار اولیه) × ۱۰۰٪','Percentage change = (increase or decrease ÷ original amount) × 100%'),B('برای افزایش درصدی، مقدار حساب‌شده را به مقدار اولیه اضافه کنید؛ برای کاهش، کم کنید.','For an increase add the calculated amount to the original; for a decrease subtract it.'),B('در درصد معکوس، مقدار اولیه ۱۰۰٪ است؛ اول ارزش ۱٪ را پیدا کنید.','In reverse percentages the original is 100%: first find what 1% is worth.')],
+ run(v){
+  const c=card(v,B('پیدا کردن تغییر درصدی','Finding the percentage change'),`<div class="row"><label>${tr(B('مقدار اولیه','Original'))}</label><input id="o" type="number" min="0" value="15"><label>${tr(B('مقدار جدید','New'))}</label><input id="n" type="number" min="0" value="36"></div><div class="chips" id="ex"></div><div id="g"></div><ol class="steps" id="s"></ol><div class="eq math" id="r"></div>`);
+  chipsEx(c,'#ex',[{l:B('ماهی‌های آکواریوم: ۱۵ → ۳۶','Aquarium fish: 15 → 36'),o:15,n:36},{l:B('سود فروش تی‌شرت','T-shirt profit'),o:df(200000,10),n:df(500000,25)},{l:B('کاهش قیمت','Price cut'),o:df(800000,40),n:df(600000,30)}],z=>{q(c,'#o').value=z.o;q(c,'#n').value=z.n;run()});
+  const run=()=>{const o=+V(c,'o'),n=+V(c,'n');if(!(o>0)||!(n>=0)||V(c,'n')===''){q(c,'#g').innerHTML=q(c,'#s').innerHTML='';return err(q(c,'#r'),BADN)}const d=n-o,p=d/o*100,up=d>=0;
+   q(c,'#g').innerHTML=twoBars([{v:o,col:G1,lab:tr(B('اولیه','original')),top:nf(o)},{parts:up?[[o,G1],[d,G2]]:[[n,G1]],lab:tr(B('جدید','new')),top:nf(n)}],Math.max(o,n));
+   q(c,'#s').innerHTML=[tr(B(up?'مقدار افزایش: ':'مقدار کاهش: ',up?'Increase: ':'Decrease: '))+`<span class="math">${nf(n)} − ${nf(o)} = ${nf(Math.abs(d))}</span>`,tr(B('بر مقدار اولیه تقسیم کنید و در ۱۰۰ ضرب کنید: ','Divide by the original and multiply by 100: '))+`<span class="math eqi">${F(nf(Math.abs(d)),nf(o),1)} × 100% = ${nf(+Math.abs(p).toFixed(2))}%</span>`].map(x=>`<li class="on">${x}</li>`).join('');
+   q(c,'#r').innerHTML=`<b style="color:var(--mc)">${TX(tr(B(up?'افزایش':'کاهش',up?'Increase':'Decrease'))+' '+nf(+Math.abs(p).toFixed(2))+'%')}</b>`};
+  ['o','n'].forEach(i=>q(c,'#'+i).oninput=run);run();
+  const id=card(v,B('افزایش و کاهش درصدی','Percentage increase and decrease'),`<div class="row"><span class="fin"><input id="v" type="number" min="0" value="380" style="width:150px"><select id="k"><option value="1">${tr(B('افزایش','increase'))}</option><option value="-1">${tr(B('کاهش','decrease'))}</option></select><input id="p" type="number" min="0" max="100" value="25"><span class="big">%</span></span></div><div class="chips" id="ex"></div><div id="g"></div>
+   <div class="row" style="align-items:flex-start;gap:24px"><div><b>${tr(B('روش دو مرحله‌ای','Two-step method'))}</b><div class="note math" id="m1"></div></div><div><b>${tr(B('روش یک مرحله‌ای (ضریب)','One-step method (multiplier)'))}</b><div class="note math" id="m2"></div></div></div>`);
+  chipsEx(id,'#ex',[{l:B('بیسکویت ۳۸۰ گرمی، ۲۵٪ اضافه','380 g biscuits, 25% extra'),v:380,k:'1',p:25},{l:B('تی‌شرت با ۱۵٪ تخفیف','T-shirt, 15% off'),v:df(400000,12),k:'-1',p:15}],z=>{q(id,'#v').value=z.v;q(id,'#k').value=z.k;q(id,'#p').value=z.p;q(id,'#v').oninput()});
+  wire(id,()=>{const x=+V(id,'v'),k=+V(id,'k'),p=+V(id,'p');if(!(x>=0)||!(p>=0)||p>100&&k<0){q(id,'#g').innerHTML='';return err(q(id,'#m1'),BADN)}const ch=x*p/100,nw=x+k*ch,mu=1+k*p/100;
+   q(id,'#g').innerHTML=twoBars([{v:x,col:G1,lab:tr(B('اولیه','original')),top:nf(x)},{v:ch,col:G2,lab:(k>0?'+ ':'− ')+p+'%',top:nf(ch)},{parts:k>0?[[x,G1],[ch,G2]]:[[nw,G1]],lab:tr(B('جدید','new')),top:nf(nw)}],Math.max(x,nw));
+   q(id,'#m1').innerHTML=`<span class="eqi">${F(p,100,1)} × ${nf(x)} = ${nf(ch)}</span><br>${nf(x)} ${k>0?'+':'−'} ${nf(ch)} = <b>${nf(nw)}</b>`;
+   q(id,'#m2').innerHTML=`100% ${k>0?'+':'−'} ${p}% = ${100+k*p}% = ${nf(mu)}<br>${nf(x)} × ${nf(mu)} = <b>${nf(nw)}</b>`});
+  const rv=card(v,B('درصد معکوس','Reverse percentages'),`<p>${tr(B('مقدار بعد از تغییر را می‌دانیم؛ مقدار اولیه چقدر بوده است؟','We know the value after the change. What was the original?'))}</p><div class="row"><label>${tr(B('مقدار جدید','New value'))}</label><span class="fin"><input id="v" type="number" min="0" value="${df(3510000000,351000)}" style="width:170px"><select id="k"><option value="1">${tr(B('بعد از افزایش','after an increase of'))}</option><option value="-1">${tr(B('بعد از کاهش','after a decrease of'))}</option></select><input id="p" type="number" min="0" max="500" value="30"><span class="big">%</span></span></div><div class="chips" id="ex"></div><div id="g"></div><ol class="steps" id="s"></ol><div class="eq math" id="r"></div>`);
+  chipsEx(rv,'#ex',[{l:B('قیمت خانه: ۳۰٪ افزایش','House price: 30% rise'),v:df(3510000000,351000),k:'1',p:30},{l:B('فروش DVD: ۷۵٪ کاهش','DVD sales: 75% fall'),v:32000000,k:'-1',p:75}],z=>{q(rv,'#v').value=z.v;q(rv,'#k').value=z.k;q(rv,'#p').value=z.p;q(rv,'#v').oninput()});
+  wire(rv,()=>{const x=+V(rv,'v'),k=+V(rv,'k'),p=+V(rv,'p'),P=100+k*p;if(!(x>0)||!(p>=0)||P<=0){q(rv,'#g').innerHTML=q(rv,'#s').innerHTML='';return err(q(rv,'#r'),BADN)}const one=x/P,o=one*100;
+   q(rv,'#g').innerHTML=twoBars([{v:100,col:G1,lab:tr(B('اولیه = ؟','original = ?')),top:'100%'},{parts:k>0?[[100,G1],[p,G2]]:[[P,G3]],lab:nf(x),top:P+'%'}],Math.max(100,P));
+   q(rv,'#s').innerHTML=[tr(B(`مقدار جدید ${P}٪ مقدار اولیه است.`,`The new value is ${P}% of the original.`)),tr(B('ارزش ۱٪: ','Work out 1%: '))+`<span class="math">${nf(x)} ÷ ${P} = ${nf(+one.toFixed(4))}</span>`,tr(B('ضرب در ۱۰۰ برای ۱۰۰٪: ','Multiply by 100 for 100%: '))+`<span class="math">${nf(+one.toFixed(4))} × 100 = ${nf(+o.toFixed(2))}</span>`].map(x=>`<li class="on">${x}</li>`).join('');
+   q(rv,'#r').innerHTML=`${TX(tr(B('مقدار اولیه','Original'))+' =')}<b style="color:var(--mc)">${nf(+o.toFixed(2))}</b>`})}});
+
+/* 12 growth, decay & compound interest */
+reg({id:'growth',chT:CH3,c:'#2e8b57',ic:'📈',t:B('رشد، زوال و بهرهٔ مرکب','Growth, decay & compound interest'),
+ d:B('اگر مقداری هر سال با درصد ثابتی زیاد یا کم شود، با ضریب درصدی می‌توان آینده را پیش‌بینی کرد.','If a quantity changes by the same percentage every year, a percentage multiplier predicts the future.'),
+ f:[B('افزایش درصدی تکراری، رشد نمایی می‌سازد.','Repeated percentage increase produces exponential growth.'),B('کاهش تکراری را زوال (استهلاک) می‌گویند.','Repeated decrease is called decay (depreciation).'),B('N = N₀ × (ضریب)ⁿ','N = N₀ × (multiplier)ⁿ'),B('بهرهٔ مرکب روی اصل پول به‌اضافهٔ بهره‌های قبلی حساب می‌شود.','Compound interest is worked out on the original amount plus the interest already earned.')],
+ run(v){
+  const c=card(v,B('رشد و زوال','Growth and decay'),`<div class="row"><label>N₀</label><span class="fin"><input id="N" type="number" min="1" value="10000" style="width:150px"><select id="k"><option value="1">${tr(B('رشد','growth'))}</option><option value="-1">${tr(B('زوال','decay'))}</option></select><input id="p" type="number" min="0" max="100" value="15"><span class="big">%</span></span><label for="n">${tr(B('سال','years'))}</label><input id="n" type="range" min="1" max="15" value="3"><b class="math" id="nv"></b></div><div class="chips" id="ex"></div><div id="g"></div><ol class="steps" id="s"></ol><div class="eq math" id="r"></div>`);
+  chipsEx(c,'#ex',[{l:B('مشترکان سرویس فیلم: ۱۵٪ رشد','Streaming subscribers: 15% growth'),N:10000,k:'1',p:15,n:3},{l:B('ارزش خودرو: ۲۰٪ کاهش سالانه','Car value: 20% fall a year'),N:df(900000000,9000),k:'-1',p:20,n:2}],z=>{['N','k','p','n'].forEach(i=>q(c,'#'+i).value=z[i]);q(c,'#N').oninput()});
+  wire(c,()=>{const N=+V(c,'N'),k=+V(c,'k'),p=+V(c,'p'),n=+V(c,'n');q(c,'#nv').textContent=n;if(!(N>0)||!(p>=0)||p>100){q(c,'#g').innerHTML='';return err(q(c,'#r'),BADN)}const m=1+k*p/100,vals=[...Array(n+1)].map((_,i)=>N*m**i);
+   q(c,'#g').innerHTML=chart(vals.map((_,i)=>i),[{type:'bar',v:vals,col:k>0?G2:G3},{type:'line',v:vals,col:k>0?'#2e8b57':'#c2378f'}]);
+   q(c,'#s').innerHTML=[tr(B('درصد را به ضریب تبدیل کنید: ','Turn the percentage into a multiplier: '))+`<span class="math">100% ${k>0?'+':'−'} ${p}% = ${100+k*p}% → × ${nf(m)}</span>`,tr(B('در فرمول بگذارید: ','Put the numbers into the formula: '))+`<span class="math">N = ${nf(N)} × (${nf(m)})${sup(n)} = ${nf(N)} × ${nf(+(m**n).toFixed(6))} = ${nf(+(N*m**n).toFixed(2))}</span>`].map(x=>`<li class="on">${x}</li>`).join('');
+   q(c,'#r').innerHTML=`${TX(tr(B(`بعد از ${n} سال:`,`After ${n} years:`)))}<b style="color:var(--mc)">${nf(+vals[n].toFixed(2))}</b>`});
+  const ci=card(v,B('بهرهٔ مرکب در برابر بهرهٔ ساده','Compound vs simple interest'),`<div class="row"><label>${tr(B('سرمایه','Amount'))}</label><input id="P" type="number" min="1" value="${df(100000000,10000)}" style="width:170px"><label>${tr(B('نرخ سود','Rate'))}</label><span class="fin"><input id="r" type="number" min="0" max="100" value="10"><span class="big">%</span></span><label for="n">${tr(B('سال','years'))}</label><input id="n" type="range" min="1" max="30" value="25"><b class="math" id="nv"></b></div><div class="chips" id="ex"></div>${legend([[G2,B('بهرهٔ مرکب','Compound interest')],[G3,B('بهرهٔ ساده','Simple interest')]])}<div id="g"></div><div class="note" id="t"></div>`);
+  chipsEx(ci,'#ex',[{l:B('پس‌انداز ۱۰٪','Savings at 10%'),P:df(100000000,10000),r:10,n:25},{l:B('وام موتورسیکلت ۱۸٪ (۳ سال)','Motorbike loan at 18% (3 years)'),P:df(50000000,5000),r:18,n:3}],z=>{['P','r','n'].forEach(i=>q(ci,'#'+i).value=z[i]);q(ci,'#P').oninput()});
+  wire(ci,()=>{const P=+V(ci,'P'),r=+V(ci,'r'),n=+V(ci,'n');q(ci,'#nv').textContent=n;if(!(P>0)||!(r>=0)){q(ci,'#g').innerHTML='';return err(q(ci,'#t'),BADN)}const m=1+r/100,yr=[...Array(n+1)].map((_,i)=>i),cp=yr.map(i=>P*m**i),sp=yr.map(i=>P*(1+r*i/100));
+   q(ci,'#g').innerHTML=chart(yr,[{type:'bar',v:sp,col:G3},{type:'bar',v:cp,col:G2},{type:'line',v:cp,col:'#e08a00',dash:1}]);
+   q(ci,'#t').innerHTML=`${tr(B('مرکب','Compound'))}: <span class="math">${nf(P)} × (${nf(m)})${sup(n)}</span> = <b>${cur(+cp[n].toFixed(2))}</b><br>${tr(B('ساده','Simple'))}: <span class="math">${nf(P)} + ${n} × ${nf(+(P*r/100).toFixed(2))}</span> = <b>${cur(+sp[n].toFixed(2))}</b><br>${tr(B('تفاوت','Difference'))}: ${cur(+(cp[n]-sp[n]).toFixed(2))}`})}});
+
+/* 13 recurring decimals */
+reg({id:'recur',chT:CH3,c:'#16a085',ic:'0.3̅',t:B('اعشار متناوب','Recurring decimals'),
+ d:B('بعضی اعشارها تمام می‌شوند (مختوم) و بعضی یک دسته رقم را تا بی‌نهایت تکرار می‌کنند (متناوب). هر اعشار متناوب را می‌توان دقیقاً به کسر تبدیل کرد.','Some decimals end (terminating) and some repeat a set of digits forever (recurring). Every recurring decimal can be turned exactly into a fraction.'),
+ f:[B('اعشار متناوب بی‌نهایت رقم دارد.','A recurring decimal has infinitely many digits.'),B('خط روی رقم‌ها یعنی آن دسته تکرار می‌شود.','A bar over the digits shows the repeating set.'),B('اگر مخرجِ کسرِ ساده‌شده فقط عامل‌های ۲ و ۵ داشته باشد، اعشار مختوم است.','If the simplified denominator has only the prime factors 2 and 5, the decimal terminates.'),B('برای تبدیل به کسر، بخش تکراری را با تفریق حذف کنید.','To convert to a fraction, subtract away the recurring part.')],
+ run(v){
+  const c=card(v,B('چرا ارقام تکرار می‌شوند؟','Why do the digits repeat?'),`<div class="row"><span class="fin"><input id="n" type="number" min="1" max="999" value="1"><span class="big">÷</span><input id="d" type="number" min="2" max="999" value="7"></span></div><div class="chips" id="ex"></div><div class="calc math" id="cd"></div><ol class="steps" id="s"></ol><div class="note" id="pf"></div>`);
+  chipsEx(c,'#ex',['1/3','1/7','5/6','1/8','4/11','3/40'],z=>{const[a,b]=z.split('/');q(c,'#n').value=a;q(c,'#d').value=b;q(c,'#n').oninput()});
+  wire(c,()=>{const n=+V(c,'n'),d=+V(c,'d');if(![n,d].every(Number.isInteger)||n<1||d<2||d>999){q(c,'#s').innerHTML='';q(c,'#cd').innerHTML='';return err(q(c,'#pf'),BADN)}
+   const ex=dex(n,d);let raw=`${ex.ip}.${ex.pre}${ex.rep.repeat(Math.ceil(14/Math.max(1,ex.rep.length)))}`.slice(0,16);if(!ex.pre&&!ex.rep)raw=String(ex.ip);
+   q(c,'#cd').innerHTML=`<span>${raw}</span><span class="arr">${S.lang==='fa'?'←':'→'}</span><span>${decH(ex)}</span>`;
+   const rows=ex.rows.slice(0,12);q(c,'#s').innerHTML=(ex.ip?`<li class="on">${tr(B(`بخش صحیح: ${n} ÷ ${d} = ${ex.ip} و باقی‌ماندهٔ ${n%d}`,`Whole part: ${n} ÷ ${d} = ${ex.ip} remainder ${n%d}`))}</li>`:`<li class="on">${tr(B(`${d} در ${n} نمی‌رود؛ ممیز می‌گذاریم و ${n} را به رقم بعد می‌بریم.`,`${d} does not go into ${n}; put a decimal point and carry the ${n}.`))}</li>`)+rows.map((r,i)=>{const rep=ex.rep&&i===ex.pre.length;return `<li class="on"${rep?' style="background:color-mix(in srgb,var(--mc),transparent 80%)"':''}><span class="math">${r.R10} ÷ ${d} = ${r.dg}</span> ${tr(B('باقی‌مانده','remainder'))} <span class="math">${r.nr}</span>${rep?` ← ${tr(B('دسته تکرار از اینجا شروع می‌شود','the repeating set starts here'))}`:''}</li>`}).join('')+(ex.rep?`<li class="on">${tr(B(`باقی‌ماندهٔ ${ex.back} قبلاً آمده بود؛ پس از اینجا همان ارقام دوباره و دوباره می‌آیند.`,`Remainder ${ex.back} has appeared before, so the same digits come again and again.`))}</li>`:`<li class="on">${tr(B('باقی‌مانده صفر شد؛ اعشار تمام می‌شود.','The remainder is 0, so the decimal ends.'))}</li>`);
+   const[a,b]=red(n,d),fs=pf(b),only=fs.every(x=>x===2||x===5);
+   q(c,'#pf').innerHTML=`<b>${tr(B('سرنخ عامل‌های اول','Prime factor clue'))}:</b> <span class="math">${F(n,d,1)}${a!==n?' = '+F(a,b,1):''}</span> — ${tr(B('مخرج','denominator'))} <span class="math">${b} = ${fs.join(' × ')||'1'}</span>. ${only?`<span class="ok">${tr(B('فقط ۲ و ۵ ← اعشار مختوم.','only 2s and 5s → terminating.'))}</span>`:`<span class="bad">${tr(B('عاملی غیر از ۲ و ۵ دارد ← اعشار متناوب.','has a factor other than 2 or 5 → recurring.'))}</span>`}`});
+  const t=card(v,B('تبدیل اعشار متناوب به کسر','Recurring decimal → fraction'),`<p>${tr(B('بخش صحیح، رقم‌های غیرتکراری و دستهٔ تکراری را جدا بنویسید.','Enter the whole part, the non-repeating digits and the repeating set separately.'))}</p>
+   <div class="row"><label>${tr(B('صحیح','Whole'))}</label><input id="i" value="0" inputmode="numeric" style="width:70px"><b class="big">.</b><label>${tr(B('غیرتکراری','Non-repeating'))}</label><input id="a" value="" inputmode="numeric" style="width:90px"><label>${tr(B('تکراری','Repeating'))}</label><input id="r" value="567" inputmode="numeric" style="width:90px"></div><div class="chips" id="ex"></div><div class="calc math" id="cd" style="justify-content:center"></div><ol class="steps" id="s"></ol><div class="eq math" id="o"></div>`);
+  const ss=SL(t,'#s');
+  chipsEx(t,'#ex',[{l:'0.567̅',i:'0',a:'',r:'567'},{l:'0.12̅',i:'0',a:'1',r:'2'},{l:'0.3̅',i:'0',a:'',r:'3'},{l:'2.45̅',i:'2',a:'',r:'45'},{l:'0.16̅',i:'0',a:'1',r:'6'}],z=>{['i','a','r'].forEach(k=>q(t,'#'+k).value=z[k]);run()});
+  const run=()=>{const I=V(t,'i')||'0',A=V(t,'a'),Rr=V(t,'r');if(!/^\d{1,4}$/.test(I)||!/^\d{0,3}$/.test(A)||!/^\d{1,4}$/.test(Rr)){ss([]);q(t,'#cd').innerHTML='';return err(q(t,'#o'),B('صحیح تا ۴ رقم، غیرتکراری تا ۳ رقم و تکراری ۱ تا ۴ رقم.','Whole up to 4 digits, non-repeating up to 3, repeating 1–4 digits.'))}
+   const k=A.length,m=Rr.length,num=s=>String(+s),disp=(ip,pre)=>`${num(ip)}.${pre}<span class="rep">${Rr}</span>`,x0=disp(I,A),hi=+(I+A+Rr),lo=+(I+A),c1=10**k,c2=10**(k+m),co=c2-c1,N=hi-lo;
+   q(t,'#cd').innerHTML=`<span>d = ${x0} = ${num(I)}.${A}${Rr.repeat(Math.ceil(10/m))}…</span>`;
+   const L=[`${tr(B('عدد را d بنامید: ','Call the number d: '))}<span class="math">d = ${x0}</span>`];
+   if(k)L.push(tr(B(`در ${c1} ضرب کنید تا بخش غیرتکراری به سمت چپ ممیز برود: `,`Multiply by ${c1} so the non-repeating part moves left of the point: `))+`<span class="math">${c1}d = ${disp(I+A,'')}</span>`);
+   L.push(tr(B(`در ${c2} ضرب کنید تا یک دستهٔ کامل تکراری هم به سمت چپ ممیز برود: `,`Multiply by ${c2} so one whole repeating set moves left of the point too: `))+`<span class="math">${c2}d = ${disp(I+A+Rr,'')}</span>`);
+   L.push(tr(B('تفریق کنید تا بخش تکراری حذف شود: ','Subtract to remove the recurring part: '))+`<span class="math">${c2}d − ${k?c1+'d':'d'} = ${num(I+A+Rr)} − ${num(I+A)} → ${co}d = ${N}</span>`);
+   L.push(tr(B('تقسیم و ساده کنید: ','Divide and simplify: '))+`<span class="math eqi">d = ${F(N,co,1)}${gd(N,co)>1?' = '+RF(N,co):''}</span>`);ss(L);
+   q(t,'#o').innerHTML=`${x0}<span>=</span><b style="color:var(--mc)">${RF(N,co)}</b>${N>co?`<span>=</span>${MX(N,co)}`:''}`};
+  ['i','a','r'].forEach(k=>q(t,'#'+k).oninput=run);run()}});
+
+/* 14 quiz */
+reg({id:'quiz3',chT:CH3,c:'#7cb518',ic:'★',t:B('آزمون فصل ۳','Chapter 3 quiz'),
+ d:B('شش پرسش تصادفی از همهٔ مباحث این فصل. کسر را مثل 3/4 و عدد مخلوط را مثل 1 1/2 بنویسید.','Six random questions from the whole chapter. Write fractions like 3/4 and mixed numbers like 1 1/2.'),
+ run(v){const P2=k=>[[1,2],[1,4],[3,4],[1,5],[2,5],[3,5],[4,5],[1,10],[3,10],[7,10],[1,20],[1,25],[3,8]][k];
+  const Gs=[
+   ()=>{let a,b;do{b=R(3,9);a=R(1,b-1)}while(gd(a,b)>1);const g=R(2,6);return{q:B(`${E(F(a*g,b*g))} را ساده کنید.`,`Simplify ${E(F(a*g,b*g))}.`),v:a/b,low:1,show:F(a,b)}},
+   ()=>{const d=R(3,9),w=R(1,5),r=R(1,d-1);return{q:B(`${E(F(w*d+r,d))} را به عدد مخلوط بنویسید.`,`Write ${E(F(w*d+r,d))} as a mixed number.`),v:w+r/d,form:'mixed',show:MX(w*d+r,d)}},
+   ()=>{const d=R(2,9),w=R(1,6),r=R(1,d-1),m=`<span class="mx"><span>${w}</span>${F(r,d)}</span>`;return{q:B(`${E(m)} را به کسر ناسره بنویسید.`,`Write ${E(m)} as an improper fraction.`),v:w+r/d,form:'frac',show:F(w*d+r,d)}},
+   ()=>{const b=R(2,9),d=R(2,9),a=R(1,b-1),c=R(1,d-1);return{q:{fa:E(`${F(a,b)} + ${F(c,d)} = ؟`),en:E(`${F(a,b)} + ${F(c,d)} = ?`)},v:a/b+c/d,show:MX(a*d+c*b,b*d)}},
+   ()=>{let b=R(2,9),d=R(2,9),a=R(1,b-1),c=R(1,d-1);if(a*d<c*b)[a,b,c,d]=[c,d,a,b];return{q:{fa:E(`${F(a,b)} − ${F(c,d)} = ؟`),en:E(`${F(a,b)} − ${F(c,d)} = ?`)},v:a/b-c/d,show:a*d-c*b?MX(a*d-c*b,b*d):'0'}},
+   ()=>{const a=R(1,5),b=R(a+1,9),c=R(1,5),d=R(c+1,9);return{q:{fa:E(`${F(a,b)} × ${F(c,d)} = ؟`),en:E(`${F(a,b)} × ${F(c,d)} = ?`)},v:a*c/(b*d),show:RF(a*c,b*d)}},
+   ()=>{const a=R(1,5),b=R(a+1,9),c=R(1,5),d=R(c+1,9);return{q:{fa:E(`${F(a,b)} ÷ ${F(c,d)} = ؟`),en:E(`${F(a,b)} ÷ ${F(c,d)} = ?`)},v:a*d/(b*c),show:MX(a*d,b*c)}},
+   ()=>{const b=R(3,9),a=R(1,b-1),N=b*R(2,20);return{q:B(`${E(F(a,b))} از ${N} چند است؟`,`What is ${E(F(a,b))} of ${N}?`),v:a*N/b,show:a*N/b}},
+   ()=>{const p=[5,10,15,20,25,30,40,50,60,75][R(0,9)],N=20*R(1,30);return{q:B(`${p}٪ از ${N} چند است؟`,`What is ${p}% of ${N}?`),v:p*N/100,show:nf(p*N/100)}},
+   ()=>{const[a,b]=P2(R(0,12));return{q:B(`${E(F(a,b))} چند درصد است؟ (فقط عدد)`,`${E(F(a,b))} as a percentage? (number only)`),v:a*100/b,show:nf(a*100/b)+'%'}},
+   ()=>{const o=[20,40,50,80,200][R(0,4)],p=[10,20,25,50,75,150][R(0,5)];return{q:B(`عددی از ${o} به ${nf(o*(1+p/100))} رسیده. افزایش چند درصد است؟`,`A value rises from ${o} to ${nf(o*(1+p/100))}. What is the percentage increase?`),v:p,show:p+'%'}},
+   ()=>{const x=20*R(2,30),p=[5,10,15,20,25][R(0,4)],k=R(0,1)?1:-1;return{q:B(`${x} را ${p}٪ ${k>0?'افزایش':'کاهش'} دهید.`,`${k>0?'Increase':'Decrease'} ${x} by ${p}%.`),v:x*(1+k*p/100),show:nf(x*(1+k*p/100))}},
+   ()=>{const o=100*R(2,40),p=[10,20,25,50][R(0,3)];return{q:B(`قیمتی بعد از ${p}٪ افزایش شده ${nf(o*(1+p/100))}. قیمت اولیه چند بوده؟`,`After a ${p}% rise a price is ${nf(o*(1+p/100))}. What was it before?`),v:o,show:nf(o)}},
+   ()=>{const N=1000*R(1,9),p=[10,20][R(0,1)],m=1+p/100;return{q:B(`${N} با سود مرکب ${p}٪ بعد از ۲ سال چند می‌شود؟`,`${N} grows at ${p}% compound interest. What is it after 2 years?`),v:N*m*m,show:nf(N*m*m)}},
+   ()=>{const a=R(1,98),x=E(`0.<span class="rep">${String(a).padStart(2,'0')}</span>`);return{q:B(`${x} را به ساده‌ترین کسر بنویسید.`,`Write ${x} as a fraction in its simplest form.`),v:a/99,low:1,show:RF(a,99)}},
+   ()=>{const d=[[1,8],[3,8],[5,8],[3,20],[7,20],[1,40],[9,25],[13,50]][R(0,7)];return{q:B(`${E(nf(d[0]/d[1]))} را به ساده‌ترین کسر بنویسید.`,`Write ${E(nf(d[0]/d[1]))} as a fraction in its simplest form.`),v:d[0]/d[1],low:1,show:F(d[0],d[1])}}];
+  const c=card(v,null,`<div id="qz"></div><div class="row"><button class="btn" id="chk">${tr(B('بررسی','Check'))}</button><button class="btn alt" id="nw">${tr(B('پرسش‌های جدید','New questions'))}</button></div><div class="note" id="t"></div>`);
+  let Q=[];const nw=()=>{Q=[...Gs.keys()].sort(()=>Math.random()-.5).slice(0,6).map(i=>Gs[i]());q(c,'#qz').innerHTML=Q.map((x,i)=>`<div class="q"><b>${i+1}.</b><span class="qq">${tr(x.q)}</span><input id="a${i}" inputmode="decimal" placeholder="${x.form==='mixed'?'2 3/4':x.low||x.form?'3/4':''}" aria-label="${i+1}" style="direction:ltr"><span id="r${i}"></span></div>`).join('');q(c,'#t').textContent=''};
+  const chk=(x,s)=>{s=s.replace(/٪|%/g,'').trim();const p=parseQ(s);if(!p)return 0;const val=p.n/p.d;if(Math.abs(val-x.v)>1e-6*Math.max(1,Math.abs(x.v)))return 0;
+   if(x.form==='mixed'&&!p.mixed&&Math.abs(x.v-Math.round(x.v))>1e-9)return 2;if(x.form==='frac'&&p.mixed)return 2;if(x.low&&!p.dec&&(p.mixed?gd(p.a,p.d):gd(p.n,p.d))>1)return 2;if(x.low&&p.dec)return 2;return 1};
+  q(c,'#nw').onclick=nw;q(c,'#chk').onclick=()=>{let ok=0;Q.forEach((x,i)=>{const r=chk(x,q(c,'#a'+i).value);if(r===1){ok++;sparkEl(q(c,'#a'+i))}
+   q(c,'#r'+i).innerHTML=r===1?'<span class="ok">✓</span>':r===2?`<span class="bad">≈ ${tr(B('مقدار درست است ولی به شکل خواسته‌شده نیست:','right value, wrong form:'))} <span class="math">${x.show}</span></span>`:`<span class="bad">✗ <span class="math">${x.show}</span></span>`});q(c,'#t').textContent=`${ok} / ${Q.length}`};nw()}});
+}
+
+</script>
+<script>
 /* start */
 build();{const h=(location.hash||'').slice(1);go(MODS.some(m=>m.id===h)?h:MODS[0].id)}
 </script>
