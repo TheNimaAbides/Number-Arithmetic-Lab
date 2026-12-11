@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>کارگاه اعداد و حساب</title>
+<title>کارگاه ریاضی</title>
 <meta name="claude:search" content="کارگاه تعاملی ریاضی دوزبانه فارسی و انگلیسی با گرافیک سه‌بعدی و شیشه‌ای. موضوع‌ها: ارزش مکانی، جمع و تفریق، اعداد منفی، ضرب و تقسیم، توان‌ها با مکعب سه‌بعدی، عامل‌ها، اعداد اول، تجزیهٔ اول، ب.م.م و ک.م.م، ترتیب عملیات. کاملاً آفلاین و تک‌فایل، شبیه یک اپ آموزشی بازی‌وار.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -50,9 +50,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 .hero p{margin:0;color:var(--mute);max-width:62ch}
 @keyframes up{from{opacity:.001;transform:translateY(14px)}to{opacity:1;transform:none}}
 .glass{background:var(--glass);border:1px solid var(--gb);border-radius:22px;backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:var(--shadow);padding:18px;margin:16px 0;animation:up .5s both}
-.glass h3{margin:0 0 8px;font-size:18px;font-weight:800;color:var(--mc)}
+.glass h3{margin:0 0 8px;font-size:18px;font-weight:800;color:var(--mct)}
 .facts{list-style:none;margin:16px 0;padding:14px 18px;display:grid;gap:4px;background:linear-gradient(135deg,color-mix(in srgb,var(--mc),transparent 84%),var(--glass));border:1px solid var(--gb);border-radius:20px}
-.facts li::before{content:"✦ ";color:var(--mc)}
+.facts li::before{content:"✦ ";color:var(--mct)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
 input,select{font:700 20px var(--font);padding:8px 12px;border-radius:14px;border:1px solid var(--gb);background:var(--cell);color:var(--ink);width:132px;direction:ltr;text-align:center;transition:box-shadow .2s,border-color .2s}
 input:focus{border-color:var(--mc);box-shadow:0 0 0 4px color-mix(in srgb,var(--mc),transparent 75%)}
@@ -65,13 +65,13 @@ label{font-size:14px;color:var(--mute)}
 .btn:disabled{opacity:.35;pointer-events:none}
 .note{margin:10px 0;padding:10px 14px;border-radius:16px;background:var(--glass2);border:1px dashed var(--gb);min-height:46px}
 .math{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
-.big{font-size:30px;font-weight:800;color:var(--mc)}
+.big{font-size:30px;font-weight:800;color:var(--mct)}
 .scroll{overflow-x:auto;padding:4px 2px 8px}
 .grid{display:inline-grid;direction:ltr;gap:5px;font:800 26px/1 var(--font);font-variant-numeric:tabular-nums}
 .grid span{min-width:46px;height:50px;display:grid;place-items:center;border-radius:14px;background:var(--cell);border:1px solid var(--gb);transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .25s}
 .grid .h{height:22px;min-width:0;font-size:12px;font-weight:600;color:var(--mute);background:none;border:0}
-.grid .dot{min-width:18px;background:none;border:0;color:var(--mc)}
-.grid .cr{height:24px;min-height:0;font-size:14px;color:var(--mc);background:none;border:0}
+.grid .dot{min-width:18px;background:none;border:0;color:var(--mct)}
+.grid .cr{height:24px;min-height:0;font-size:14px;color:var(--mct);background:none;border:0}
 .grid .hi{background:var(--mc);color:#fff;transform:translateY(-4px) scale(1.08);border-color:transparent;box-shadow:0 8px 20px color-mix(in srgb,var(--mc),transparent 50%)}
 .grid .res{background:linear-gradient(135deg,color-mix(in srgb,var(--mc),transparent 70%),var(--cell));color:var(--ink);border-color:var(--mc)}
 .grid .bar{height:4px;min-height:0;padding:0;background:var(--ink);opacity:.6;border:0;border-radius:3px}
@@ -96,7 +96,7 @@ svg text{fill:var(--ink);font-family:var(--font)}
 .rep{text-decoration:overline;text-decoration-thickness:.09em}
 .eq{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;font-size:28px;font-weight:800;margin:12px 0}
 .eqi{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;vertical-align:middle}
-.eqi small,.cvt small{color:var(--mc);font-weight:700;font-size:13px}
+.eqi small,.cvt small{color:var(--mct);font-weight:700;font-size:13px}
 .eqs{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
 .cvt{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:16px;background:var(--glass2);border:1px solid var(--gb);font-size:22px;font-weight:800}
 .hint{margin:6px 0 0;color:var(--mute);font-size:13px}
@@ -106,7 +106,7 @@ svg text{fill:var(--ink);font-family:var(--font)}
 .gp span{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:var(--cell);font-weight:800;border:1px solid var(--gb)}
 .gp span.e{background:transparent;border-style:dashed}
 .mrow{display:flex;gap:6px;align-items:center;direction:ltr;margin:6px 0}
-.mrow>b{min-width:34px;color:var(--mc)}
+.mrow>b{min-width:34px;color:var(--mct)}
 .mrow span{min-width:40px;padding:5px 8px;border-radius:10px;background:var(--cell);border:1px solid var(--gb);text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
 .mrow span.h{background:none;border:0;min-width:0;color:var(--mute)}
 .mrow span.L{background:var(--mc);color:#fff;transform:scale(1.12);box-shadow:0 6px 16px color-mix(in srgb,var(--mc),transparent 60%)}
@@ -129,6 +129,38 @@ svg text{fill:var(--ink);font-family:var(--font)}
 #nav h4 .cd{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:7px;vertical-align:middle}
 #nav .soon{display:flex;gap:10px;align-items:center;padding:7px 10px;margin:2px 0;border-radius:14px;color:var(--mute);font-size:14px;border:1px dashed var(--gb);opacity:.85}
 #nav .soon .ic{opacity:.6}
+
+:root{--mct:color-mix(in srgb,var(--mc) 58%,#000)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mct:var(--mc)}}
+:root[data-theme="dark"]{--mct:var(--mc)}
+#nav .cd{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%}
+#nav .chh{margin:10px 0 2px;padding:8px 8px;gap:8px;color:var(--mute);font:700 12.5px var(--font);border-radius:12px}
+#nav .chh:hover{transform:none;background:var(--glass2)}
+#nav .chh .chev{margin-inline-start:auto;font-style:normal;font-size:16px;transition:transform .25s;line-height:1}
+#nav .chh[aria-expanded=false] .chev{transform:rotate(90deg)}
+[dir=ltr] #nav .chh[aria-expanded=false] .chev{transform:rotate(-90deg)}
+#nav .chb{animation:up .3s both}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:26px 0 8px}
+.pn button{flex:0 1 48%;display:flex;flex-direction:column;gap:2px;align-items:flex-start;padding:12px 16px;border-radius:18px;border:1px solid var(--gb);background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);font:600 15px var(--font);cursor:pointer;text-align:start;transition:transform .15s,background .2s}
+.pn button:hover{background:var(--glass2);transform:translateY(-2px)}
+.pn .nx{align-items:flex-end;text-align:end;margin-inline-start:auto}
+.pn small{color:var(--mute);font-size:12px}
+[dir=rtl] .pn .pv small::before{content:'→ '}[dir=ltr] .pn .pv small::before{content:'← '}
+[dir=rtl] .pn .nx small::after{content:' ←'}[dir=ltr] .pn .nx small::after{content:' →'}
+.cv{touch-action:pan-y}
+.cvc{position:absolute;top:10px;inset-inline-start:10px;display:flex;gap:6px;z-index:2}
+.cvc button{width:34px;height:34px;border-radius:11px;border:1px solid var(--gb);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);font:700 15px var(--font);cursor:pointer;display:grid;place-items:center;padding:0}
+.cvc button:hover{background:var(--glass2)}
+.cvc button.on{background:var(--mc);color:#fff;border-color:transparent}
+.cnt{position:absolute;bottom:10px;inset-inline-end:12px;z-index:2;padding:6px 12px;border-radius:12px;background:var(--glass);border:1px solid var(--gb);font-size:15px;line-height:1.5;text-align:center;pointer-events:none}
+.cnt small{color:var(--mute);font-size:12px}
+.nlw svg{display:block}
+#pexit{display:none;position:fixed;top:12px;inset-inline-end:12px;z-index:30;width:auto;padding:0 14px;font-size:13px}
+body.present #pexit{display:block}
+body.present #app{grid-template-columns:1fr}
+body.present #side,body.present #menu{display:none!important}
+body.present #view{zoom:1.22}
+body.present .hero h1{font-size:clamp(34px,5vw,56px)}
 @media (max-width:860px){
  #app{grid-template-columns:1fr}
  #side{position:fixed;inset:10px 10px 10px 10px;z-index:20;transform:translateX(110%);transition:transform .3s;background:var(--bg2)}
@@ -143,12 +175,13 @@ svg text{fill:var(--ink);font-family:var(--font)}
 <div id="app">
  <aside id="side" aria-label="menu">
   <div id="brand"><b id="bt"></b><small id="bs"></small></div>
-  <div id="tools"><button class="tb" id="lang" aria-label="language">EN</button><button class="tb" id="theme" aria-label="theme">◐</button></div>
+  <div id="tools"><button class="tb" id="lang" aria-label="language">EN</button><button class="tb" id="theme" aria-label="theme">◐</button><button class="tb" id="dg" aria-label="digits"></button><button class="tb" id="cls" aria-label="classroom">⛶</button></div>
   <nav id="nav"></nav>
  </aside>
  <main id="stage"><div id="view"></div></main>
 </div>
 <button class="tb" id="menu" aria-label="menu">☰</button>
+<button class="tb" id="pexit"></button>
 <canvas id="fx"></canvas>
 <script>
 /**
@@ -161,7 +194,8 @@ svg text{fill:var(--ink);font-family:var(--font)}
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const S={lang:'fa',cur:null,clean:[]};
+const S={lang:'fa',cur:null,clean:[],open:new Set(),pd:true};
+try{if(localStorage.getItem('pd')==='0')S.pd=false}catch(e){}
 try{const l=localStorage.getItem('lang');if(l==='en'||l==='fa')S.lang=l}catch(e){}
 const B=(fa,en)=>({fa,en});
 const tr=o=>o==null?'':(typeof o==='string'?o:o[S.lang]);
@@ -196,42 +230,82 @@ function scene3(host,opts){opts=opts||{};
  const o={sc,cam,ren,pivot,rx:opts.rx??-.5,ry:opts.ry??.7,dist:opts.dist||12,auto:opts.auto!==false,tick:null,alive:true,drag:false};
  const rs=()=>{const w=host.clientWidth||600,h=host.clientHeight||340;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
  rs();const ro=new ResizeObserver(rs);ro.observe(host);
- let lx=0,ly=0;const el=ren.domElement;
- el.onpointerdown=e=>{o.drag=true;lx=e.clientX;ly=e.clientY;el.setPointerCapture(e.pointerId);host.style.cursor='grabbing'};
- el.onpointerup=()=>{o.drag=false;host.style.cursor='grab'};
- el.onpointermove=e=>{if(!o.drag)return;o.ry+=(e.clientX-lx)*.01;o.rx+=(e.clientY-ly)*.01;o.rx=Math.max(-1.5,Math.min(1.5,o.rx));lx=e.clientX;ly=e.clientY};
- el.onwheel=e=>{e.preventDefault();o.dist=Math.max(5,Math.min(40,o.dist+e.deltaY*.01))};
+ let lx=0,ly=0;const el=ren.domElement;const pts=new Map();let pd0=0;
+ el.onpointerdown=e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);try{el.setPointerCapture(e.pointerId)}catch(_){}if(pts.size===1){o.drag=true;o.goal=null;lx=e.clientX;ly=e.clientY;host.style.cursor='grabbing'}else if(pts.size===2){o.drag=false;const[a,b]=[...pts.values()];pd0=Math.hypot(a[0]-b[0],a[1]-b[1])}};
+ const pup=e=>{pts.delete(e.pointerId);if(pts.size<2)pd0=0;if(!pts.size){o.drag=false;host.style.cursor='grab'}};
+ el.onpointerup=pup;el.onpointercancel=pup;
+ el.onpointermove=e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2&&pd0){const[a,b]=[...pts.values()],dd=Math.hypot(a[0]-b[0],a[1]-b[1]);if(dd>0){o.dist=Math.max(5,Math.min(40,o.dist*pd0/dd));pd0=dd}return}
+  if(!o.drag)return;o.ry+=(e.clientX-lx)*.01;o.rx+=(e.clientY-ly)*.01;o.rx=Math.max(-1.5,Math.min(1.5,o.rx));lx=e.clientX;ly=e.clientY};
+ el.onwheel=e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();o.goal=null;o.dist=Math.max(5,Math.min(40,o.dist+e.deltaY*.01))};
+ o.home={rx:o.rx,ry:o.ry,dist:o.dist};
+ o.look=g=>{const TP=Math.PI*2;o.ry=g.ry+((((o.ry-g.ry)%TP)+TP*1.5)%TP-Math.PI);o.goal={...g}};
+ const ui=document.createElement('div');ui.className='cvc';
+ ui.innerHTML=`<button data-a="p"></button><button data-a="r" title="${tr(B('بازگشت به زاویهٔ اول','Reset view'))}" aria-label="${tr(B('بازگشت به زاویهٔ اول','Reset view'))}">⟲</button><button data-a="i" title="${tr(B('بزرگ‌نمایی','Zoom in'))}" aria-label="${tr(B('بزرگ‌نمایی','Zoom in'))}">+</button><button data-a="o" title="${tr(B('کوچک‌نمایی','Zoom out'))}" aria-label="${tr(B('کوچک‌نمایی','Zoom out'))}">−</button>`;host.appendChild(ui);
+ const pb=ui.querySelector('[data-a=p]');const sync=()=>{pb.textContent=o.auto?'❚❚':'▶';const t=tr(o.auto?B('توقف چرخش','Pause rotation'):B('چرخش خودکار','Auto-rotate'));pb.title=t;pb.setAttribute('aria-label',t);pb.classList.toggle('on',!o.auto)};
+ o.setAuto=v=>{o.auto=v;sync()};sync();
+ ui.onclick=e=>{const a=e.target.closest('button');if(!a)return;const k=a.dataset.a;if(k==='p')o.setAuto(!o.auto);else if(k==='r')o.look(o.home);else if(k==='i'){o.goal=null;o.dist=Math.max(5,o.dist*.85)}else if(k==='o'){o.goal=null;o.dist=Math.min(40,o.dist/.85)}};
  const t0=performance.now();
  const loop=()=>{if(!o.alive)return;requestAnimationFrame(loop);const t=(performance.now()-t0)/1000;
-  if(o.auto&&!o.drag)o.ry+=.004;pivot.rotation.set(o.rx,o.ry,0);cam.position.set(0,0,o.dist);cam.lookAt(0,0,0);
+  if(o.goal){const g=o.goal;o.rx+=(g.rx-o.rx)*.12;o.ry+=(g.ry-o.ry)*.12;o.dist+=(g.dist-o.dist)*.12;if(Math.abs(g.rx-o.rx)+Math.abs(g.ry-o.ry)+Math.abs(g.dist-o.dist)<.003){o.rx=g.rx;o.ry=g.ry;o.dist=g.dist;o.goal=null}}else if(o.auto&&!o.drag)o.ry+=.004;pivot.rotation.set(o.rx,o.ry,0);cam.position.set(0,0,o.dist);cam.lookAt(0,0,0);
   if(o.tick)o.tick(t);ren.render(sc,cam)};
  loop();
  o.dispose=()=>{o.alive=false;ro.disconnect();ren.dispose();sc.traverse(m=>{if(m.geometry)m.geometry.dispose();if(m.material)(Array.isArray(m.material)?m.material:[m.material]).forEach(x=>x.dispose())})};
  S.clean.push(o.dispose);return o}
+const HINT3=()=>`<p class="hint">${tr(B('بکشید تا بچرخد. برای زوم از دکمه‌های + و − استفاده کنید (یا Ctrl + چرخ ماوس، یا دو انگشت روی گوشی).','Drag to rotate. Zoom with the + and − buttons (or Ctrl + mouse wheel, or two fingers on a phone).'))}</p>`;
 const box=(w,h,d,col,op)=>{const g=new THREE.BoxGeometry(w,h,d);const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:col,roughness:.25,metalness:.15,transparent:true,opacity:op==null?.92:op}));
  const e=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.55}));m.add(e);return m};
 /* registry and ui */
 const MODS=[];const reg=m=>MODS.push(m);
 function card(root,title,html,cls){const d=document.createElement('section');d.className='glass '+(cls||'');d.innerHTML=(title?`<h3>${tr(title)}</h3>`:'')+html;root.appendChild(d);return d}
 const q=(r,s)=>r.querySelector(s);
-function build(){const nav=$('nav');nav.innerHTML='';const fd=n=>S.lang==='fa'?String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]):n;
- (window.CHS||[{t:CH,n:1,c:'#ff5fa2'}]).forEach(ch=>{nav.insertAdjacentHTML('beforeend',`<h4><i class="cd" style="background:${ch.c}"></i>${tr(B('فصل '+fd(ch.n),'Chapter '+ch.n))} · ${tr(ch.t)}</h4>`);
-  if(ch.soon){nav.insertAdjacentHTML('beforeend',`<div class="soon" style="--c:${ch.c}"><span class="ic">${fd(ch.n)}</span><span>${tr(B('به‌زودی','Coming soon'))}</span></div>`);return}
+function build(){const nav=$('nav'),sc=nav.scrollTop;nav.innerHTML='';const fd=n=>S.lang==='fa'&&S.pd?String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]):n;
+ (window.CHS||[{t:CH,n:1,c:'#ff5fa2'}]).forEach(ch=>{const op=S.open.has(ch.n);
+  const h=document.createElement('button');h.className='chh';h.setAttribute('aria-expanded',op);h.innerHTML=`<i class="cd" style="background:${ch.c}"></i><span>${tr(B('فصل '+fd(ch.n),'Chapter '+ch.n))} · ${tr(ch.t)}</span><i class="chev" aria-hidden="true">⌄</i>`;
+  const bx=document.createElement('div');bx.className='chb';bx.hidden=!op;
+  h.onclick=()=>{S.open.has(ch.n)?S.open.delete(ch.n):S.open.add(ch.n);const o2=S.open.has(ch.n);h.setAttribute('aria-expanded',o2);bx.hidden=!o2};
+  nav.append(h,bx);
+  if(ch.soon){bx.innerHTML=`<div class="soon" style="--c:${ch.c}"><span class="ic">${fd(ch.n)}</span><span>${tr(B('به‌زودی','Coming soon'))}</span></div>`;return}
   MODS.filter(m=>m.chT===ch.t).forEach(m=>{
   const b=document.createElement('button');b.style.setProperty('--c',m.c);b.setAttribute('aria-current',S.cur===m.id);
-  b.innerHTML=`<span class="ic">${m.ic}</span><span>${tr(m.t)}</span>`;b.onclick=()=>{go(m.id);$('side').classList.remove('open')};nav.appendChild(b)})});
- $('bt').textContent=tr(B('کارگاه اعداد و حساب','Number & Arithmetic Lab'));$('bs').textContent=tr(B('ریاضی تعاملی، گام‌به‌گام','Interactive maths, step by step'));
+  b.innerHTML=`<span class="ic">${m.ic}</span><span>${tr(m.t)}</span>`;b.onclick=()=>{go(m.id);$('side').classList.remove('open')};bx.appendChild(b)})});
+ nav.scrollTop=sc;
+ $('bt').textContent=tr(B('کارگاه ریاضی','Math Lab'));document.title=tr(B('کارگاه ریاضی','Math Lab'));$('dg').textContent=S.pd?'123':'۱۲۳';$('dg').title=tr(B('ارقام فارسی / لاتین','Persian / Latin digits'));$('dg').hidden=S.lang!=='fa';$('cls').title=tr(B('حالت کلاس (تمام‌صفحه)','Classroom mode (full screen)'));$('pexit').textContent=tr(B('✕ خروج از حالت کلاس','✕ Exit classroom mode'));$('bs').textContent=tr(B('ریاضی تعاملی، گام‌به‌گام','Interactive maths, step by step'));
  $('lang').textContent=S.lang==='fa'?'EN':'فا';
  document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='fa'?'rtl':'ltr'}
 function go(id){S.clean.forEach(f=>{try{f()}catch(e){}});S.clean=[];S.cur=id;
  const m=MODS.find(x=>x.id===id)||MODS[0];S.cur=m.id;try{history.replaceState(null,'','#'+m.id)}catch(e){}
  document.documentElement.style.setProperty('--mc',m.c);{const ch=(window.CHS||[]).find(x=>x.t===m.chT);if(ch&&ch.bg)ch.bg.forEach((c,i)=>document.documentElement.style.setProperty('--b'+(i+1),c))}
- const v=$('view');v.innerHTML=`<header class="hero"><span class="tag">${(()=>{const ch=(window.CHS||[]).find(x=>x.t===m.chT);return ch?tr(B('فصل '+'۰۱۲۳۴۵۶۷۸۹'[ch.n]+' · ','Chapter '+ch.n+' · ')):''})()}${tr(m.chT)}</span><h1>${tr(m.t)}</h1><p>${tr(m.d)}</p></header>`;
+ const v=$('view');v.innerHTML=`<header class="hero"><span class="tag">${(()=>{const ch=(window.CHS||[]).find(x=>x.t===m.chT);return ch?tr(B('فصل '+(S.pd?'۰۱۲۳۴۵۶۷۸۹'[ch.n]:ch.n)+' · ','Chapter '+ch.n+' · ')):''})()}${tr(m.chT)}</span><h1>${tr(m.t)}</h1><p>${tr(m.d)}</p></header>`;
  if(m.f)v.insertAdjacentHTML('beforeend',`<ul class="facts">${m.f.map(x=>`<li>${tr(x)}</li>`).join('')}</ul>`);
- m.run(v);build();{const st=$('stage');st.scrollTo?st.scrollTo({top:0}):(st.scrollTop=0)}}
+ {const ch=(window.CHS||[]).find(x=>x.t===m.chT);if(ch)S.open.add(ch.n)}
+ m.run(v);
+ {const ix=MODS.indexOf(m),pv=MODS[ix-1],nx=MODS[ix+1],pn=document.createElement('nav');pn.className='pn';pn.setAttribute('aria-label',tr(B('بخش قبلی و بعدی','Previous and next')));
+  pn.innerHTML=(pv?`<button class="pv" data-id="${pv.id}"><small>${tr(B('بخش قبلی','Previous'))}</small><b>${tr(pv.t)}</b></button>`:'<span></span>')+(nx?`<button class="nx" data-id="${nx.id}"><small>${tr(B('بخش بعدی','Next'))}</small><b>${tr(nx.t)}</b></button>`:'');
+  pn.querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.id));v.appendChild(pn)}
+ build();{const st=$('stage');st.scrollTo?st.scrollTo({top:0}):(st.scrollTop=0)}}
 $('lang').onclick=()=>{S.lang=S.lang==='fa'?'en':'fa';try{localStorage.setItem('lang',S.lang)}catch(e){}go(S.cur)};
 $('theme').onclick=()=>{const dark=document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;document.documentElement.dataset.theme=dark?'light':'dark'};
 $('menu').onclick=()=>$('side').classList.toggle('open');
+$('dg').onclick=()=>{S.pd=!S.pd;try{localStorage.setItem('pd',S.pd?'1':'0')}catch(e){}go(S.cur)};
+const present=on=>{document.body.classList.toggle('present',on);if(on){try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}else if(document.fullscreenElement){try{document.exitFullscreen()}catch(e){}}};
+$('cls').onclick=()=>present(true);$('pexit').onclick=()=>present(false);
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('present'))document.body.classList.remove('present')});
+document.addEventListener('keydown',e=>{if(!document.body.classList.contains('present'))return;const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='SELECT'||t.tagName==='TEXTAREA'))return;
+ if(e.key==='Escape'){present(false);return}const fw=S.lang==='fa'?'ArrowLeft':'ArrowRight',bw=S.lang==='fa'?'ArrowRight':'ArrowLeft';const ix=MODS.findIndex(m=>m.id===S.cur);
+ if(e.key===fw&&MODS[ix+1]){e.preventDefault();go(MODS[ix+1].id)}else if(e.key===bw&&ix>0){e.preventDefault();go(MODS[ix-1].id)}});
+/* Persian digits */
+const FD='۰۱۲۳۴۵۶۷۸۹',useFD=()=>S.lang==='fa'&&S.pd;
+const toFD=t=>t.replace(/\d/g,d=>FD[d]).replace(/([۰-۹])\.(?=[۰-۹])/g,'$1٫').replace(/([۰-۹]),(?=[۰-۹]{3})/g,'$1٬').replace(/([۰-۹])%/g,'$1٪');
+const toLD=t=>String(t).replace(/[۰-۹]/g,d=>FD.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,'.').replace(/٬/g,',').replace(/٪/g,'%');
+{const D=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
+ Object.defineProperty(HTMLInputElement.prototype,'value',{configurable:true,get(){const v=D.get.call(this);return this.dataset.fd?toLD(v):v},set(x){D.set.call(this,this.dataset.fd?toFD(String(x)):x)}});}
+const fdInput=el=>{if(el.dataset.fd||!useFD())return;const ty=el.type;if(ty!=='number'&&ty!=='text'&&ty!=='')return;const v=el.value;if(ty==='number'){el.dataset.num='1';el.type='text';el.inputMode=el.inputMode||'decimal'}el.dataset.fd='1';el.value=v};
+const fdText=n=>{if(!useFD())return;if(n.nodeType===3){if(/[0-9]/.test(n.data)){let d=toFD(n.data);if(/[۰-۹]\.$/.test(d)&&n.nextSibling&&n.nextSibling.classList&&n.nextSibling.classList.contains('rep'))d=d.slice(0,-1)+'٫';if(d!==n.data)n.data=d}return}
+ if(n.nodeType!==1||n.tagName==='SCRIPT'||n.tagName==='STYLE')return;if(n.tagName==='INPUT'){fdInput(n);return}
+ const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let c;while(c=w.nextNode()){if(c.nodeType===1){if(c.tagName==='INPUT')fdInput(c)}else fdText(c)}};
+new MutationObserver(ms=>{if(!useFD())return;ms.forEach(m=>{if(m.type==='characterData')fdText(m.target);else m.addedNodes.forEach(fdText)})}).observe($('app'),{subtree:true,childList:true,characterData:true});
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset.fd)return;const raw=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');const p=t.selectionStart;t.value=t.value;try{t.setSelectionRange(p,p)}catch(_){}},true);
+document.addEventListener('keydown',e=>{const t=e.target;if(!t.dataset||!t.dataset.num||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;const v=+t.value;if(isNaN(v))return;e.preventDefault();let n=v+(e.key==='ArrowUp'?1:-1);if(t.min!==''&&!isNaN(+t.min))n=Math.max(+t.min,n);if(t.max!==''&&!isNaN(+t.max))n=Math.min(+t.max,n);t.value=n;t.dispatchEvent(new Event('input',{bubbles:true}))});
 /* shared: tiny stepper for grids */
 function stepper(root,onStep){let st=0,max=1;const row=document.createElement('div');row.className='row';
  row.innerHTML=`<button class="btn alt" data-a="p">${tr(B('گام قبل','Back'))}</button><button class="btn" data-a="n">${tr(B('گام بعد','Next step'))}</button>`;root.appendChild(row);
@@ -318,26 +392,73 @@ reg({id:'addsub',chT:CH,c:'#ffb13b',ic:'3',t:B('جمع و تفریق نوشتا�
 <script>
 /* 4 negatives */
 reg({id:'neg',chT:CH,c:'#ff7a7a',ic:'4',t:B('اعداد منفی','Negative numbers'),
- d:B('عددهای کوچک‌تر از صفر. روی محور، جمع یعنی حرکت به راست و تفریق یعنی حرکت به چپ.','Numbers below zero. On the line, adding moves right and subtracting moves left.'),
- f:[B('تفریق عدد منفی مثل جمع عدد مثبت است.','Subtracting a negative is the same as adding a positive.'),B('علامت‌های یکسان در ضرب و تقسیم جواب مثبت می‌دهند.','Same signs in × or ÷ give a positive result.'),B('علامت‌های متفاوت جواب منفی می‌دهند.','Different signs give a negative result.')],
+ d:B('عددهای کوچک‌تر از صفر. روی محور، جمع یعنی حرکت به راست (یا بالا) و تفریق یعنی حرکت به چپ (یا پایین).','Numbers below zero. On the line, adding moves right (or up) and subtracting moves left (or down).'),
+ f:[B('تفریق عدد منفی مثل جمع عدد مثبت است.','Subtracting a negative is the same as adding a positive.'),B('علامت‌های یکسان در ضرب و تقسیم جواب مثبت می‌دهند.','Same signs in × or ÷ give a positive result.'),B('علامت‌های متفاوت جواب منفی می‌دهند.','Different signs give a negative result.'),B('ضرب در عدد منفی یعنی چرخش ۱۸۰ درجه روی محور.','Multiplying by a negative turns you 180° on the number line.')],
  run(v){
-  const c=card(v,B('محور عدد','Number line'),`<div class="row"><input id="a" type="number" min="-10" max="10" value="-4"><select id="o"><option value="+">+</option><option value="-">−</option></select><input id="b" type="number" min="-10" max="10" value="5"></div><div class="scroll"><svg id="s" viewBox="0 0 640 150" width="100%" style="min-width:560px" role="img" aria-label="number line"></svg></div><div class="note" id="t"></div>`);
-  const X=x=>20+(x+20)*15.5;
-  const draw=()=>{const a=+q(c,'#a').value,b=+q(c,'#b').value,o=q(c,'#o').value;if(isNaN(a)||isNaN(b))return;const e=o==='+'?b:-b,r=a+e;
-   let s=`<defs><linearGradient id="ng" x1="0" x2="1"><stop offset="0" stop-color="#ff5fa2"/><stop offset=".5" stop-color="#9b8cff"/><stop offset="1" stop-color="#4be0a0"/></linearGradient></defs><rect x="14" y="78" width="612" height="16" rx="8" fill="url(#ng)" opacity=".55"/>`;
-   for(let k=-20;k<=20;k++){const big=k%2===0;s+=`<line x1="${X(k)}" x2="${X(k)}" y1="${big?76:80}" y2="${big?96:92}" stroke="currentColor" opacity=".5"/>`;if(big)s+=`<text x="${X(k)}" y="114" font-size="11" text-anchor="middle">${k}</text>`}
-   s+=`<line x1="${X(0)}" x2="${X(0)}" y1="62" y2="100" stroke="currentColor" stroke-width="2.5"/>`;
-   if(e!==0){const mx=(X(a)+X(r))/2,h=Math.min(54,14+Math.abs(X(r)-X(a))/6);s+=`<path d="M${X(a)} 72 Q${mx} ${72-h*1.7} ${X(r)} 72" fill="none" stroke="#ffb13b" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"><animate attributeName="stroke-dashoffset" from="0" to="-40" dur="1.4s" repeatCount="indefinite"/></path>`}
-   s+=`<circle cx="${X(a)}" cy="86" r="8" fill="#fff" stroke="#ff5fa2" stroke-width="4"/><circle id="ball" cx="${X(r)}" cy="86" r="11" fill="#ffb13b" stroke="#fff" stroke-width="3"/><text x="${X(r)}" y="40" font-size="16" font-weight="800" text-anchor="middle">${r}</text><text x="${X(a)}" y="138" font-size="12" text-anchor="middle" opacity=".8">${tr(B('شروع','start'))} ${a}</text>`;
-   q(c,'#s').innerHTML=s;
-   const bb=B(o==='+'?(b>=0?`${b} واحد به راست.`:`جمع عدد منفی مثل تفریق است: ${-b} واحد به چپ.`):(b>=0?`${b} واحد به چپ.`:`تفریق عدد منفی مثل جمع است (دو منفی خنثی می‌شوند): ${-b} واحد به راست.`),o==='+'?(b>=0?`${b} steps right.`:`Adding a negative is subtracting: ${-b} steps left.`):(b>=0?`${b} steps left.`:`Subtracting a negative is adding (two minuses cancel): ${-b} steps right.`));
-   q(c,'#t').innerHTML=`<span class="math big">${a} ${o==='+'?'+':'−'} ${b<0?'('+b+')':b} = ${r}</span><br>${tr(bb)}`};
-  ['a','b','o'].forEach(i=>q(c,'#'+i).oninput=draw);draw();
-  const m=card(v,B('ضرب و تقسیم با علامت','Multiplying & dividing with signs'),`<div class="row"><input id="a" type="number" value="2"><select id="o"><option>×</option><option>÷</option></select><input id="b" type="number" value="-3"></div><div class="note" id="t"></div><div class="chips"><span class="chip">+ · + = +</span><span class="chip">+ · − = −</span><span class="chip">− · + = −</span><span class="chip">− · − = +</span></div>`);
-  const mg=()=>{const a=+q(m,'#a').value,b=+q(m,'#b').value,o=q(m,'#o').value;if(isNaN(a)||isNaN(b))return;if(o==='÷'&&b===0){q(m,'#t').textContent=tr(B('تقسیم بر صفر ممکن نیست.','Cannot divide by zero.'));return}
-   const r=o==='×'?a*b:a/b,same=(a<0)===(b<0);m.querySelectorAll('.chip').forEach((ch,i)=>ch.classList.toggle('on',i===((a<0?2:0)+(b<0?1:0))));
-   q(m,'#t').innerHTML=`<span class="math big">${a} ${o} ${b<0?'('+b+')':b} = ${+r.toFixed(4)}</span><br>${tr(same?B('علامت‌ها یکسان‌اند، پس جواب مثبت است.','Same signs, so the result is positive.'):B('علامت‌ها متفاوت‌اند، پس جواب منفی است.','Different signs, so the result is negative.'))}`};
-  ['a','b','o'].forEach(i=>q(m,'#'+i).oninput=mg);mg()}});
+  let mode='h',k=null,hide=false,tm=null;const stop=()=>{if(tm){clearInterval(tm);tm=null}};S.clean.push(stop);
+  const c=card(v,B('محور عدد','Number line'),`<div class="row"><span class="fin"><input id="a" type="number" min="-20" max="20" value="-4"><select id="o"><option value="+">+</option><option value="-">−</option></select><input id="b" type="number" min="-20" max="20" value="5"></span>
+   <div class="chips" id="md"><button class="chip on" data-m="h">${tr(B('محور افقی','Horizontal line'))}</button><button class="chip" data-m="v">${tr(B('دماسنج','Thermometer'))}</button></div></div>
+   <div class="row"><button class="btn" id="go">${tr(B('▶ حرکت قدم‌به‌قدم','▶ Step by step'))}</button><button class="btn alt" id="ch">${tr(B('🎲 چالش','🎲 Challenge'))}</button><span class="fin" id="gs" hidden><input id="g" inputmode="numeric" style="width:90px" aria-label="guess"><button class="btn alt" id="gk">${tr(B('بررسی','Check'))}</button></span></div>
+   <div class="nlw" id="w"></div><div class="note" id="t"></div><p class="hint">${tr(B('نقطهٔ شروع (حلقهٔ صورتی) را روی محور بکشید.','Drag the start point (pink ring) along the line.'))}</p>`);
+  const val=()=>{const a=Math.max(-20,Math.min(20,Math.round(+q(c,'#a').value||0))),b=Math.max(-20,Math.min(20,Math.round(+q(c,'#b').value||0))),o=q(c,'#o').value,e=o==='+'?b:-b;return{a,b,o,e,r:a+e}};
+  let map=null;
+  const draw=()=>{const{a,b,o,e,r}=val(),n=Math.abs(e),dir=Math.sign(e),kk=k==null?n:k,cur=a+dir*kk;
+   const lo=Math.max(-42,Math.min(-10,a,r)-2),hi=Math.min(42,Math.max(10,a,r)+2),span=hi-lo,lab=span<=26?2:5;let s;
+   if(mode==='h'){const W=640,X=x=>30+(x-lo)/span*(W-60),Y0=100;map={W,H:170,p:x=>[X(x),Y0],inv:(px,py)=>lo+(px-30)/(W-60)*span};
+    s=`<svg viewBox="0 0 ${W} 170" width="100%" style="direction:ltr;touch-action:none"><rect x="${X(lo)}" y="${Y0-8}" width="${X(hi)-X(lo)}" height="16" rx="8" style="fill:url(#ngr);opacity:.5"/>`;
+    s+=`<defs><linearGradient id="ngr" x1="0" x2="1"><stop offset="0" stop-color="#4a90ff"/><stop offset="${(-lo/span).toFixed(3)}" stop-color="#9b8cff"/><stop offset="1" stop-color="#ff5f6d"/></linearGradient></defs>`;
+    for(let x=lo;x<=hi;x++){const big=x%lab===0;s+=`<line x1="${X(x)}" x2="${X(x)}" y1="${Y0-(big?11:6)}" y2="${Y0+(big?11:6)}" stroke="currentColor" opacity="${x===0?1:.45}" stroke-width="${x===0?2.5:1}"/>`+(big?`<text x="${X(x)}" y="${Y0+30}" font-size="12" text-anchor="middle" ${x===0?'font-weight="800"':''}>${x}</text>`:'')}
+    if(!hide)for(let i=0;i<kk;i++){const x1=X(a+dir*i),x2=X(a+dir*(i+1)),h=Math.min(34,10+Math.abs(x2-x1));s+=`<path d="M${x1} ${Y0-12} Q${(x1+x2)/2} ${Y0-12-h} ${x2} ${Y0-12}" fill="none" stroke="#ffb13b" stroke-width="3" stroke-linecap="round"/>`}
+    s+=`<circle data-start="1" cx="${X(a)}" cy="${Y0}" r="11" stroke="#ff5fa2" stroke-width="4" style="cursor:grab;fill:var(--bg)"/>`;
+    if(!hide)s+=`<circle cx="${X(cur)}" cy="${Y0}" r="10" fill="#ffb13b" stroke="#fff" stroke-width="3" style="transition:cx .3s"/><text x="${X(cur)}" y="${Y0-52}" font-size="17" font-weight="800" text-anchor="middle">${k!=null&&k<n?`${tr(B('قدم','step'))} ${kk}`:cur}</text>`;
+    s+=`<text x="${X(a)}" y="${Y0+52}" font-size="12" text-anchor="middle" opacity=".8">${tr(B('شروع','start'))} ${a}</text></svg>`}
+   else{const H=540,Y=x=>500-(x-lo)/span*460,X0=120;map={p:x=>[X0,Y(x)],inv:(px,py)=>lo+(500-py)/460*span};
+    const mc=cur>=0?'#ff5f6d':'#4a90ff';s=`<svg viewBox="0 0 280 ${H}" width="280" style="direction:ltr;display:block;margin:auto;max-width:100%;touch-action:none">`;
+    s+=`<rect x="${X0-14}" y="${Y(hi)-14}" width="28" height="${Y(lo)-Y(hi)+28}" rx="14" style="fill:var(--cell);stroke:var(--gb);stroke-width:2"/><circle cx="${X0}" cy="${Y(lo)+30}" r="24" fill="${mc}"/>`;
+    if(!hide)s+=`<rect x="${X0-7}" y="${Y(cur)}" width="14" height="${Y(lo)+16-Y(cur)}" rx="7" fill="${mc}" style="transition:all .3s"/>`;
+    for(let x=lo;x<=hi;x++){const big=x%lab===0;s+=`<line x1="${X0+16}" x2="${X0+(big?32:24)}" y1="${Y(x)}" y2="${Y(x)}" stroke="currentColor" opacity="${x===0?1:.5}" stroke-width="${x===0?2.5:1}"/>`+(big?`<text x="${X0+40}" y="${Y(x)+4}" font-size="12" ${x===0?'font-weight="800"':''}>${x}°</text>`:'')}
+    if(!hide)for(let i=0;i<kk;i++){const y1=Y(a+dir*i),y2=Y(a+dir*(i+1)),w=Math.min(30,10+Math.abs(y2-y1));s+=`<path d="M${X0-18} ${y1} Q${X0-18-w} ${(y1+y2)/2} ${X0-18} ${y2}" fill="none" stroke="#ffb13b" stroke-width="3" stroke-linecap="round"/>`}
+    s+=`<circle data-start="1" cx="${X0}" cy="${Y(a)}" r="11" stroke="#ff5fa2" stroke-width="4" style="cursor:grab;fill:var(--bg)"/>`;
+    if(!hide)s+=`<text x="${X0-60}" y="${Y(cur)+5}" font-size="16" font-weight="800" text-anchor="end">${k!=null&&k<n?`${tr(B('قدم','step'))} ${kk}`:cur+'°'}</text>`;
+    s+=`<text x="${X0+90}" y="${Y(a)+4}" font-size="12" opacity=".8">${tr(B('شروع','start'))} ${a}°</text></svg>`}
+   q(c,'#w').innerHTML=s;
+   const bb=B(o==='+'?(b>=0?`${b} واحد به ${mode==='h'?'راست':'بالا'}.`:`جمع عدد منفی مثل تفریق است: ${-b} واحد به ${mode==='h'?'چپ':'پایین'}.`):(b>=0?`${b} واحد به ${mode==='h'?'چپ':'پایین'}.`:`تفریق عدد منفی مثل جمع است (دو منفی خنثی می‌شوند): ${-b} واحد به ${mode==='h'?'راست':'بالا'}.`),o==='+'?(b>=0?`${b} steps ${mode==='h'?'right':'up'}.`:`Adding a negative is subtracting: ${-b} steps ${mode==='h'?'left':'down'}.`):(b>=0?`${b} steps ${mode==='h'?'left':'down'}.`:`Subtracting a negative is adding (two minuses cancel): ${-b} steps ${mode==='h'?'right':'up'}.`));
+   const ex=mode==='v'?tr(B(`دمای ${a}° ${o==='+'?(b>=0?b+' درجه گرم‌تر':(-b)+' درجه سردتر'):(b>=0?b+' درجه سردتر':'منهای '+(-b)+'، یعنی '+(-b)+' درجه گرم‌تر')} می‌شود.`,`It is ${a}° and gets ${o==='+'?(b>=0?b+'° warmer':(-b)+'° colder'):(b>=0?b+'° colder':'minus '+b+', so '+(-b)+'° warmer')}.`))+' ':'';
+   q(c,'#t').innerHTML=`<span class="math big">${a} ${o==='+'?'+':'−'} ${b<0?'('+b+')':b} = ${hide?'?':r}</span><br>${ex}${hide?tr(B('جواب را حدس بزنید و «بررسی» را بزنید.','Guess the answer and press Check.')):tr(bb)}`;
+   const sv=q(c,'#w svg');let dragging=false;
+   const pt=ev=>{const P=sv.createSVGPoint();P.x=ev.clientX;P.y=ev.clientY;const L=P.matrixTransform(sv.getScreenCTM().inverse());return map.inv(L.x,L.y)};
+   sv.onpointerdown=ev=>{if(!ev.target.dataset.start)return;dragging=true;stop();k=null;sv.setPointerCapture(ev.pointerId);ev.preventDefault()};
+   sv.onpointermove=ev=>{if(!dragging)return;const x=Math.max(-20,Math.min(20,Math.round(pt(ev))));if(x!==val().a){q(c,'#a').value=x;draw();const s2=q(c,'#w svg');s2.setPointerCapture(ev.pointerId);s2.onpointermove=sv.onpointermove;s2.onpointerup=sv.onpointerup;dragging=true}};
+   sv.onpointerup=()=>{dragging=false}};
+  const redraw=()=>{stop();k=null;draw()};
+  ['a','b','o'].forEach(i=>q(c,'#'+i).oninput=()=>{hide=false;q(c,'#gs').hidden=true;redraw()});
+  c.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;c.querySelectorAll('[data-m]').forEach(z=>z.classList.toggle('on',z===b));redraw()});
+  const anim=()=>{stop();hide=false;const n=Math.abs(val().e);k=0;draw();if(!n){k=null;return}tm=setInterval(()=>{k++;draw();if(k>=n){stop();k=null;draw();sparkEl(q(c,'#t'))}},Math.max(160,Math.min(450,3600/n)))};
+  q(c,'#go').onclick=anim;
+  q(c,'#ch').onclick=()=>{stop();k=null;const a=R(-12,12),b=R(-9,9)||3;q(c,'#a').value=a;q(c,'#b').value=b;q(c,'#o').value=Math.random()<.5?'+':'-';hide=true;q(c,'#gs').hidden=false;q(c,'#g').value='';draw();q(c,'#g').focus()};
+  const chk=()=>{const g=+q(c,'#g').value,{r}=val();if(q(c,'#g').value.trim()==='')return;const ok=g===r;q(c,'#gs').hidden=true;anim();setTimeout(()=>{q(c,'#t').insertAdjacentHTML('afterbegin',`<b class="${ok?'ok':'bad'}">${ok?tr(B('✓ آفرین! درست حدس زدید.','✓ Well done, that’s right!')):tr(B(`✗ حدس شما ${g} بود.`,`✗ You guessed ${g}.`))}</b><br>`)},Math.max(200,Math.min(450,3600/Math.max(1,Math.abs(val().e))))*(Math.abs(val().e)+1)+50)};
+  q(c,'#gk').onclick=chk;q(c,'#g').onkeydown=e=>{if(e.key==='Enter')chk()};
+  draw();
+  /* multiplying & dividing with signs: 180° turn model */
+  const m=card(v,B('ضرب و تقسیم با علامت','Multiplying & dividing with signs'),`<div class="row"><span class="fin"><input id="a" type="number" min="-81" max="81" value="3"><select id="o"><option>×</option><option>÷</option></select><input id="b" type="number" min="-9" max="9" value="-2"></span><button class="btn alt" id="rn">${tr(B('🎲 مثال تصادفی','🎲 Random example'))}</button><button class="btn alt" id="rp">${tr(B('↻ دوباره نشان بده','↻ Replay'))}</button></div>
+   <div class="nlw" id="w"></div><div class="note" id="t"></div><div class="chips math"><span class="chip">(+) × (+) = +</span><span class="chip">(+) × (−) = −</span><span class="chip">(−) × (+) = −</span><span class="chip">(−) × (−) = +</span></div>`);
+  const mg=()=>{const a=+q(m,'#a').value,b=+q(m,'#b').value,o=q(m,'#o').value;if(isNaN(a)||isNaN(b)||!Number.isInteger(b))return;if(o==='÷'&&b===0){q(m,'#w').innerHTML='';q(m,'#t').textContent=tr(B('تقسیم بر صفر ممکن نیست.','Cannot divide by zero.'));return}
+   const res=o==='×'?a*b:a/b,same=(a<0)===(b<0);m.querySelectorAll('.chip').forEach((ch,i)=>ch.classList.toggle('on',i===((a<0?2:0)+(b<0?1:0))));
+   const step=o==='×'?a:res,cnt=Math.abs(b),flip=b<0,end=step*cnt,Rg=Math.max(10,Math.ceil(Math.abs(end)/5)*5+2,Math.abs(o==='×'?0:a)+2),W=640,X=x=>30+(x+Rg)/(2*Rg)*(W-60),Y0=110,lab=Rg<=14?2:Rg<=30?5:10;
+   let s=`<svg viewBox="0 0 ${W} 210" width="100%" style="direction:ltr"><line x1="${X(-Rg)}" x2="${X(Rg)}" y1="${Y0}" y2="${Y0}" stroke="currentColor" opacity=".5" stroke-width="2"/>`;
+   for(let x=-Rg;x<=Rg;x++)if(x%lab===0)s+=`<line x1="${X(x)}" x2="${X(x)}" y1="${Y0-7}" y2="${Y0+7}" stroke="currentColor" opacity="${x?0.5:1}" stroke-width="${x?1:2.5}"/><text x="${X(x)}" y="${Y0+26}" font-size="11" text-anchor="middle">${x}</text>`;
+   let g='';for(let i=0;i<cnt;i++){const x1=X(step*i),x2=X(step*(i+1)),h=Math.min(46,12+Math.abs(x2-x1)/2);g+=`<path d="M${x1} ${Y0-4} Q${(x1+x2)/2} ${Y0-4-h} ${x2} ${Y0-4}" fill="none" style="stroke:var(--mc)" stroke-width="3.5" stroke-linecap="round"/>`}
+   g+=`<circle cx="${X(end)}" cy="${Y0}" r="8" style="fill:var(--mc)" stroke="#fff" stroke-width="2"/>`;
+   if(flip)s+=`<g opacity=".25">${g}</g>`;
+   s+=`<g>${g}${flip?`<animateTransform attributeName="transform" type="rotate" from="0 ${X(0)} ${Y0}" to="180 ${X(0)} ${Y0}" dur="1.2s" begin="0.7s" fill="freeze" calcMode="spline" keySplines=".4 0 .2 1" keyTimes="0;1"/>`:''}</g>`;
+   s+=`<text x="${X(o==='×'?res:a)}" y="${flip?Y0+62:Y0-58}" font-size="17" font-weight="800" text-anchor="middle" opacity="0">${o==='×'?res:a}<animate attributeName="opacity" from="0" to="1" begin="${flip?'1.9s':'0.3s'}" dur=".4s" fill="freeze"/></text></svg>`;
+   q(m,'#w').innerHTML=s;
+   const jl=(n,st)=>tr(B(`${n} پرش به اندازهٔ ${st} از صفر`,`${n} jumps of ${st} from zero`));
+   const why=o==='×'?(flip?tr(B(`${jl(cnt,a)}، سپس چون ${b} منفی است، کل مسیر ۱۸۰ درجه دور صفر می‌چرخد.`,`${jl(cnt,a)}, then because ${b} is negative the whole path turns 180° around zero.`)):jl(cnt,a)+'.'):tr(B(`تقسیم برعکسِ ضرب است: ${res} × ${b<0?'('+b+')':b} = ${a}، پس ${a} ÷ ${b<0?'('+b+')':b} = ${res}.`,`Division undoes multiplication: ${res} × ${b<0?'('+b+')':b} = ${a}, so ${a} ÷ ${b<0?'('+b+')':b} = ${res}.`));
+   q(m,'#t').innerHTML=`<span class="math big">${a} ${o} ${b<0?'('+b+')':b} = ${+res.toFixed(4)}</span><br>${why} ${tr(same?B('علامت‌ها یکسان‌اند، پس جواب مثبت است.','Same signs, so the result is positive.'):B('علامت‌ها متفاوت‌اند، پس جواب منفی است.','Different signs, so the result is negative.'))}`};
+  ['a','b','o'].forEach(i=>q(m,'#'+i).oninput=mg);
+  q(m,'#rn').onclick=()=>{const b=(R(1,9))*(Math.random()<.5?-1:1),c2=(R(1,9))*(Math.random()<.5?-1:1),o=Math.random()<.5?'×':'÷';q(m,'#o').value=o;q(m,'#b').value=b;q(m,'#a').value=o==='×'?c2:b*c2;mg();sparkEl(q(m,'#rn'))};
+  q(m,'#rp').onclick=mg;mg()}});
 /* 5 shifts */
 reg({id:'shift',chT:CH,c:'#4be0a0',ic:'5',t:B('ضرب و تقسیم در ۱۰، ۱۰۰ و ۱۰۰۰','× and ÷ by 10, 100, 1000'),
  d:B('ارقام روی ستون‌ها می‌لغزند؛ معادلش جابه‌جایی ممیز است.','Digits slide along the columns, which is the same as moving the decimal point.'),
@@ -395,27 +516,35 @@ reg({id:'powers',chT:CH,c:'#35d6e6',ic:'8',t:B('توان‌ها','Powers'),
  d:B('وقتی عددی چند بار در خودش ضرب می‌شود، با توان نوشته می‌شود. مکعب را بچرخانید و ببینید چرا اسمش «مربع» و «مکعب» است.','A number multiplied by itself several times is written as a power. Spin the cube and see why they are called square and cube.'),
  f:[B('توان ۲ یعنی مربع و توان ۳ یعنی مکعب.','Power 2 is a square and power 3 is a cube.'),B('در 5² عدد ۵ پایه و ۲ نما (توان) است.','In 5² the 5 is the base and 2 the exponent.'),B('توان‌های بالاتر هم همین‌طورند: 2⁵ = 2×2×2×2×2.','Higher powers work the same: 2⁵ = 2×2×2×2×2.')],
  run(v){
-  const c=card(v,B('مکعب و مربع سه‌بعدی','3D squares and cubes'),`<div class="row"><label for="b">${tr(B('پایه','Base'))}</label><input id="b" type="range" min="1" max="8" value="3"><b class="math" id="bv">3</b><div class="chips" id="e"><button class="chip on" data-e="2">x²</button><button class="chip" data-e="3">x³</button></div><label for="x">${tr(B('باز کردن','Explode'))}</label><input id="x" type="range" min="0" max="100" value="0"></div><div class="cv" id="cv"></div><div class="note math" id="t"></div><p style="margin:0;color:var(--mute);font-size:13px">${tr(B('بکشید تا بچرخد؛ با چرخ ماوس زوم کنید.','Drag to rotate; scroll to zoom.'))}</p>`);
-  const S3=scene3(q(c,'#cv'),{dist:11});let e=2,b=3,exp=0,cubes=[];
-  const rebuild=()=>{if(!S3)return;while(S3.pivot.children.length){const m=S3.pivot.children.pop();m.geometry&&m.geometry.dispose()}cubes=[];
-   const sp=1.1,off=(b-1)*sp/2,hs=e===3?b:1;let i=0;
-   for(let x=0;x<b;x++)for(let y=0;y<b;y++)for(let z=0;z<hs;z++){const col=new THREE.Color().setHSL((.9-.5*(e===3?z/b:x/b))%1,.8,.58);const m=box(1,1,1,col);m.userData={p:[x*sp-off,y*sp-off,e===3?z*sp-off:0],i:i++,t0:performance.now()};m.scale.setScalar(.001);S3.pivot.add(m);cubes.push(m)}
-   S3.dist=Math.max(7,b*2.3+(e===3?2:0));S3.rx=-.6;
-   q(c,'#t').innerHTML=e===2?`<span class="big">${b}² = ${b} × ${b} = ${b*b}</span> — ${tr(B(`${b} ردیف، هر ردیف ${b} مکعب`,`${b} rows of ${b} cubes`))}`:`<span class="big">${b}³ = ${b} × ${b} × ${b} = ${b**3}</span> — ${tr(B(`${b} لایه، هر لایه ${b*b} مکعب`,`${b} layers of ${b*b} cubes`))}`};
-  if(S3)S3.tick=()=>{const now=performance.now();cubes.forEach(m=>{const k=Math.min(1,Math.max(0,(now-m.userData.t0-m.userData.i*18)/350)),s=1-Math.pow(1-k,3)*1;m.scale.setScalar(.001+(s>0?(1+.25*Math.sin(k*3.14))*s*.94:0));const f=1+exp*.012*(e===3?1:1);m.position.set(...m.userData.p.map(x=>x*f))})};
-  q(c,'#b').oninput=ev=>{b=+ev.target.value;q(c,'#bv').textContent=b;rebuild()};q(c,'#x').oninput=ev=>{exp=+ev.target.value*.6/ .6/ 1};
+  const c=card(v,B('مکعب و مربع سه‌بعدی','3D squares and cubes'),`<div class="row"><label for="b">${tr(B('پایه','Base'))}</label><input id="b" type="range" min="1" max="8" value="3"><b class="math" id="bv">3</b><div class="chips" id="e"><button class="chip on" data-e="2">x²</button><button class="chip" data-e="3">x³</button></div><label for="x">${tr(B('باز کردن','Explode'))}</label><input id="x" type="range" min="0" max="100" value="0"></div>
+   <div class="row"><button class="btn alt" id="fv">${tr(B('نمای روبه‌رو','Front view'))}</button><button class="btn alt" id="iv">${tr(B('نمای سه‌بعدی','3D view'))}</button><button class="btn" id="rb">${tr(B('↻ ساختن دوباره','↻ Build again'))}</button></div>
+   <div class="cv" id="cv"><div class="cnt math" id="cn"></div></div><div class="note math" id="t"></div>${HINT3()}`);
+  const S3=scene3(q(c,'#cv'),{dist:11});let e=2,b=3,exp=0,cubes=[],T0=0,LD=600,last=-1;
+  const count=done=>{const per=e===2?b:b*b,full=Math.floor(done/per),L=[];for(let k=1;k<=full;k++)L.push(k*per);
+   q(c,'#cn').innerHTML=`<b>${done}</b> / ${b**e}<br><small>${e===2?tr(B('ردیف','rows')):tr(B('لایه','layers'))}: ${full}/${b}</small>${L.length?`<br><small>${L.join(' → ')}</small>`:''}`};
+  const rebuild=()=>{if(!S3)return;while(S3.pivot.children.length){const m=S3.pivot.children.pop();m.traverse(z=>{z.geometry&&z.geometry.dispose()})}cubes=[];
+   const sp=1.1,off=(b-1)*sp/2,hs=e===3?b:1;LD=Math.max(260,Math.min(900,4200/b));
+   for(let L=0;L<(e===3?b:b);L++){let j=0;for(let x=0;x<b;x++)for(let z=0;z<(e===3?b:1);z++){const col=new THREE.Color().setHSL((.92-.55*L/Math.max(1,b-1))%1,.78,.58);const m=box(1,1,1,col);
+    m.userData={p:e===3?[x*sp-off,L*sp-off,z*sp-off]:[x*sp-off,L*sp-off,0],L,j:j++};m.scale.setScalar(.001);S3.pivot.add(m);cubes.push(m)}}
+   T0=performance.now();last=-1;S3.dist=Math.max(7,b*2.3+(e===3?b*.9+2.5:0));S3.home={rx:-.5,ry:.7,dist:S3.dist};
+   q(c,'#t').innerHTML=e===2?`<span class="big">${b}² = ${b} × ${b} = ${b*b}</span> <span dir="auto" style="unicode-bidi:isolate">— ${tr(B(`${b} ردیف، هر ردیف ${b} مکعب`,`${b} rows of ${b} cubes`))}</span>`:`<span class="big">${b}³ = ${b} × ${b} × ${b} = ${b**3}</span> <span dir="auto" style="unicode-bidi:isolate">— ${tr(B(`${b} لایه، هر لایه ${b*b} مکعب`,`${b} layers of ${b*b} cubes`))}</span>`};
+  if(S3)S3.tick=()=>{const now=performance.now();let done=0;cubes.forEach(m=>{const u=m.userData,k=Math.min(1,Math.max(0,(now-T0-u.L*LD-u.j*Math.min(40,LD/(e===3?b*b:b)))/320));if(k>=1)done++;const s=1-Math.pow(1-k,3);m.scale.setScalar(.001+s*.94*(1+.22*Math.sin(k*Math.PI)));const f=1+exp*.012;m.position.set(...u.p.map(x=>x*f))});if(done!==last){last=done;count(done)}};
+  q(c,'#b').oninput=ev=>{b=+ev.target.value;q(c,'#bv').textContent=b;rebuild()};
   q(c,'#x').oninput=ev=>{exp=+ev.target.value*.4};
+  q(c,'#fv').onclick=()=>{if(S3){S3.setAuto(false);S3.look({rx:0,ry:0,dist:S3.dist})}};
+  q(c,'#iv').onclick=()=>{if(S3)S3.look({rx:-.5,ry:.7,dist:S3.dist})};
+  q(c,'#rb').onclick=()=>{rebuild();sparkEl(q(c,'#rb'))};
   c.querySelectorAll('[data-e]').forEach(ch=>ch.onclick=()=>{e=+ch.dataset.e;c.querySelectorAll('[data-e]').forEach(z=>z.classList.toggle('on',z===ch));rebuild();sparkEl(ch)});rebuild();
   const t=card(v,B('جدول توان‌ها','Powers table'),`<div class="row"><label>${tr(B('پایه','Base'))}</label><input id="pb" type="number" min="1" max="10" value="2"><label>${tr(B('نما','Exponent'))}</label><input id="pe" type="number" min="0" max="8" value="5"></div><div class="note math" id="pt"></div><div class="scroll"><table id="tb" style="border-collapse:separate;border-spacing:6px;direction:ltr;font-weight:700"></table></div>`);
   const dp=()=>{const b=+q(t,'#pb').value,e=+q(t,'#pe').value;if(!(b>=0)||!(e>=0)||e>12)return;q(t,'#pt').innerHTML=`<span class="big">${b}${sup(e)} = ${e?Array(e).fill(b).join(' × '):'1'} = ${b**e}</span>`;
-   let h='<tr>';for(let k=1;k<=10;k++)h+=`<td style="text-align:center;padding:6px 10px;border-radius:12px;background:var(--cell)">${k}²<br><span style="color:var(--mc)">${k*k}</span></td>`;h+='</tr><tr>';for(let k=1;k<=10;k++)h+=`<td style="text-align:center;padding:6px 10px;border-radius:12px;background:var(--cell)">${k}³<br><span style="color:var(--mc)">${k**3}</span></td>`;q(t,'#tb').innerHTML=h+'</tr>'};
+   let h='<tr>';for(let k=1;k<=10;k++)h+=`<td style="text-align:center;padding:6px 10px;border-radius:12px;background:var(--cell)">${k}²<br><span style="color:var(--mct)">${k*k}</span></td>`;h+='</tr><tr>';for(let k=1;k<=10;k++)h+=`<td style="text-align:center;padding:6px 10px;border-radius:12px;background:var(--cell)">${k}³<br><span style="color:var(--mct)">${k**3}</span></td>`;q(t,'#tb').innerHTML=h+'</tr>'};
   ['pb','pe'].forEach(i=>q(t,'#'+i).oninput=dp);dp()}});
 /* 9 factors & multiples */
 reg({id:'factors',chT:CH,c:'#ff5fa2',ic:'9',t:B('عامل‌ها و مضرب‌ها','Factors & multiples'),
  d:B('عامل‌ها عددهایی‌اند که دقیقاً عدد را می‌شمارند. یک شکلات را به بخش‌های مساوی ببرید.','Factors divide a number exactly. Split a chocolate bar into equal sections.'),
  f:[B('عامل‌ها جفت‌جفت می‌آیند.','Factors come in pairs.'),B('مضرب‌ها نتیجهٔ ضرب عدد در یک عدد صحیح‌اند.','Multiples are the result of multiplying by a whole number.')],
  run(v){
-  const c=card(v,B('شکلات و عامل‌ها','Chocolate and factors'),`<div class="row"><label for="n">${tr(B('عدد','Number'))}</label><input id="n" type="number" min="2" max="60" value="12"></div><div class="chips" id="ch"></div><div class="cv" id="cv" style="height:260px"></div><div class="note math" id="t"></div>`);
+  const c=card(v,B('شکلات و عامل‌ها','Chocolate and factors'),`<div class="row"><label for="n">${tr(B('عدد','Number'))}</label><input id="n" type="number" min="2" max="60" value="12"></div><div class="chips" id="ch"></div><div class="cv" id="cv" style="height:260px"></div><div class="note math" id="t"></div>${HINT3()}`);
   const S3=scene3(q(c,'#cv'),{dist:15,rx:-.35,ry:.25,auto:false});let n=12,d=1,bars=[],sec=1;
   const fac=m=>{const r=[];for(let i=1;i<=m;i++)if(m%i===0)r.push(i);return r};
   const build=()=>{if(S3){while(S3.pivot.children.length){const m=S3.pivot.children.pop();m.geometry&&m.geometry.dispose()}bars=[];const per=n/d;
@@ -514,7 +643,7 @@ reg({id:'bidmas',chT:CH,c:'#ff7a7a',ic:'13',t:B('ترتیب عملیات','Order
   <div class="row"><input id="e" value="4 + 3^2 − (5 − 3) × 3" style="width:min(100%,380px);font-size:20px"></div><div class="chips" id="ex"></div><ol class="steps math" id="s" style="direction:ltr"></ol><div class="note" id="t"></div>`);
   const ex=['4 + 3^2 − (5 − 3) × 3','30 ÷ (3^2 + 6)','8 − 2 + 4','7 + 5 × 4','4 × 5^2'];
   q(c,'#ex').innerHTML=ex.map(x=>`<button class="chip">${x}</button>`).join('');q(c,'#ex').querySelectorAll('button').forEach(b=>b.onclick=()=>{q(c,'#e').value=b.textContent;draw()});
-  let ST=[],res,first;const stp=stepper(c,k=>{q(c,'#s').innerHTML=`<li class="on">${first}</li>`+ST.map((s,i)=>`<li class="${i<k?'on':''}">${show(s.t)} <small style="color:var(--mc);font-weight:800">[${s.l}]</small></li>`).join('');
+  let ST=[],res,first;const stp=stepper(c,k=>{q(c,'#s').innerHTML=`<li class="on">${first}</li>`+ST.map((s,i)=>`<li class="${i<k?'on':''}">${show(s.t)} <small style="color:var(--mct);font-weight:800">[${s.l}]</small></li>`).join('');
    c.querySelectorAll('[data-l]').forEach(ch=>ch.classList.toggle('on',k>0&&ST[k-1].l===ch.dataset.l));
    q(c,'#t').innerHTML=k===ST.length&&ST.length?`<span class="big">= ${res}</span>`:tr(B('گام بعد را بزنید.','Press next step.'))});
   const draw=()=>{const t=parseExpr(q(c,'#e').value);const bad=()=>{ST=[];q(c,'#s').innerHTML='';q(c,'#t').textContent=tr(B('عبارت معتبر بنویسید (عدد، + − × ÷ ^ و پرانتز).','Enter a valid expression (numbers, + − × ÷ ^ and brackets).'));stp.set(0,0)};
@@ -617,12 +746,12 @@ reg({id:'frac',chT:CH3,c:'#7cb518',ic:'½',t:B('کسرها','Fractions'),
    <div class="row"><span class="fin"><input id="n" type="number" min="0" max="20" value="2"><span class="big">/</span><input id="d" type="number" min="1" max="20" value="3"></span><label for="k">${tr(B('ضرب در','Multiply by'))}</label><input id="k" type="range" min="1" max="8" value="8"><b class="math" id="kv"></b></div><div id="b1"></div><div id="b2"></div><div class="eq math" id="q1"></div>`);
   wire(e,()=>{const n=+V(e,'n'),d=+V(e,'d'),k=+V(e,'k');q(e,'#kv').textContent=k;if(!Number.isInteger(n)||!Number.isInteger(d)||d<1||n<0||n>d)return err(q(e,'#q1'),B('صورت از ۰ تا مخرج، مخرج از ۱ تا ۲۰.','Numerator 0 to the denominator; denominator 1 to 20.'));
    q(e,'#b1').innerHTML=bar(n,d);q(e,'#b2').innerHTML=d*k<=160?bar(n*k,d*k):'';
-   q(e,'#q1').innerHTML=`${F(n,d,1)}<span>=</span>${F(n+'×'+k,d+'×'+k,1)}<span>=</span><b style="color:var(--mc)">${F(n*k,d*k,1)}</b>`});
+   q(e,'#q1').innerHTML=`${F(n,d,1)}<span>=</span>${F(n+'×'+k,d+'×'+k,1)}<span>=</span><b style="color:var(--mct)">${F(n*k,d*k,1)}</b>`});
   const s=card(v,B('کسرهای هم‌ارز: ساده کردن','Equivalent fractions: scaling down'),`<p>${tr(B('صورت و مخرج را بر یک عدد مشترک تقسیم کنید. با تقسیم بر ب.م.م، کسر یک‌باره به ساده‌ترین شکلش می‌رسد.','Divide the numerator and denominator by the same number. Dividing by the HCF takes the fraction straight to its simplest form.'))}</p>
    <div class="row"><span class="fin"><input id="n" type="number" min="1" max="99" value="9"><span class="big">/</span><input id="d" type="number" min="1" max="99" value="12"></span></div><div id="b1"></div><div id="b2"></div><div class="eq math" id="q2"></div><div class="note" id="t2"></div>`);
   wire(s,()=>{const n=+V(s,'n'),d=+V(s,'d');if(!Number.isInteger(n)||!Number.isInteger(d)||d<1||n<1){q(s,'#b1').innerHTML=q(s,'#b2').innerHTML='';q(s,'#t2').innerHTML='';return err(q(s,'#q2'),BADN)}
    const g=gd(n,d);q(s,'#b1').innerHTML=n<=d&&d<=60?bar(n,d):'';q(s,'#b2').innerHTML=n<=d&&g>1?bar(n/g,d/g):'';
-   q(s,'#q2').innerHTML=g===1?F(n,d,1):`${F(n,d,1)}<span>=</span>${F(n+'÷'+g,d+'÷'+g,1)}<span>=</span><b style="color:var(--mc)">${F(n/g,d/g,1)}</b>`;
+   q(s,'#q2').innerHTML=g===1?F(n,d,1):`${F(n,d,1)}<span>=</span>${F(n+'÷'+g,d+'÷'+g,1)}<span>=</span><b style="color:var(--mct)">${F(n/g,d/g,1)}</b>`;
    q(s,'#t2').innerHTML=g===1?tr(B('صورت و مخرج عامل مشترکی جز ۱ ندارند؛ این کسر از قبل ساده‌ترین شکل است.','The numerator and denominator share no factor except 1, so this is already the simplest form.')):tr(B(`ب.م.م ${n} و ${d} برابر <b>${g}</b> است، پس هر دو را بر ${g} تقسیم می‌کنیم.`,`The HCF of ${n} and ${d} is <b>${g}</b>, so we divide both by ${g}.`))})}});
 
 /* 2 improper & mixed */
@@ -643,7 +772,7 @@ reg({id:'mixed',chT:CH3,c:'#2fa36b',ic:'1½',t:B('کسر ناسره و عدد م
    q(c,'#s').innerHTML=[B(`صورت را بر مخرج تقسیم کنید: <span class="math">${n} ÷ ${d} = ${w}</span> با باقی‌ماندهٔ <span class="math">${r}</span>`,`Divide the numerator by the denominator: <span class="math">${n} ÷ ${d} = ${w}</span> remainder <span class="math">${r}</span>`),
     B(`هر گروه ${d}تایی یک واحد کامل است؛ ${w} گروه کامل داریم${r?` و ${r} خانه از ${d} خانه باقی می‌ماند`:''}.`,`Each group of ${d} is one whole: there are ${w} full groups${r?` and ${r} of ${d} squares left over`:''}.`),
     r?B(`خارج‌قسمت عدد صحیح است و باقی‌مانده صورتِ کسر می‌شود.`,`The quotient is the whole number and the remainder becomes the numerator.`):B('باقی‌مانده صفر است؛ جواب یک عدد صحیح است.','No remainder: the answer is a whole number.')].map(x=>`<li class="on">${tr(x)}</li>`).join('');
-   q(c,'#r').innerHTML=`${F(n,d,1)}<span>=</span><b style="color:var(--mc)">${r?`<span class="mx"><span>${w}</span>${F(r,d)}</span>`:w}</b>`});
+   q(c,'#r').innerHTML=`${F(n,d,1)}<span>=</span><b style="color:var(--mct)">${r?`<span class="mx"><span>${w}</span>${F(r,d)}</span>`:w}</b>`});
   const m=card(v,B('تبدیل عدد مخلوط به کسر ناسره','Mixed number → improper fraction'),`<p>${tr(B('عدد صحیح را در مخرج ضرب کنید و حاصل را با صورت جمع کنید.','Multiply the whole number by the denominator, then add the numerator.'))}</p>
    <div class="row"><span class="fin"><input id="w" type="number" min="0" max="9" value="3"><input id="n" type="number" min="0" max="11" value="2"><span class="big">/</span><input id="d" type="number" min="2" max="12" value="3"></span></div><div id="g"></div><ol class="steps" id="s"></ol><div class="eq math" id="r"></div>`);
   wire(m,()=>{const w=+V(m,'w'),n=+V(m,'n'),d=+V(m,'d');if(![w,n,d].every(Number.isInteger)||w<0||w>9||d<2||d>12||n<0||n>=d){q(m,'#g').innerHTML=q(m,'#s').innerHTML='';return err(q(m,'#r'),B('عدد صحیح ۰ تا ۹، صورت کوچک‌تر از مخرج، مخرج ۲ تا ۱۲.','Whole 0–9, numerator smaller than denominator, denominator 2–12.'))}
@@ -651,7 +780,7 @@ reg({id:'mixed',chT:CH3,c:'#2fa36b',ic:'1½',t:B('کسر ناسره و عدد م
    q(m,'#s').innerHTML=[B(`عدد صحیح × مخرج: <span class="math">${w} × ${d} = ${w*d}</span> (${w} گروه ${d}تایی)`,`Whole × denominator: <span class="math">${w} × ${d} = ${w*d}</span> (${w} groups of ${d})`),
     B(`صورت را اضافه کنید: <span class="math">${w*d} + ${n} = ${t}</span>`,`Add the numerator: <span class="math">${w*d} + ${n} = ${t}</span>`),
     B(`مخرج تغییر نمی‌کند: ${d}`,`The denominator stays the same: ${d}`)].map(x=>`<li class="on">${tr(x)}</li>`).join('');
-   q(m,'#r').innerHTML=`<span class="mx"><span>${w}</span>${F(n,d)}</span><span>=</span>${F(`${w} × ${d} + ${n}`,d,1)}<span>=</span><b style="color:var(--mc)">${F(t,d,1)}</b>`})}});
+   q(m,'#r').innerHTML=`<span class="mx"><span>${w}</span>${F(n,d)}</span><span>=</span>${F(`${w} × ${d} + ${n}`,d,1)}<span>=</span><b style="color:var(--mct)">${F(t,d,1)}</b>`})}});
 
 /* 3 comparing */
 reg({id:'cmpf',chT:CH3,c:'#a5a810',ic:'⇅',t:B('مقایسهٔ کسرها','Comparing fractions'),
@@ -683,7 +812,7 @@ reg({id:'addf',chT:CH3,c:'#3fa34d',ic:'±',t:B('جمع و تفریق کسرها'
   wire(c,()=>{const a=+V(c,'a'),b=+V(c,'b'),d=+V(c,'d'),o=V(c,'o');if(![a,b,d].every(Number.isInteger)||d<2||d>12||a<0||b<0||a>d||b>d){q(c,'#p').innerHTML='';return err(q(c,'#r'),B('صورت‌ها از ۰ تا مخرج، مخرج ۲ تا ۱۲.','Numerators 0 to the denominator, denominator 2–12.'))}
    const r=o==='+'?a+b:a-b,op=o==='+'?'+':'−';const ps=k=>{let h='',x=k;do{h+=pie(Math.min(x,d),d,48);x-=d}while(x>0);return h};
    q(c,'#p').innerHTML=`${ps(a)}<b class="big">${op}</b>${ps(b)}<b class="big">=</b>${r<0?'<b class="big">?</b>':ps(r)}`;
-   q(c,'#r').innerHTML=`${F(a,d,1)}<span>${op}</span>${F(b,d,1)}<span>=</span>${F(`${a} ${op} ${b}`,d,1)}<span>=</span><b style="color:var(--mc)">${r<0?'−'+F(-r,d,1):F(r,d,1)}</b>`+(r&&gd(r,d)>1||r>d?`<span>=</span>${MX(r,d)}`:'')});
+   q(c,'#r').innerHTML=`${F(a,d,1)}<span>${op}</span>${F(b,d,1)}<span>=</span>${F(`${a} ${op} ${b}`,d,1)}<span>=</span><b style="color:var(--mct)">${r<0?'−'+F(-r,d,1):F(r,d,1)}</b>`+(r&&gd(r,d)>1||r>d?`<span>=</span>${MX(r,d)}`:'')});
   const g=card(v,B('مخرج‌های مختلف، گام‌به‌گام','Different denominators, step by step'),`<div class="row"><span class="fin"><input id="x" value="1 1/2" style="width:120px;direction:ltr"><select id="o"><option value="+">+</option><option value="-">−</option></select><input id="y" value="2 2/3" style="width:120px;direction:ltr"></span></div><div class="chips" id="ex"></div><ol class="steps" id="s"></ol><div class="eq math" id="r"></div>`);
   const ss=SL(g,'#s');
   chipsEx(g,'#ex',[{l:'1 1/2 + 2 2/3',x:'1 1/2',o:'+',y:'2 2/3'},{l:'1 3/4 − 1/8',x:'1 3/4',o:'-',y:'1/8'},{l:'2/3 + 3/4',x:'2/3',o:'+',y:'3/4'},{l:'5/6 − 1/4',x:'5/6',o:'-',y:'1/4'}],z=>{q(g,'#x').value=z.x;q(g,'#y').value=z.y;q(g,'#o').value=z.o;go2()});
@@ -693,7 +822,7 @@ reg({id:'addf',chT:CH3,c:'#3fa34d',ic:'±',t:B('جمع و تفریق کسرها'
    A.push(X.d===Y.d?tr(B(`مخرج‌ها از قبل یکسان‌اند: ${L}`,`The denominators are already the same: ${L}`)):tr(B(`ک.م.م مخرج‌ها ${L} است؛ هر کسر را هم‌مخرج کنید: `,`The LCM of the denominators is ${L}; convert each fraction: `))+`<span class="math eqi">${F(X.n,X.d,1)}<small>×${kx}</small>=${F(xn,L,1)}&nbsp; ${F(Y.n,Y.d,1)}<small>×${ky}</small>=${F(yn,L,1)}</span>`);
    const N=o==='+'?xn+yn:xn-yn;A.push(tr(B('صورت‌ها را '+(o==='+'?'جمع':'تفریق')+' کنید: ','Now '+(o==='+'?'add':'subtract')+' the numerators: '))+`<span class="math eqi">${F(xn,L,1)}${op}${F(yn,L,1)}=${N<0?'−'+F(-N,L,1):F(N,L,1)}</span>`);
    const[rn,rd]=red(N,L);A.push(tr(B('ساده کنید و در صورت نیاز به عدد مخلوط تبدیل کنید: ','Simplify, and change to a mixed number if needed: '))+`<span class="math eqi">${N<0?'−'+F(-N,L,1):F(N,L,1)}=${MX(N,L)}</span>`);ss(A);
-   q(g,'#r').innerHTML=`${FQ(X)}<span>${op}</span>${FQ(Y)}<span>=</span><b style="color:var(--mc)">${MX(rn,rd)}</b>`};
+   q(g,'#r').innerHTML=`${FQ(X)}<span>${op}</span>${FQ(Y)}<span>=</span><b style="color:var(--mct)">${MX(rn,rd)}</b>`};
   ['x','y','o'].forEach(i=>q(g,'#'+i).oninput=go2);go2()}});
 
 /* 5 fraction of an amount */
@@ -706,7 +835,7 @@ reg({id:'fofa',chT:CH3,c:'#21a179',ic:'⅘',t:B('کسری از یک مقدار',
   wire(c,()=>{const a=+V(c,'a'),b=+V(c,'b'),N=+V(c,'N');if(![a,b].every(Number.isInteger)||a<1||b<1||b>20||!(N>0)){q(c,'#g').innerHTML='';return err(q(c,'#r'),BADN)}
    const one=N/b,res=one*a;q(c,'#g').innerHTML=a<=b?bar(a,b,{lab:nf(one)}):'';
    q(c,'#m1').innerHTML=`${nf(N)} ÷ ${b} = ${nf(one)}<br>${nf(one)} × ${a} = <b>${nf(res)}</b>`;q(c,'#m2').innerHTML=`${nf(N)} × ${a} = ${nf(N*a)}<br>${nf(N*a)} ÷ ${b} = <b>${nf(res)}</b>`;
-   q(c,'#r').innerHTML=`${F(a,b)}<span>×</span><span>${nf(N)}</span><span>=</span><b style="color:var(--mc)">${TX(nf(res)+' '+tr(B('گرم','g')))}</b>`});
+   q(c,'#r').innerHTML=`${F(a,b)}<span>×</span><span>${nf(N)}</span><span>=</span><b style="color:var(--mct)">${TX(nf(res)+' '+tr(B('گرم','g')))}</b>`});
   const t=card(v,B('تقسیم گنج','Dividing treasure'),`<p>${tr(B('ناخدای دزدان دریایی سکه‌های طلا را نابرابر بین ملوانان تقسیم می‌کند: ملوان ۱ نصف، ملوان ۲ یک‌چهارم، ملوان ۳ یک‌پنجم و ملوان ۴ یک‌بیستم. سهم هر کدام چقدر است؟','A pirate captain shares gold coins unequally: crewmate 1 gets ½, crewmate 2 gets ¼, crewmate 3 gets ⅕ and crewmate 4 gets 1/20. What is each share?'))}</p>
    <div class="row"><label for="T">${tr(B('تعداد کل سکه‌ها','Total coins'))}</label><input id="T" type="number" min="1" value="220"></div><div class="stk" id="sb"></div><div id="rows"></div><div class="note" id="sum"></div>`);
   const SH=[[1,2,'#f0b400'],[1,4,'#2fa36b'],[1,5,'#7cb518'],[1,20,'#21a179']];
@@ -724,7 +853,7 @@ reg({id:'mulf',chT:CH3,c:'#8bb31d',ic:'×',t:B('ضرب کسرها','Multiplying 
   wire(c,()=>{const a=+V(c,'a'),b=+V(c,'b'),k=+V(c,'k');if(![a,b,k].every(Number.isInteger)||a<1||b<2||b>12||k<1||k>6||a>b){q(c,'#g').innerHTML=q(c,'#g2').innerHTML='';return err(q(c,'#r'),B('کسر سره (مخرج ۲ تا ۱۲) و عدد ۱ تا ۶.','A proper fraction (denominator 2–12) and a number 1–6.'))}
    q(c,'#g').innerHTML=Array(k).fill(`<div style="width:130px">${bar(a,b,{w:130,h:30})}<div class="math" style="text-align:center">${F(a,b)}</div></div>`).join('<b class="big">+</b>');
    q(c,'#g2').innerHTML=a*k<=b?bar(a*k,b):'';
-   q(c,'#r').innerHTML=`${F(a,b)}<span>×</span><span>${k}</span><span>=</span>${F(a*k,b,1)}`+(gd(a*k,b)>1||a*k>b?`<span>=</span><b style="color:var(--mc)">${MX(a*k,b)}</b>`:'')});
+   q(c,'#r').innerHTML=`${F(a,b)}<span>×</span><span>${k}</span><span>=</span>${F(a*k,b,1)}`+(gd(a*k,b)>1||a*k>b?`<span>=</span><b style="color:var(--mct)">${MX(a*k,b)}</b>`:'')});
   const m=card(v,B('کسر × کسر: مدل مساحت','Fraction × fraction: area model'),`<p>${tr(B('صورت‌ها را در هم و مخرج‌ها را در هم ضرب کنید. ناحیهٔ هم‌پوشانیِ دو رنگ جواب است.','Multiply the numerators and multiply the denominators. The overlap of the two colours is the answer.'))}</p>
    <div class="row"><span class="fin"><input id="a" type="number" min="1" max="10" value="2"><span class="big">/</span><input id="b" type="number" min="1" max="10" value="3"><span class="big">×</span><input id="c" type="number" min="1" max="10" value="3"><span class="big">/</span><input id="d" type="number" min="1" max="10" value="4"></span></div>
    <div class="row" style="justify-content:center;gap:24px"><div id="g"></div><div class="note" id="t" style="max-width:340px"></div></div><div class="eq math" id="r"></div>`);
@@ -733,13 +862,13 @@ reg({id:'mulf',chT:CH3,c:'#8bb31d',ic:'×',t:B('ضرب کسرها','Multiplying 
    for(let i=0;i<b;i++)for(let j=0;j<d;j++){const inA=i<a,inC=j<cc;s+=`<rect x="${i*cw}" y="${j*rh}" width="${cw}" height="${rh}" style="fill:${inA&&inC?MC:inA?G2:inC?G1:'var(--cell)'};opacity:${inA&&inC?1:inA||inC?.45:1};stroke:var(--ink);stroke-opacity:.35"/>`}
    q(m,'#g').innerHTML=s+'</svg>';
    q(m,'#t').innerHTML=tr(B(`ستون‌های زرد: ${F(a,b)} — ردیف‌های سبز: ${F(cc,d)}<br>هم‌پوشانی: <b>${a*cc}</b> خانه از <b>${b*d}</b> خانه.<br>یعنی ${F(a,b)} از ${F(cc,d)}.`,`Yellow columns: ${F(a,b)} — green rows: ${F(cc,d)}<br>Overlap: <b>${a*cc}</b> of <b>${b*d}</b> squares.<br>That is ${F(a,b)} of ${F(cc,d)}.`));
-   q(m,'#r').innerHTML=`${F(a,b,1)}<span>×</span>${F(cc,d,1)}<span>=</span>${F(a+'×'+cc,b+'×'+d,1)}<span>=</span>${F(a*cc,b*d,1)}`+(gd(a*cc,b*d)>1?`<span>=</span><b style="color:var(--mc)">${RF(a*cc,b*d)}</b>`:'')});
+   q(m,'#r').innerHTML=`${F(a,b,1)}<span>×</span>${F(cc,d,1)}<span>=</span>${F(a+'×'+cc,b+'×'+d,1)}<span>=</span>${F(a*cc,b*d,1)}`+(gd(a*cc,b*d)>1?`<span>=</span><b style="color:var(--mct)">${RF(a*cc,b*d)}</b>`:'')});
   const x=card(v,B('ضرب عددهای مخلوط','Multiplying mixed numbers'),`<div class="row"><span class="fin"><input id="x" value="4 1/4" style="width:120px;direction:ltr"><span class="big">×</span><input id="y" value="2/5" style="width:120px;direction:ltr"></span></div><ol class="steps" id="s"></ol><div class="eq math" id="r"></div>`);
   wire(x,()=>{const X=parseQ(V(x,'x')),Y=parseQ(V(x,'y'));if(!X||!Y||X.n<0||Y.n<0||X.dec||Y.dec){q(x,'#s').innerHTML='';return err(q(x,'#r'),BADF)}
    const N=X.n*Y.n,D=X.d*Y.d;q(x,'#s').innerHTML=[tr(B('عددهای مخلوط را به کسر ناسره تبدیل کنید: ','Turn mixed numbers into improper fractions: '))+`<span class="math eqi">${FQ(X)}=${F(X.n,X.d,1)}&nbsp; ${FQ(Y)}=${F(Y.n,Y.d,1)}</span>`,
     tr(B('صورت‌ها را در هم و مخرج‌ها را در هم ضرب کنید: ','Multiply numerators and denominators: '))+`<span class="math eqi">${F(X.n,X.d,1)}×${F(Y.n,Y.d,1)}=${F(N,D,1)}</span>`,
     tr(B('ساده کنید و به عدد مخلوط برگردانید: ','Simplify and write as a mixed number: '))+`<span class="math eqi">${F(N,D,1)}=${RF(N,D)}=${MX(N,D)}</span>`].map(s=>`<li class="on">${s}</li>`).join('');
-   q(x,'#r').innerHTML=`${FQ(X)}<span>×</span>${FQ(Y)}<span>=</span><b style="color:var(--mc)">${MX(N,D)}</b>`})}});
+   q(x,'#r').innerHTML=`${FQ(X)}<span>×</span>${FQ(Y)}<span>=</span><b style="color:var(--mct)">${MX(N,D)}</b>`})}});
 
 /* 7 dividing */
 reg({id:'divf',chT:CH3,c:'#1e9e8a',ic:'÷',t:B('تقسیم کسرها','Dividing fractions'),
@@ -762,11 +891,11 @@ reg({id:'divf',chT:CH3,c:'#1e9e8a',ic:'÷',t:B('تقسیم کسرها','Dividing
    A.push(tr(B('کسر دوم را برعکس کنید (معکوس) و ÷ را به × تبدیل کنید: ','Flip the second fraction (its reciprocal) and change ÷ to ×: '))+`<span class="math eqi">${F(X.n,X.d,1)} × ${F(Y.d,Y.n,1)}</span>`);
    A.push(tr(B('صورت‌ها و مخرج‌ها را در هم ضرب کنید: ','Multiply the numerators and the denominators: '))+`<span class="math eqi">${F(N,D,1)}</span>`);
    A.push(tr(B('ساده کنید: ','Simplify: '))+`<span class="math eqi">${F(N,D,1)} = ${MX(N,D)}</span>`);ss(A);
-   q(c,'#r').innerHTML=`${FQ(X)}<span>÷</span>${FQ(Y)}<span>=</span><b style="color:var(--mc)">${MX(N,D)}</b>`};
+   q(c,'#r').innerHTML=`${FQ(X)}<span>÷</span>${FQ(Y)}<span>=</span><b style="color:var(--mct)">${MX(N,D)}</b>`};
   ['x','y'].forEach(i=>q(c,'#'+i).oninput=run);run();
   const w=card(v,B('کسر ÷ عدد صحیح','Fraction ÷ whole number'),`<p>${tr(B('تقسیم کسر بر یک عدد صحیح یعنی هر بخش را به همان تعداد تکه کنیم: صورت ثابت می‌ماند و مخرج ضرب می‌شود.','Dividing a fraction by a whole number splits every part into that many pieces: the numerator stays and the denominator is multiplied.'))}</p><div class="row"><span class="fin"><input id="a" type="number" min="1" max="8" value="3"><span class="big">/</span><input id="b" type="number" min="1" max="8" value="4"><span class="big">÷</span><input id="k" type="number" min="1" max="4" value="2"></span></div><div class="row" style="justify-content:center;direction:ltr" id="g"></div><div class="eq math" id="r"></div>`);
   wire(w,()=>{const a=+V(w,'a'),b=+V(w,'b'),k=+V(w,'k');if(![a,b,k].every(Number.isInteger)||a<1||b<1||k<1||a>b||b>8||k>4){q(w,'#g').innerHTML='';return err(q(w,'#r'),B('کسر سره با مخرج حداکثر ۸ و عدد ۱ تا ۴.','A proper fraction with denominator up to 8 and a number 1–4.'))}
-   q(w,'#g').innerHTML=pie(a,b,70)+'<b class="big">÷ '+k+' =</b>'+pie(a,b*k,70);q(w,'#r').innerHTML=`${F(a,b,1)}<span>÷</span><span>${k}</span><span>=</span>${F(a,`${b}×${k}`,1)}<span>=</span><b style="color:var(--mc)">${F(a,b*k,1)}</b>`})}});
+   q(w,'#g').innerHTML=pie(a,b,70)+'<b class="big">÷ '+k+' =</b>'+pie(a,b*k,70);q(w,'#r').innerHTML=`${F(a,b,1)}<span>÷</span><span>${k}</span><span>=</span>${F(a,`${b}×${k}`,1)}<span>=</span><b style="color:var(--mct)">${F(a,b*k,1)}</b>`})}});
 
 /* 8 percentages */
 reg({id:'pct',chT:CH3,c:'#6aa84f',ic:'%',t:B('درصد','Percentages'),
@@ -774,7 +903,7 @@ reg({id:'pct',chT:CH3,c:'#6aa84f',ic:'%',t:B('درصد','Percentages'),
  f:[B('درصد مقدار را از ۱۰۰ نشان می‌دهد.','A percentage represents an amount out of 100.'),B('علامت درصد % است.','The symbol for percentage is %.'),B('کسر و اعشار را هم می‌شود به درصد تبدیل کرد.','Fractions and decimals can be written as percentages.')],
  run(v){let P=25,tgt=.25,cur3=0;
   const c=card(v,B('قسمت‌هایی از ۱۰۰','Parts of 100'),`<div class="row"><label for="p">${tr(B('درصد','Percentage'))}</label><input id="p" type="range" min="0" max="100" value="25"><b class="big math" id="pv"></b></div><div class="row" style="justify-content:center;gap:28px"><div id="g"></div><div class="note math" id="t" style="font-size:20px;line-height:2.2;text-align:center"></div></div>${hint(B('روی خانه‌های جدول هم می‌توانید بزنید.','You can also tap the squares.'))}`);
-  const b=card(v,B('ستون درصد سه‌بعدی','3D percentage column'),`<div class="cv" id="cv"></div><div class="note" id="t3"></div>${hint(B('بکشید تا بچرخد؛ با چرخ ماوس زوم کنید.','Drag to rotate; scroll to zoom.'))}`);
+  const b=card(v,B('ستون درصد سه‌بعدی','3D percentage column'),`<div class="cv" id="cv"></div><div class="note" id="t3"></div>${HINT3()}`);
   const S3=scene3(q(b,'#cv'),{dist:12,rx:-.3,auto:true});
   if(S3){const col=new THREE.Color((getComputedStyle(document.documentElement).getPropertyValue('--mc')||'#6aa84f').trim());
    S3.pivot.add(new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,6,48,1,true),new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.18,side:THREE.DoubleSide,roughness:.1})));
@@ -792,7 +921,7 @@ reg({id:'pct',chT:CH3,c:'#6aa84f',ic:'%',t:B('درصد','Percentages'),
   const f=card(v,B('تبدیل کسر به درصد','Fraction → percentage'),`<p>${tr(B('کسر را به اعشار تبدیل کنید (صورت ÷ مخرج)، بعد در ۱۰۰ ضرب کنید.','Change the fraction to a decimal (numerator ÷ denominator), then multiply by 100.'))}</p><div class="row"><input id="x" value="3/4" style="width:120px;direction:ltr"></div><ol class="steps" id="s"></ol><div class="eq math" id="r"></div>`);
   wire(f,()=>{const X=parseQ(V(f,'x'));if(!X||X.n<0||X.dec||X.d>999){q(f,'#s').innerHTML='';return err(q(f,'#r'),BADF)}
    q(f,'#s').innerHTML=[tr(B('صورت را بر مخرج تقسیم کنید: ','Divide the numerator by the denominator: '))+`<span class="math">${X.n} ÷ ${X.d} = ${decS(X.n,X.d)}</span>`,tr(B('در ۱۰۰ ضرب کنید: ','Multiply by 100: '))+`<span class="math">${decS(X.n,X.d)} × 100 = ${decS(X.n*100,X.d)}%</span>`].map(s=>`<li class="on">${s}</li>`).join('');
-   q(f,'#r').innerHTML=`${FQ(X)}<span>=</span><b style="color:var(--mc)">${decS(X.n*100,X.d)}%</b>`})}});
+   q(f,'#r').innerHTML=`${FQ(X)}<span>=</span><b style="color:var(--mct)">${decS(X.n*100,X.d)}%</b>`})}});
 
 /* 9 FDP triangle */
 const COMMON=[[1,10],[1,4],[1,3],[1,2],[2,3],[3,4],[1,5],[1,8]];
@@ -850,7 +979,7 @@ reg({id:'pctof',chT:CH3,c:'#f0a500',ic:'%×',t:B('درصدی از یک مقدا�
    const sum=p*N/100;const L=[tr(B(`${p}٪ را بشکنید: `,`Split ${p}%: `))+`<span class="math">${parts.map(k=>k+'%').join(' + ')}</span>`];
    [...new Set(parts)].forEach(k=>L.push(`${k}% ${tr(B('از','of'))} ${nf(N)} = <b>${cur(val(k))}</b> <small>(${tr(how(k))})</small>`));
    L.push(tr(B('جمع کنید: ','Add them up: '))+`<span class="math">${parts.map(k=>nf(val(k))).join(' + ')} = ${nf(sum)}</span> → <b>${cur(sum)}</b>`);if(inc)L.push(tr(B('به قیمت اولیه اضافه کنید: ','Add to the original price: '))+`<span class="math">${nf(N)} + ${nf(sum)} = ${nf(N+sum)}</span> → <b>${cur(N+sum)}</b>`);
-   q(m,'#s').innerHTML=L.map(x=>`<li class="on">${x}</li>`).join('');q(m,'#r').innerHTML=`<b style="color:var(--mc)">${cur(inc?N+sum:sum)}</b>`});
+   q(m,'#s').innerHTML=L.map(x=>`<li class="on">${x}</li>`).join('');q(m,'#r').innerHTML=`<b style="color:var(--mct)">${cur(inc?N+sum:sum)}</b>`});
   const w=card(v,B('جابه‌جایی، دوبرابر و نصف','Switching, doubling and halving'),`<div class="row"><span class="fin"><input id="a" type="number" min="1" max="100" value="30"><span class="big">%</span></span><span>${tr(B('از','of'))}</span><input id="b" type="number" min="1" value="10"></div><div class="row" id="dots" style="justify-content:center;gap:30px"></div><div class="note" id="t"></div><ol class="steps" id="s"></ol>`);
   wire(w,()=>{const a=+V(w,'a'),b=+V(w,'b');if(!(a>0)||!(b>0)){q(w,'#s').innerHTML=q(w,'#dots').innerHTML='';return err(q(w,'#t'),BADN)}const r=a*b/100;
    const dg=(n,k)=>{if(n>60||!Number.isInteger(n))return'';const cols=n<=12?2:6;let s=`<div style="display:grid;grid-template-columns:repeat(${cols},16px);gap:5px;direction:ltr">`;for(let i=0;i<n;i++)s+=`<i style="width:16px;height:16px;border-radius:50%;background:${i<k?MC:'color-mix(in srgb,var(--mc),transparent 70%)'}"></i>`;return s+'</div>'};
@@ -873,7 +1002,7 @@ reg({id:'pchg',chT:CH3,c:'#c2a514',ic:'↗',t:B('تغییر درصدی، افز�
   const run=()=>{const o=+V(c,'o'),n=+V(c,'n');if(!(o>0)||!(n>=0)||V(c,'n')===''){q(c,'#g').innerHTML=q(c,'#s').innerHTML='';return err(q(c,'#r'),BADN)}const d=n-o,p=d/o*100,up=d>=0;
    q(c,'#g').innerHTML=twoBars([{v:o,col:G1,lab:tr(B('اولیه','original')),top:nf(o)},{parts:up?[[o,G1],[d,G2]]:[[n,G1]],lab:tr(B('جدید','new')),top:nf(n)}],Math.max(o,n));
    q(c,'#s').innerHTML=[tr(B(up?'مقدار افزایش: ':'مقدار کاهش: ',up?'Increase: ':'Decrease: '))+`<span class="math">${nf(n)} − ${nf(o)} = ${nf(Math.abs(d))}</span>`,tr(B('بر مقدار اولیه تقسیم کنید و در ۱۰۰ ضرب کنید: ','Divide by the original and multiply by 100: '))+`<span class="math eqi">${F(nf(Math.abs(d)),nf(o),1)} × 100% = ${nf(+Math.abs(p).toFixed(2))}%</span>`].map(x=>`<li class="on">${x}</li>`).join('');
-   q(c,'#r').innerHTML=`<b style="color:var(--mc)">${TX(tr(B(up?'افزایش':'کاهش',up?'Increase':'Decrease'))+' '+nf(+Math.abs(p).toFixed(2))+'%')}</b>`};
+   q(c,'#r').innerHTML=`<b style="color:var(--mct)">${TX(tr(B(up?'افزایش':'کاهش',up?'Increase':'Decrease'))+' '+nf(+Math.abs(p).toFixed(2))+'%')}</b>`};
   ['o','n'].forEach(i=>q(c,'#'+i).oninput=run);run();
   const id=card(v,B('افزایش و کاهش درصدی','Percentage increase and decrease'),`<div class="row"><span class="fin"><input id="v" type="number" min="0" value="380" style="width:150px"><select id="k"><option value="1">${tr(B('افزایش','increase'))}</option><option value="-1">${tr(B('کاهش','decrease'))}</option></select><input id="p" type="number" min="0" max="100" value="25"><span class="big">%</span></span></div><div class="chips" id="ex"></div><div id="g"></div>
    <div class="row" style="align-items:flex-start;gap:24px"><div><b>${tr(B('روش دو مرحله‌ای','Two-step method'))}</b><div class="note math" id="m1"></div></div><div><b>${tr(B('روش یک مرحله‌ای (ضریب)','One-step method (multiplier)'))}</b><div class="note math" id="m2"></div></div></div>`);
@@ -887,7 +1016,7 @@ reg({id:'pchg',chT:CH3,c:'#c2a514',ic:'↗',t:B('تغییر درصدی، افز�
   wire(rv,()=>{const x=+V(rv,'v'),k=+V(rv,'k'),p=+V(rv,'p'),P=100+k*p;if(!(x>0)||!(p>=0)||P<=0){q(rv,'#g').innerHTML=q(rv,'#s').innerHTML='';return err(q(rv,'#r'),BADN)}const one=x/P,o=one*100;
    q(rv,'#g').innerHTML=twoBars([{v:100,col:G1,lab:tr(B('اولیه = ؟','original = ?')),top:'100%'},{parts:k>0?[[100,G1],[p,G2]]:[[P,G3]],lab:nf(x),top:P+'%'}],Math.max(100,P));
    q(rv,'#s').innerHTML=[tr(B(`مقدار جدید ${P}٪ مقدار اولیه است.`,`The new value is ${P}% of the original.`)),tr(B('ارزش ۱٪: ','Work out 1%: '))+`<span class="math">${nf(x)} ÷ ${P} = ${nf(+one.toFixed(4))}</span>`,tr(B('ضرب در ۱۰۰ برای ۱۰۰٪: ','Multiply by 100 for 100%: '))+`<span class="math">${nf(+one.toFixed(4))} × 100 = ${nf(+o.toFixed(2))}</span>`].map(x=>`<li class="on">${x}</li>`).join('');
-   q(rv,'#r').innerHTML=`${TX(tr(B('مقدار اولیه','Original'))+' =')}<b style="color:var(--mc)">${nf(+o.toFixed(2))}</b>`})}});
+   q(rv,'#r').innerHTML=`${TX(tr(B('مقدار اولیه','Original'))+' =')}<b style="color:var(--mct)">${nf(+o.toFixed(2))}</b>`})}});
 
 /* 12 growth, decay & compound interest */
 reg({id:'growth',chT:CH3,c:'#2e8b57',ic:'📈',t:B('رشد، زوال و بهرهٔ مرکب','Growth, decay & compound interest'),
@@ -899,7 +1028,7 @@ reg({id:'growth',chT:CH3,c:'#2e8b57',ic:'📈',t:B('رشد، زوال و بهر�
   wire(c,()=>{const N=+V(c,'N'),k=+V(c,'k'),p=+V(c,'p'),n=+V(c,'n');q(c,'#nv').textContent=n;if(!(N>0)||!(p>=0)||p>100){q(c,'#g').innerHTML='';return err(q(c,'#r'),BADN)}const m=1+k*p/100,vals=[...Array(n+1)].map((_,i)=>N*m**i);
    q(c,'#g').innerHTML=chart(vals.map((_,i)=>i),[{type:'bar',v:vals,col:k>0?G2:G3},{type:'line',v:vals,col:k>0?'#2e8b57':'#c2378f'}]);
    q(c,'#s').innerHTML=[tr(B('درصد را به ضریب تبدیل کنید: ','Turn the percentage into a multiplier: '))+`<span class="math">100% ${k>0?'+':'−'} ${p}% = ${100+k*p}% → × ${nf(m)}</span>`,tr(B('در فرمول بگذارید: ','Put the numbers into the formula: '))+`<span class="math">N = ${nf(N)} × (${nf(m)})${sup(n)} = ${nf(N)} × ${nf(+(m**n).toFixed(6))} = ${nf(+(N*m**n).toFixed(2))}</span>`].map(x=>`<li class="on">${x}</li>`).join('');
-   q(c,'#r').innerHTML=`${TX(tr(B(`بعد از ${n} سال:`,`After ${n} years:`)))}<b style="color:var(--mc)">${nf(+vals[n].toFixed(2))}</b>`});
+   q(c,'#r').innerHTML=`${TX(tr(B(`بعد از ${n} سال:`,`After ${n} years:`)))}<b style="color:var(--mct)">${nf(+vals[n].toFixed(2))}</b>`});
   const ci=card(v,B('بهرهٔ مرکب در برابر بهرهٔ ساده','Compound vs simple interest'),`<div class="row"><label>${tr(B('سرمایه','Amount'))}</label><input id="P" type="number" min="1" value="${df(100000000,10000)}" style="width:170px"><label>${tr(B('نرخ سود','Rate'))}</label><span class="fin"><input id="r" type="number" min="0" max="100" value="10"><span class="big">%</span></span><label for="n">${tr(B('سال','years'))}</label><input id="n" type="range" min="1" max="30" value="25"><b class="math" id="nv"></b></div><div class="chips" id="ex"></div>${legend([[G2,B('بهرهٔ مرکب','Compound interest')],[G3,B('بهرهٔ ساده','Simple interest')]])}<div id="g"></div><div class="note" id="t"></div>`);
   chipsEx(ci,'#ex',[{l:B('پس‌انداز ۱۰٪','Savings at 10%'),P:df(100000000,10000),r:10,n:25},{l:B('وام موتورسیکلت ۱۸٪ (۳ سال)','Motorbike loan at 18% (3 years)'),P:df(50000000,5000),r:18,n:3}],z=>{['P','r','n'].forEach(i=>q(ci,'#'+i).value=z[i]);q(ci,'#P').oninput()});
   wire(ci,()=>{const P=+V(ci,'P'),r=+V(ci,'r'),n=+V(ci,'n');q(ci,'#nv').textContent=n;if(!(P>0)||!(r>=0)){q(ci,'#g').innerHTML='';return err(q(ci,'#t'),BADN)}const m=1+r/100,yr=[...Array(n+1)].map((_,i)=>i),cp=yr.map(i=>P*m**i),sp=yr.map(i=>P*(1+r*i/100));
@@ -931,7 +1060,7 @@ reg({id:'recur',chT:CH3,c:'#16a085',ic:'0.3̅',t:B('اعشار متناوب','Re
    L.push(tr(B(`در ${c2} ضرب کنید تا یک دستهٔ کامل تکراری هم به سمت چپ ممیز برود: `,`Multiply by ${c2} so one whole repeating set moves left of the point too: `))+`<span class="math">${c2}d = ${disp(I+A+Rr,'')}</span>`);
    L.push(tr(B('تفریق کنید تا بخش تکراری حذف شود: ','Subtract to remove the recurring part: '))+`<span class="math">${c2}d − ${k?c1+'d':'d'} = ${num(I+A+Rr)} − ${num(I+A)} → ${co}d = ${N}</span>`);
    L.push(tr(B('تقسیم و ساده کنید: ','Divide and simplify: '))+`<span class="math eqi">d = ${F(N,co,1)}${gd(N,co)>1?' = '+RF(N,co):''}</span>`);ss(L);
-   q(t,'#o').innerHTML=`${x0}<span>=</span><b style="color:var(--mc)">${RF(N,co)}</b>${N>co?`<span>=</span>${MX(N,co)}`:''}`};
+   q(t,'#o').innerHTML=`${x0}<span>=</span><b style="color:var(--mct)">${RF(N,co)}</b>${N>co?`<span>=</span>${MX(N,co)}`:''}`};
   ['i','a','r'].forEach(k=>q(t,'#'+k).oninput=run);run()}});
 
 /* 14 quiz */
@@ -957,7 +1086,7 @@ reg({id:'quiz3',chT:CH3,c:'#7cb518',ic:'★',t:B('آزمون فصل ۳','Chapter
    ()=>{const d=[[1,8],[3,8],[5,8],[3,20],[7,20],[1,40],[9,25],[13,50]][R(0,7)];return{q:B(`${E(nf(d[0]/d[1]))} را به ساده‌ترین کسر بنویسید.`,`Write ${E(nf(d[0]/d[1]))} as a fraction in its simplest form.`),v:d[0]/d[1],low:1,show:F(d[0],d[1])}}];
   const c=card(v,null,`<div id="qz"></div><div class="row"><button class="btn" id="chk">${tr(B('بررسی','Check'))}</button><button class="btn alt" id="nw">${tr(B('پرسش‌های جدید','New questions'))}</button></div><div class="note" id="t"></div>`);
   let Q=[];const nw=()=>{Q=[...Gs.keys()].sort(()=>Math.random()-.5).slice(0,6).map(i=>Gs[i]());q(c,'#qz').innerHTML=Q.map((x,i)=>`<div class="q"><b>${i+1}.</b><span class="qq">${tr(x.q)}</span><input id="a${i}" inputmode="decimal" placeholder="${x.form==='mixed'?'2 3/4':x.low||x.form?'3/4':''}" aria-label="${i+1}" style="direction:ltr"><span id="r${i}"></span></div>`).join('');q(c,'#t').textContent=''};
-  const chk=(x,s)=>{s=s.replace(/٪|%/g,'').trim();const p=parseQ(s);if(!p)return 0;const val=p.n/p.d;if(Math.abs(val-x.v)>1e-6*Math.max(1,Math.abs(x.v)))return 0;
+  const chk=(x,s)=>{s=s.replace(/٪|%/g,'').replace(/[,٬](?=\d{3})/g,'').trim();const p=parseQ(s);if(!p)return 0;const val=p.n/p.d;if(Math.abs(val-x.v)>1e-6*Math.max(1,Math.abs(x.v)))return 0;
    if(x.form==='mixed'&&!p.mixed&&Math.abs(x.v-Math.round(x.v))>1e-9)return 2;if(x.form==='frac'&&p.mixed)return 2;if(x.low&&!p.dec&&(p.mixed?gd(p.a,p.d):gd(p.n,p.d))>1)return 2;if(x.low&&p.dec)return 2;return 1};
   q(c,'#nw').onclick=nw;q(c,'#chk').onclick=()=>{let ok=0;Q.forEach((x,i)=>{const r=chk(x,q(c,'#a'+i).value);if(r===1){ok++;sparkEl(q(c,'#a'+i))}
    q(c,'#r'+i).innerHTML=r===1?'<span class="ok">✓</span>':r===2?`<span class="bad">≈ ${tr(B('مقدار درست است ولی به شکل خواسته‌شده نیست:','right value, wrong form:'))} <span class="math">${x.show}</span></span>`:`<span class="bad">✗ <span class="math">${x.show}</span></span>`});q(c,'#t').textContent=`${ok} / ${Q.length}`};nw()}});
