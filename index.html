@@ -161,6 +161,27 @@ body.present #app{grid-template-columns:1fr}
 body.present #side,body.present #menu{display:none!important}
 body.present #view{zoom:1.22}
 body.present .hero h1{font-size:clamp(34px,5vw,56px)}
+
+.gl{border-bottom:1.5px dotted var(--mct,currentColor);cursor:help;position:relative}
+.gl:hover::after,.gl:focus::after{content:attr(data-t);position:absolute;inset-inline-start:0;top:100%;margin-top:6px;width:max-content;max-width:260px;padding:8px 10px;border-radius:10px;background:var(--bg2,#fff);color:var(--tx,#222);border:1px solid var(--mc,#888);box-shadow:0 6px 20px #0004;font-size:.85rem;line-height:1.6;z-index:50;white-space:normal;text-align:start}
+#glt{position:fixed;inset-inline:12px;bottom:18px;margin:0 auto;max-width:420px;padding:10px 14px;border-radius:12px;background:var(--bg2,#fff);color:var(--tx,#222);border:1px solid var(--mc,#888);box-shadow:0 8px 28px #0005;font-size:.9rem;line-height:1.7;z-index:90;opacity:0;transform:translateY(12px);pointer-events:none;transition:.2s}
+#glt.on{opacity:1;transform:none}
+@media (hover:none){.gl:hover::after,.gl:focus::after{display:none}}
+.mist .w{background:rgba(239,68,68,.12);border-radius:8px;padding:6px 10px;margin:4px 0}
+.mist .r{background:rgba(34,197,94,.14);border-radius:8px;padding:6px 10px;margin:4px 0}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.opt{padding:6px 12px;border-radius:10px;border:1px solid var(--mc,#888);background:transparent;color:inherit;cursor:pointer;font:inherit}
+.opt.on{background:var(--mc,#888);color:#fff}
+details.sol summary{cursor:pointer;color:var(--mct,inherit);margin:4px 0}
+.pq{margin:10px 0}
+.clock{font-weight:700;font-variant-numeric:tabular-nums}.clock.late{color:#e53935}
+.rvi{border:1px solid #e5393555;border-radius:10px;padding:8px 12px;margin:8px 0}
+dialog#gld{border:1px solid var(--mc,#888);border-radius:14px;max-width:min(640px,92vw);width:100%;background:var(--bg2,#fff);color:var(--tx,#222);padding:14px}
+dialog#gld::backdrop{background:#0007}
+.gl-b{max-height:70vh;overflow:auto}.gl-t{width:100%;border-collapse:collapse}.gl-t td{padding:6px;border-bottom:1px solid #8884;vertical-align:top}
+#nav .secs{list-style:none;margin:2px 0 6px;padding:0 6px;display:flex;flex-direction:column;gap:1px}
+#nav .secs li{display:flex;gap:10px;align-items:baseline;padding:3px 8px;font-size:12.5px;line-height:1.55;color:var(--mute);border-inline-start:2px solid var(--c);border-radius:4px;cursor:default;opacity:.8}
+#nav .secs li b{min-width:2.2em;font-weight:700;color:var(--c);font-variant-numeric:tabular-nums}
 @media (max-width:860px){
  #app{grid-template-columns:1fr}
  #side{position:fixed;inset:10px 10px 10px 10px;z-index:20;transform:translateX(110%);transition:transform .3s;background:var(--bg2)}
@@ -175,7 +196,7 @@ body.present .hero h1{font-size:clamp(34px,5vw,56px)}
 <div id="app">
  <aside id="side" aria-label="menu">
   <div id="brand"><b id="bt"></b><small id="bs"></small></div>
-  <div id="tools"><button class="tb" id="lang" aria-label="language">EN</button><button class="tb" id="theme" aria-label="theme">◐</button><button class="tb" id="dg" aria-label="digits"></button><button class="tb" id="cls" aria-label="classroom">⛶</button></div>
+  <div id="tools"><button class="tb" id="lang" aria-label="language">EN</button><button class="tb" id="theme" aria-label="theme">◐</button><button class="tb" id="dg" aria-label="digits"></button><button class="tb" id="cls" aria-label="classroom">⛶</button><button class="tb" id="gls" aria-label="glossary">📖</button></div>
   <nav id="nav"></nav>
  </aside>
  <main id="stage"><div id="view"></div></main>
@@ -264,21 +285,23 @@ function build(){const nav=$('nav'),sc=nav.scrollTop;nav.innerHTML='';const fd=n
   const bx=document.createElement('div');bx.className='chb';bx.hidden=!op;
   h.onclick=()=>{S.open.has(ch.n)?S.open.delete(ch.n):S.open.add(ch.n);const o2=S.open.has(ch.n);h.setAttribute('aria-expanded',o2);bx.hidden=!o2};
   nav.append(h,bx);
-  if(ch.soon){bx.innerHTML=`<div class="soon" style="--c:${ch.c}"><span class="ic">${fd(ch.n)}</span><span>${tr(B('به‌زودی','Coming soon'))}</span></div>`;return}
+  if(ch.soon){bx.innerHTML=`<div class="soon" style="--c:${ch.c}"><span class="ic">${fd(ch.n)}</span><span>${tr(B('به‌زودی','Coming soon'))}</span></div>`+(ch.sec?`<ul class="secs" style="--c:${ch.c}" aria-label="${tr(B('سرفصل‌های کتاب','Book contents'))}">${ch.sec.map(x=>`<li><b>${fd(x.p)}</b><span>${tr(x.t)}</span></li>`).join('')}</ul>`:'');return}
   MODS.filter(m=>m.chT===ch.t).forEach(m=>{
   const b=document.createElement('button');b.style.setProperty('--c',m.c);b.setAttribute('aria-current',S.cur===m.id);
-  b.innerHTML=`<span class="ic">${m.ic}</span><span>${tr(m.t)}</span>`;b.onclick=()=>{go(m.id);$('side').classList.remove('open')};bx.appendChild(b)})});
+  b.innerHTML=`<span class="ic">${m.ic}</span><span>${tr(m.t)}</span>`;b.onclick=()=>{go(m.id);$('side').classList.remove('open')};bx.appendChild(b)});
+  if(ch.sec&&ch.sec.length&&MODS.some(m=>m.chT===ch.t))bx.insertAdjacentHTML('beforeend',`<div class="soon" style="--c:${ch.c}"><span>${tr(B('به‌زودی','Coming soon'))}</span></div><ul class="secs" style="--c:${ch.c}">${ch.sec.map(x=>`<li><b>${fd(x.p)}</b><span>${tr(x.t)}</span></li>`).join('')}</ul>`)});
  nav.scrollTop=sc;
- $('bt').textContent=tr(B('کارگاه ریاضی','Math Lab'));document.title=tr(B('کارگاه ریاضی','Math Lab'));$('dg').textContent=S.pd?'123':'۱۲۳';$('dg').title=tr(B('ارقام فارسی / لاتین','Persian / Latin digits'));$('dg').hidden=S.lang!=='fa';$('cls').title=tr(B('حالت کلاس (تمام‌صفحه)','Classroom mode (full screen)'));$('pexit').textContent=tr(B('✕ خروج از حالت کلاس','✕ Exit classroom mode'));$('bs').textContent=tr(B('ریاضی تعاملی، گام‌به‌گام','Interactive maths, step by step'));
+ $('bt').textContent=tr(B('کارگاه ریاضی','Math Lab'));document.title=tr(B('کارگاه ریاضی','Math Lab'));$('gls').title=tr(B('واژه‌نامه','Glossary'));$('dg').textContent=S.pd?'123':'۱۲۳';$('dg').title=tr(B('ارقام فارسی / لاتین','Persian / Latin digits'));$('dg').hidden=S.lang!=='fa';$('cls').title=tr(B('حالت کلاس (تمام‌صفحه)','Classroom mode (full screen)'));$('pexit').textContent=tr(B('✕ خروج از حالت کلاس','✕ Exit classroom mode'));$('bs').textContent=tr(B('ریاضی تعاملی، گام‌به‌گام','Interactive maths, step by step'));
  $('lang').textContent=S.lang==='fa'?'EN':'فا';
  document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='fa'?'rtl':'ltr'}
-function go(id){S.clean.forEach(f=>{try{f()}catch(e){}});S.clean=[];S.cur=id;
+function go(id){const same=S.cur===id;S.clean.forEach(f=>{try{f()}catch(e){}});S.clean=[];S.cur=id;
  const m=MODS.find(x=>x.id===id)||MODS[0];S.cur=m.id;try{history.replaceState(null,'','#'+m.id)}catch(e){}
  document.documentElement.style.setProperty('--mc',m.c);{const ch=(window.CHS||[]).find(x=>x.t===m.chT);if(ch&&ch.bg)ch.bg.forEach((c,i)=>document.documentElement.style.setProperty('--b'+(i+1),c))}
  const v=$('view');v.innerHTML=`<header class="hero"><span class="tag">${(()=>{const ch=(window.CHS||[]).find(x=>x.t===m.chT);return ch?tr(B('فصل '+(S.pd?'۰۱۲۳۴۵۶۷۸۹'[ch.n]:ch.n)+' · ','Chapter '+ch.n+' · ')):''})()}${tr(m.chT)}</span><h1>${tr(m.t)}</h1><p>${tr(m.d)}</p></header>`;
  if(m.f)v.insertAdjacentHTML('beforeend',`<ul class="facts">${m.f.map(x=>`<li>${tr(x)}</li>`).join('')}</ul>`);
- {const ch=(window.CHS||[]).find(x=>x.t===m.chT);if(ch)S.open.add(ch.n)}
+ {const ch=(window.CHS||[]).find(x=>x.t===m.chT);if(ch&&!same)S.open.add(ch.n)}
  m.run(v);
+ window.EXT&&window.EXT(m,v);
  {const ix=MODS.indexOf(m),pv=MODS[ix-1],nx=MODS[ix+1],pn=document.createElement('nav');pn.className='pn';pn.setAttribute('aria-label',tr(B('بخش قبلی و بعدی','Previous and next')));
   pn.innerHTML=(pv?`<button class="pv" data-id="${pv.id}"><small>${tr(B('بخش قبلی','Previous'))}</small><b>${tr(pv.t)}</b></button>`:'<span></span>')+(nx?`<button class="nx" data-id="${nx.id}"><small>${tr(B('بخش بعدی','Next'))}</small><b>${tr(nx.t)}</b></button>`:'');
   pn.querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.id));v.appendChild(pn)}
@@ -286,6 +309,7 @@ function go(id){S.clean.forEach(f=>{try{f()}catch(e){}});S.clean=[];S.cur=id;
 $('lang').onclick=()=>{S.lang=S.lang==='fa'?'en':'fa';try{localStorage.setItem('lang',S.lang)}catch(e){}go(S.cur)};
 $('theme').onclick=()=>{const dark=document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;document.documentElement.dataset.theme=dark?'light':'dark'};
 $('menu').onclick=()=>$('side').classList.toggle('open');
+$('gls').onclick=()=>window.GLOSS&&GLOSS();
 $('dg').onclick=()=>{S.pd=!S.pd;try{localStorage.setItem('pd',S.pd?'1':'0')}catch(e){}go(S.cur)};
 const present=on=>{document.body.classList.toggle('present',on);if(on){try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}else if(document.fullscreenElement){try{document.exitFullscreen()}catch(e){}}};
 $('cls').onclick=()=>present(true);$('pexit').onclick=()=>present(false);
@@ -300,12 +324,14 @@ const toLD=t=>String(t).replace(/[۰-۹]/g,d=>FD.indexOf(d)).replace(/[٠-٩]/g,
 {const D=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
  Object.defineProperty(HTMLInputElement.prototype,'value',{configurable:true,get(){const v=D.get.call(this);return this.dataset.fd?toLD(v):v},set(x){D.set.call(this,this.dataset.fd?toFD(String(x)):x)}});}
 const fdInput=el=>{if(el.dataset.fd||!useFD())return;const ty=el.type;if(ty!=='number'&&ty!=='text'&&ty!=='')return;const v=el.value;if(ty==='number'){el.dataset.num='1';el.type='text';el.inputMode=el.inputMode||'decimal'}el.dataset.fd='1';el.value=v};
-const fdText=n=>{if(!useFD())return;if(n.nodeType===3){if(/[0-9]/.test(n.data)){let d=toFD(n.data);if(/[۰-۹]\.$/.test(d)&&n.nextSibling&&n.nextSibling.classList&&n.nextSibling.classList.contains('rep'))d=d.slice(0,-1)+'٫';if(d!==n.data)n.data=d}return}
+const fdText=n=>{if(!useFD())return;if(n.nodeType===3){const op=n.parentElement;if(op&&op.tagName==='OPTION'&&!op.hasAttribute('value'))op.setAttribute('value',op.textContent);if(/[0-9]/.test(n.data)){let d=toFD(n.data);if(/[۰-۹]\.$/.test(d)&&n.nextSibling&&n.nextSibling.classList&&n.nextSibling.classList.contains('rep'))d=d.slice(0,-1)+'٫';if(d!==n.data)n.data=d}return}
  if(n.nodeType!==1||n.tagName==='SCRIPT'||n.tagName==='STYLE')return;if(n.tagName==='INPUT'){fdInput(n);return}
  const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let c;while(c=w.nextNode()){if(c.nodeType===1){if(c.tagName==='INPUT')fdInput(c)}else fdText(c)}};
 new MutationObserver(ms=>{if(!useFD())return;ms.forEach(m=>{if(m.type==='characterData')fdText(m.target);else m.addedNodes.forEach(fdText)})}).observe($('app'),{subtree:true,childList:true,characterData:true});
 document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset.fd)return;const raw=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');const p=t.selectionStart;t.value=t.value;try{t.setSelectionRange(p,p)}catch(_){}},true);
 document.addEventListener('keydown',e=>{const t=e.target;if(!t.dataset||!t.dataset.num||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;const v=+t.value;if(isNaN(v))return;e.preventDefault();let n=v+(e.key==='ArrowUp'?1:-1);if(t.min!==''&&!isNaN(+t.min))n=Math.max(+t.min,n);if(t.max!==''&&!isNaN(+t.max))n=Math.min(+t.max,n);t.value=n;t.dispatchEvent(new Event('input',{bubbles:true}))});
+/* ± : change the sign of the box just before the button */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.pm');if(!b)return;const i=b.previousElementSibling;if(!i||i.disabled)return;const v=toLD(i.value).trim();i.value=/^[−-]/.test(v)?v.slice(1):'-'+v;i.dispatchEvent(new Event('input',{bubbles:true}))});
 /* shared: tiny stepper for grids */
 function stepper(root,onStep){let st=0,max=1;const row=document.createElement('div');row.className='row';
  row.innerHTML=`<button class="btn alt" data-a="p">${tr(B('گام قبل','Back'))}</button><button class="btn" data-a="n">${tr(B('گام بعد','Next step'))}</button>`;root.appendChild(row);
@@ -398,7 +424,7 @@ reg({id:'neg',chT:CH,c:'#ff7a7a',ic:'4',t:B('اعداد منفی','Negative numb
   let mode='h',k=null,hide=false,tm=null;const stop=()=>{if(tm){clearInterval(tm);tm=null}};S.clean.push(stop);
   const c=card(v,B('محور عدد','Number line'),`<div class="row"><span class="fin"><input id="a" type="number" min="-20" max="20" value="-4"><select id="o"><option value="+">+</option><option value="-">−</option></select><input id="b" type="number" min="-20" max="20" value="5"></span>
    <div class="chips" id="md"><button class="chip on" data-m="h">${tr(B('محور افقی','Horizontal line'))}</button><button class="chip" data-m="v">${tr(B('دماسنج','Thermometer'))}</button></div></div>
-   <div class="row"><button class="btn" id="go">${tr(B('▶ حرکت قدم‌به‌قدم','▶ Step by step'))}</button><button class="btn alt" id="ch">${tr(B('🎲 چالش','🎲 Challenge'))}</button><span class="fin" id="gs" hidden><input id="g" inputmode="numeric" style="width:90px" aria-label="guess"><button class="btn alt" id="gk">${tr(B('بررسی','Check'))}</button></span></div>
+   <div class="row"><button class="btn" id="go">${tr(B('▶ حرکت قدم‌به‌قدم','▶ Step by step'))}</button><button class="btn alt" id="ch">${tr(B('🎲 چالش','🎲 Challenge'))}</button><span class="fin" id="gs" hidden><input id="g" inputmode="numeric" style="width:90px" aria-label="guess"><button type="button" class="tb pm" aria-label="±">±</button><button class="btn alt" id="gk">${tr(B('بررسی','Check'))}</button></span></div>
    <div class="nlw" id="w"></div><div class="note" id="t"></div><p class="hint">${tr(B('نقطهٔ شروع (حلقهٔ صورتی) را روی محور بکشید.','Drag the start point (pink ring) along the line.'))}</p>`);
   const val=()=>{const a=Math.max(-20,Math.min(20,Math.round(+q(c,'#a').value||0))),b=Math.max(-20,Math.min(20,Math.round(+q(c,'#b').value||0))),o=q(c,'#o').value,e=o==='+'?b:-b;return{a,b,o,e,r:a+e}};
   let map=null;
@@ -442,7 +468,7 @@ reg({id:'neg',chT:CH,c:'#ff7a7a',ic:'4',t:B('اعداد منفی','Negative numb
   /* multiplying & dividing with signs: 180° turn model */
   const m=card(v,B('ضرب و تقسیم با علامت','Multiplying & dividing with signs'),`<div class="row"><span class="fin"><input id="a" type="number" min="-81" max="81" value="3"><select id="o"><option>×</option><option>÷</option></select><input id="b" type="number" min="-9" max="9" value="-2"></span><button class="btn alt" id="rn">${tr(B('🎲 مثال تصادفی','🎲 Random example'))}</button><button class="btn alt" id="rp">${tr(B('↻ دوباره نشان بده','↻ Replay'))}</button></div>
    <div class="nlw" id="w"></div><div class="note" id="t"></div><div class="chips math"><span class="chip">(+) × (+) = +</span><span class="chip">(+) × (−) = −</span><span class="chip">(−) × (+) = −</span><span class="chip">(−) × (−) = +</span></div>`);
-  const mg=()=>{const a=+q(m,'#a').value,b=+q(m,'#b').value,o=q(m,'#o').value;if(isNaN(a)||isNaN(b)||!Number.isInteger(b))return;if(o==='÷'&&b===0){q(m,'#w').innerHTML='';q(m,'#t').textContent=tr(B('تقسیم بر صفر ممکن نیست.','Cannot divide by zero.'));return}
+  const mg=()=>{const a=+q(m,'#a').value,b=+q(m,'#b').value,o=q(m,'#o').value;if(!(Math.abs(a)<=81&&Math.abs(b)<=9&&Number.isInteger(a)&&Number.isInteger(b))){q(m,'#w').innerHTML='';q(m,'#t').textContent=tr(B('عدد اول از ۸۱− تا ۸۱ و عدد دوم از ۹− تا ۹ (هر دو صحیح).','First number −81 to 81, second −9 to 9 (whole numbers).'));return}if(o==='÷'&&b===0){q(m,'#w').innerHTML='';q(m,'#t').textContent=tr(B('تقسیم بر صفر ممکن نیست.','Cannot divide by zero.'));return}
    const res=o==='×'?a*b:a/b,same=(a<0)===(b<0);m.querySelectorAll('.chip').forEach((ch,i)=>ch.classList.toggle('on',i===((a<0?2:0)+(b<0?1:0))));
    const step=o==='×'?a:res,cnt=Math.abs(b),flip=b<0,end=step*cnt,Rg=Math.max(10,Math.ceil(Math.abs(end)/5)*5+2,Math.abs(o==='×'?0:a)+2),W=640,X=x=>30+(x+Rg)/(2*Rg)*(W-60),Y0=110,lab=Rg<=14?2:Rg<=30?5:10;
    let s=`<svg viewBox="0 0 ${W} 210" width="100%" style="direction:ltr"><line x1="${X(-Rg)}" x2="${X(Rg)}" y1="${Y0}" y2="${Y0}" stroke="currentColor" opacity=".5" stroke-width="2"/>`;
@@ -536,7 +562,7 @@ reg({id:'powers',chT:CH,c:'#35d6e6',ic:'8',t:B('توان‌ها','Powers'),
   q(c,'#rb').onclick=()=>{rebuild();sparkEl(q(c,'#rb'))};
   c.querySelectorAll('[data-e]').forEach(ch=>ch.onclick=()=>{e=+ch.dataset.e;c.querySelectorAll('[data-e]').forEach(z=>z.classList.toggle('on',z===ch));rebuild();sparkEl(ch)});rebuild();
   const t=card(v,B('جدول توان‌ها','Powers table'),`<div class="row"><label>${tr(B('پایه','Base'))}</label><input id="pb" type="number" min="1" max="10" value="2"><label>${tr(B('نما','Exponent'))}</label><input id="pe" type="number" min="0" max="8" value="5"></div><div class="note math" id="pt"></div><div class="scroll"><table id="tb" style="border-collapse:separate;border-spacing:6px;direction:ltr;font-weight:700"></table></div>`);
-  const dp=()=>{const b=+q(t,'#pb').value,e=+q(t,'#pe').value;if(!(b>=0)||!(e>=0)||e>12)return;q(t,'#pt').innerHTML=`<span class="big">${b}${sup(e)} = ${e?Array(e).fill(b).join(' × '):'1'} = ${b**e}</span>`;
+  const dp=()=>{const b=+q(t,'#pb').value,e=+q(t,'#pe').value;if(!(b>=0&&b<=1000&&Number.isInteger(e)&&e>=0&&e<=12)){q(t,'#pt').textContent=tr(B('پایه از ۰ تا ۱۰۰۰ و نما عدد صحیح از ۰ تا ۱۲.','Base 0 to 1000, exponent a whole number 0 to 12.'));return}q(t,'#pt').innerHTML=`<span class="big">${b}${sup(e)} = ${e?Array(e).fill(b).join(' × '):'1'} = ${b**e}</span>`;
    let h='<tr>';for(let k=1;k<=10;k++)h+=`<td style="text-align:center;padding:6px 10px;border-radius:12px;background:var(--cell)">${k}²<br><span style="color:var(--mct)">${k*k}</span></td>`;h+='</tr><tr>';for(let k=1;k<=10;k++)h+=`<td style="text-align:center;padding:6px 10px;border-radius:12px;background:var(--cell)">${k}³<br><span style="color:var(--mct)">${k**3}</span></td>`;q(t,'#tb').innerHTML=h+'</tr>'};
   ['pb','pe'].forEach(i=>q(t,'#'+i).oninput=dp);dp()}});
 /* 9 factors & multiples */
@@ -744,13 +770,13 @@ reg({id:'frac',chT:CH3,c:'#7cb518',ic:'½',t:B('کسرها','Fractions'),
   wire(c,dr);
   const e=card(v,B('کسرهای هم‌ارز: بزرگ کردن','Equivalent fractions: scaling up'),`<p>${tr(B('صورت و مخرج را در یک عدد ضرب کنید؛ بخش‌ها ریزتر می‌شوند ولی مقدار رنگی همان می‌ماند.','Multiply the numerator and denominator by the same number: the parts get smaller but the shaded amount stays the same.'))}</p>
    <div class="row"><span class="fin"><input id="n" type="number" min="0" max="20" value="2"><span class="big">/</span><input id="d" type="number" min="1" max="20" value="3"></span><label for="k">${tr(B('ضرب در','Multiply by'))}</label><input id="k" type="range" min="1" max="8" value="8"><b class="math" id="kv"></b></div><div id="b1"></div><div id="b2"></div><div class="eq math" id="q1"></div>`);
-  wire(e,()=>{const n=+V(e,'n'),d=+V(e,'d'),k=+V(e,'k');q(e,'#kv').textContent=k;if(!Number.isInteger(n)||!Number.isInteger(d)||d<1||n<0||n>d)return err(q(e,'#q1'),B('صورت از ۰ تا مخرج، مخرج از ۱ تا ۲۰.','Numerator 0 to the denominator; denominator 1 to 20.'));
+  wire(e,()=>{const n=+V(e,'n'),d=+V(e,'d'),k=+V(e,'k');q(e,'#kv').textContent=k;if(!Number.isInteger(n)||!Number.isInteger(d)||d<1||d>20||n<0||n>d){q(e,'#b1').innerHTML=q(e,'#b2').innerHTML='';return err(q(e,'#q1'),B('صورت از ۰ تا مخرج، مخرج از ۱ تا ۲۰.','Numerator 0 to the denominator; denominator 1 to 20.'))}
    q(e,'#b1').innerHTML=bar(n,d);q(e,'#b2').innerHTML=d*k<=160?bar(n*k,d*k):'';
    q(e,'#q1').innerHTML=`${F(n,d,1)}<span>=</span>${F(n+'×'+k,d+'×'+k,1)}<span>=</span><b style="color:var(--mct)">${F(n*k,d*k,1)}</b>`});
   const s=card(v,B('کسرهای هم‌ارز: ساده کردن','Equivalent fractions: scaling down'),`<p>${tr(B('صورت و مخرج را بر یک عدد مشترک تقسیم کنید. با تقسیم بر ب.م.م، کسر یک‌باره به ساده‌ترین شکلش می‌رسد.','Divide the numerator and denominator by the same number. Dividing by the HCF takes the fraction straight to its simplest form.'))}</p>
    <div class="row"><span class="fin"><input id="n" type="number" min="1" max="99" value="9"><span class="big">/</span><input id="d" type="number" min="1" max="99" value="12"></span></div><div id="b1"></div><div id="b2"></div><div class="eq math" id="q2"></div><div class="note" id="t2"></div>`);
   wire(s,()=>{const n=+V(s,'n'),d=+V(s,'d');if(!Number.isInteger(n)||!Number.isInteger(d)||d<1||n<1){q(s,'#b1').innerHTML=q(s,'#b2').innerHTML='';q(s,'#t2').innerHTML='';return err(q(s,'#q2'),BADN)}
-   const g=gd(n,d);q(s,'#b1').innerHTML=n<=d&&d<=60?bar(n,d):'';q(s,'#b2').innerHTML=n<=d&&g>1?bar(n/g,d/g):'';
+   const g=gd(n,d);q(s,'#b1').innerHTML=n<=d&&d<=60?bar(n,d):'';q(s,'#b2').innerHTML=n<=d&&g>1&&d<=60?bar(n/g,d/g):'';
    q(s,'#q2').innerHTML=g===1?F(n,d,1):`${F(n,d,1)}<span>=</span>${F(n+'÷'+g,d+'÷'+g,1)}<span>=</span><b style="color:var(--mct)">${F(n/g,d/g,1)}</b>`;
    q(s,'#t2').innerHTML=g===1?tr(B('صورت و مخرج عامل مشترکی جز ۱ ندارند؛ این کسر از قبل ساده‌ترین شکل است.','The numerator and denominator share no factor except 1, so this is already the simplest form.')):tr(B(`ب.م.م ${n} و ${d} برابر <b>${g}</b> است، پس هر دو را بر ${g} تقسیم می‌کنیم.`,`The HCF of ${n} and ${d} is <b>${g}</b>, so we divide both by ${g}.`))})}});
 
@@ -885,7 +911,7 @@ reg({id:'divf',chT:CH3,c:'#1e9e8a',ic:'÷',t:B('تقسیم کسرها','Dividing
    if(k<=24&&x>0){const W=560,mx=Math.max(x,y)*1.04,sc=(W-20)/mx,X0=10;let s=`<svg viewBox="0 0 ${W} 120" width="100%" style="direction:ltr">`;
     s+=`<rect x="${X0}" y="10" width="${x*sc}" height="34" rx="8" style="fill:${MC};opacity:.85"/><text x="${X0+x*sc/2}" y="32" font-size="14" text-anchor="middle" style="fill:#fff;font-weight:800">${V(c,'x')}</text>`;
     const full=Math.floor(k+1e-9);for(let i=0;i<Math.ceil(k-1e-9);i++){const w=Math.min(y,x-i*y)*sc;s+=`<rect x="${X0+i*y*sc+1}" y="54" width="${Math.max(1,w-2)}" height="34" rx="8" style="fill:${i<full?G2:'var(--cell)'};stroke:${G2};stroke-width:2;${i<full?'':'stroke-dasharray:5 4'}"/>${y*sc>26?`<text x="${X0+i*y*sc+w/2}" y="76" font-size="13" text-anchor="middle">${i+1}</text>`:''}`}
-    for(let t=0;t<=Math.floor(mx);t++)s+=`<line x1="${X0+t*sc}" x2="${X0+t*sc}" y1="94" y2="102" stroke="currentColor"/><text x="${X0+t*sc}" y="116" font-size="12" text-anchor="middle">${t}</text>`;
+    for(let t=0,tk=Math.max(1,Math.ceil(mx/20));t<=Math.floor(mx);t+=tk)s+=`<line x1="${X0+t*sc}" x2="${X0+t*sc}" y1="94" y2="102" stroke="currentColor"/><text x="${X0+t*sc}" y="116" font-size="12" text-anchor="middle">${t}</text>`;
     q(c,'#g').innerHTML=s+'</svg>';q(c,'#t').innerHTML=tr(B(`<b>${nf(+k.toFixed(4))}</b> تا ${V(c,'y')} در ${V(c,'x')} جا می‌شود.`,`${V(c,'y')} fits into ${V(c,'x')} <b>${nf(+k.toFixed(4))}</b> times.`))+(Math.abs(k-Math.round(k))>1e-9?' '+tr(B('آخری کامل جا نمی‌شود (نقطه‌چین).','The last one does not fit completely (dashed).')):'')}else{q(c,'#g').innerHTML='';q(c,'#t').innerHTML=''}
    const A=[];A.push(tr(B('هر دو را به شکل کسر بنویسید (عدد صحیح روی ۱، عدد مخلوط ناسره): ','Write both as fractions (a whole number over 1, mixed numbers as improper): '))+`<span class="math eqi">${F(X.n,X.d,1)} ÷ ${F(Y.n,Y.d,1)}</span>`);
    A.push(tr(B('کسر دوم را برعکس کنید (معکوس) و ÷ را به × تبدیل کنید: ','Flip the second fraction (its reciprocal) and change ÷ to ×: '))+`<span class="math eqi">${F(X.n,X.d,1)} × ${F(Y.d,Y.n,1)}</span>`);
@@ -990,7 +1016,7 @@ reg({id:'pctof',chT:CH3,c:'#f0a500',ic:'%×',t:B('درصدی از یک مقدا�
    L.push(tr(B('یک طرف را بزرگ و طرف دیگر را به همان نسبت کوچک کنید؛ جواب تغییر نمی‌کند.','Scale one side up and the other down by the same factor: the answer does not change.')));q(w,'#s').innerHTML=L.map(x=>`<li class="on">${x}</li>`).join('')})}});
 
 /* 11 percentage change */
-const twoBars=(items,mx)=>{const W=560,H=170,bw=90,gap=(W-items.length*bw)/(items.length+1);let s=`<svg viewBox="0 0 ${W} ${H+40}" width="100%" style="direction:ltr;max-width:${W}px;display:block;margin:auto">`;
+const twoBars=(items,mx)=>{mx=mx||1;const W=560,H=170,bw=90,gap=(W-items.length*bw)/(items.length+1);let s=`<svg viewBox="0 0 ${W} ${H+40}" width="100%" style="direction:ltr;max-width:${W}px;display:block;margin:auto">`;
  items.forEach((it,i)=>{const x=gap+i*(bw+gap);let y=H;(it.parts||[[it.v,it.col]]).forEach(([v,col])=>{const h=Math.max(1,v/mx*(H-20));y-=h;s+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="6" style="fill:${col}"/>`});
   s+=`<text x="${x+bw/2}" y="${y-6}" font-size="14" text-anchor="middle" style="font-weight:800">${it.top||''}</text><text x="${x+bw/2}" y="${H+20}" font-size="13" text-anchor="middle">${it.lab}</text>`});return s+'</svg>'};
 reg({id:'pchg',chT:CH3,c:'#c2a514',ic:'↗',t:B('تغییر درصدی، افزایش، کاهش و درصد معکوس','Percentage change, increase, decrease & reverse'),
@@ -1094,8 +1120,1049 @@ reg({id:'quiz3',chT:CH3,c:'#7cb518',ic:'★',t:B('آزمون فصل ۳','Chapter
 
 </script>
 <script>
+{
+/* ===== phase 2: practice, common mistakes, glossary, quiz engine ===== */
+const gc=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a||1};
+const lm=(a,b)=>a/gc(a,b)*b;
+const rd=(n,d)=>{if(d<0){n=-n;d=-d}const g=gc(n,d);return[n/g,d/g]};
+const N=x=>(+(+x).toFixed(6)).toLocaleString('en-US',{maximumFractionDigits:6});
+const Fr=(n,d)=>d===1?`<span>${n}</span>`:`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const Rf=(n,d)=>{const[a,b]=rd(n,d);return a<0?'−'+Fr(-a,b):Fr(a,b)};
+const Mx=(n,d)=>{[n,d]=rd(n,d);const s=n<0?'−':'';n=Math.abs(n);const w=Math.floor(n/d),r=n%d;return `<span class="mx">${s}${w||!r?`<span>${w}</span>`:''}${r?Fr(r,d):''}</span>`};
+const E=x=>`<span class="math eqi">${x}</span>`;
+const pick=a=>a[R(0,a.length-1)];
+/* never repeat a question until a generator's pool is used up */
+const SEEN=new Map();
+const fresh=(g,L)=>{const k=L,m=SEEN.get(g)||{};const set=m[k]||(m[k]=new Set());SEEN.set(g,m);let x,key;
+ for(let t=0;t<60;t++){x=g(L);key=JSON.stringify([x.q,x.opts,x.show]);if(!set.has(key))break;if(t===59){set.clear()}}
+ set.add(key);return x};
+const isP=n=>{if(n<2)return false;for(let k=2;k*k<=n;k++)if(n%k===0)return false;return true};
+const pfs=n=>{const o=[];for(let k=2;k*k<=n;k++)while(n%k===0){o.push(k);n/=k}if(n>1)o.push(n);return o};
+const pfH=n=>{const c={};pfs(n).forEach(p=>c[p]=(c[p]||0)+1);return Object.keys(c).map(p=>c[p]>1?`${p}${sup(c[p])}`:p).join(' × ')};
+const prs=s=>{s=String(s).replace(/[−–]/g,'-').replace(/[,٬](?=\d{3})/g,'').replace(/[٪%]/g,'').replace(/\s+/g,' ').trim();let m;
+ if(m=s.match(/^(-?)(\d+) (\d+)\/(\d+)$/)){const d=+m[4];if(!d)return null;const n=+m[2]*d+ +m[3];return{n:m[1]?-n:n,d,w:+m[2],a:+m[3],mixed:true}}
+ if(m=s.match(/^(-?\d+)\/(\d+)$/)){const d=+m[2];if(!d)return null;return{n:+m[1],d}}
+ if(m=s.match(/^(-?)(\d*)(?:\.(\d+))?$/)){if(!m[2]&&!m[3])return null;const f=m[3]||'',d=10**f.length,n=+((m[2]||'0')+f);return{n:m[1]?-n:n,d,dec:!!f}}
+ return null};
+/* 0 wrong, 1 right, 2 right value but wrong form */
+const judge=(x,s)=>{if(x.opts)return x.pick===x.ans?1:0;if(x.chk)return x.chk(s);const p=prs(s);if(!p)return 0;const val=p.n/p.d;if(Math.abs(val-x.v)>1e-6*Math.max(1,Math.abs(x.v)))return 0;
+ if(x.form==='mixed'&&!p.mixed&&Math.abs(x.v-Math.round(x.v))>1e-9)return 2;if(x.form==='frac'&&(p.mixed||p.dec))return 2;if(x.low&&(p.dec||(p.mixed?gc(p.a,p.d):gc(p.n,p.d))>1))return 2;return 1};
+const YN=[B('بله','Yes'),B('خیر','No')];
+const steps=a=>`<ol class="steps">${a.map(s=>`<li class="on">${tr(s)}</li>`).join('')}</ol>`;
+
+/* ---------- question generators: L = 1 easy, 2 medium, 3 hard ---------- */
+const PR={
+ intro:[L=>{const x=L===1?R(3,40):L===2?pick([0,0,R(1,40),R(1,40)]):-R(2,30),ans=x>0?0:x===0?1:2;return{q:B(`کوچک‌ترین دسته‌ای که ${E(x)} در آن جا می‌گیرد کدام است؟`,`What is the smallest set that ${E(x)} belongs to?`),opts:[B('طبیعی','Natural'),B('کامل','Whole'),B('صحیح','Integer')],ans,show:tr([B('طبیعی','Natural'),B('کامل','Whole'),B('صحیح','Integer')][ans]),
+   sol:[B('اعداد طبیعی: ۱، ۲، ۳، …','Natural numbers: 1, 2, 3, …'),B('اعداد کامل: طبیعی‌ها به‌اضافهٔ صفر.','Whole numbers: the naturals plus 0.'),B('اعداد صحیح: کامل‌ها به‌اضافهٔ منفی‌ها.','Integers: the whole numbers plus the negatives.'),B(`پس ${x} ${x>0?'طبیعی':x===0?'کامل (و نه طبیعی)':'صحیح (و نه کامل)'} است.`,`So ${x} is ${x>0?'natural':x===0?'whole (not natural)':'an integer (not whole)'}.`)]}},
+  L=>{const a=R(1,L*4),b=R(1,L*5);return{q:B(`چند عدد صحیح بین ${E(-a)} و ${E(b)} هست؟ (خودِ این دو را نشمارید)`,`How many integers lie between ${E(-a)} and ${E(b)}? (Don’t count the two ends.)`),v:a+b-1,show:a+b-1,
+   sol:[B(`از ${-a+1} تا ${b-1} را بشمارید.`,`Count from ${-a+1} to ${b-1}.`),E(`(${b-1}) − (${-a+1}) + 1 = ${a+b-1}`)]}}],
+ place:[L=>{const ip=L===3?R(100,999):R(1,99),dp=L===1?2:3,fr=String(R(10**(dp-1),10**dp-1)),k=R(0,dp-1),dg=fr[k]==='0'?'5':fr[k],f2=fr.slice(0,k)+dg+fr.slice(k+1),s=ip+'.'+f2,val=+dg/10**(k+1),nm=[B('دهم','tenths'),B('صدم','hundredths'),B('هزارم','thousandths')][k];
+   return{q:B(`ارزش رقم ${E(dg)} (رقم ${k+1}ام بعد از ممیز) در ${E(s)} چند است؟`,`What is the value of the digit ${E(dg)} (place ${k+1} after the point) in ${E(s)}?`),v:val,show:N(val),sol:[B(`رقم ${k+1}ام بعد از ممیز در ستون «${nm.fa}» است.`,`Place ${k+1} after the point is the ${nm.en} column.`),E(`${dg} × ${N(1/10**(k+1))} = ${N(val)}`)]}},
+  L=>{const a=R(1,8),b=R(1,9),c=R(1,9),list=L===1?[`0.${a}`,`0.${a}${b}`,`0.0${c}`]:[`0.${a}`,`0.${a-0}${b}`,`0.${a}0${c}`,`0.${a+1}`].slice(0,L+1),vals=list.map(Number),mx=Math.max(...vals),ans=vals.indexOf(mx);
+   return{q:B(`کدام عدد بزرگ‌تر است؟`,`Which number is the largest?`),opts:list.map(x=>E(x)),ans,show:E(list[ans]),sol:[B('ارقام را ستون‌به‌ستون از چپ مقایسه کنید (با صفرهای اضافه هم‌طولشان کنید).','Compare column by column from the left (pad with zeros so they have equal length).'),E(list.map(x=>x.padEnd(Math.max(...list.map(y=>y.length)),'0')).join(' , '))]}}],
+ addsub:[L=>{const a=L===1?R(11,99)/10:R(101,999)/100,b=L===1?R(11,99)/10:L===2?R(11,99)/10:R(1001,9999)/1000,s=+(a+b).toFixed(3);return{q:B(`${E(`${a} + ${b} = ؟`)}`,`${E(`${a} + ${b} = ?`)}`),v:s,show:N(s),
+   sol:[B('ممیزها را زیر هم بنویسید و جاهای خالی را با صفر پر کنید.','Line up the decimal points and fill gaps with zeros.'),E(`${a.toFixed(3)} + ${b.toFixed(3)} = ${s.toFixed(3)}`),B('از ستون سمت راست شروع کنید و ده‌تایی‌ها را به ستون بعد ببرید.','Start from the right-hand column and carry tens to the next column.')]}},
+  L=>{const a=L===1?R(300,900):L===2?R(3,9):R(101,199)/10,b=L===1?R(101,a-1):L===2?R(101,299)/100:R(101,999)/100,s=+(a-b).toFixed(3);return{q:B(`${E(`${a} − ${b} = ؟`)}`,`${E(`${a} − ${b} = ?`)}`),v:s,show:N(s),
+   sol:[B('عددها را با ممیزِ زیر هم بنویسید؛ برای عدد صحیح، ممیز و صفر بگذارید.','Line the numbers up by the point; give a whole number a point and zeros.'),E(`${(+a).toFixed(L===1?0:2)} − ${(+b).toFixed(L===1?0:2)}`),B('هر جا رقم بالا کوچک‌تر بود، از ستون چپ «قرض» بگیرید.','Where the top digit is smaller, borrow from the column to the left.'),E(`= ${N(s)}`)]}}],
+ neg:[L=>{const a=R(1,L*5),b=R(1,L*5),o=pick(['+','−']),A=-a,Bv=L===1?b:-b,r=o==='+'?A+Bv:A-Bv;return{q:B(E(`${A} ${o} ${Bv<0?'('+Bv+')':Bv} = ؟`),E(`${A} ${o} ${Bv<0?'('+Bv+')':Bv} = ?`)),v:r,show:r,
+   sol:[o==='−'&&Bv<0?B('تفریق عدد منفی مثل جمع عدد مثبت است.','Subtracting a negative is the same as adding.'):B('روی محور از عدد اول شروع کنید.','Start at the first number on the line.'),E(`${A} ${o==='+'?(Bv<0?'−':'+'):(Bv<0?'+':'−')} ${Math.abs(Bv)} = ${r}`)]}},
+  L=>{const a=R(2,L*4+1),b=R(2,9),sa=pick([1,-1]),sb=pick([1,-1]),o=L===1?'×':pick(['×','÷']),A=o==='×'?sa*a:sa*a*b,Bv=sb*b,r=o==='×'?A*Bv:A/Bv;return{q:B(E(`${A} ${o} ${Bv<0?'('+Bv+')':Bv} = ؟`),E(`${A} ${o} ${Bv<0?'('+Bv+')':Bv} = ?`)),v:r,show:r,
+   sol:[E(`${Math.abs(A)} ${o} ${Math.abs(Bv)} = ${Math.abs(r)}`),(sa===sb?B('علامت‌ها یکسان‌اند ← جواب مثبت.','Same signs → positive.'):B('علامت‌ها متفاوت‌اند ← جواب منفی.','Different signs → negative.'))]}}],
+ shift:[L=>{const n=L===1?R(11,99)/10:R(101,9999)/100,k=pick([10,100,1000].slice(0,L+1)),o=pick(['×','÷']),r=+(o==='×'?n*k:n/k).toFixed(6),z=String(k).length-1;return{q:B(E(`${n} ${o} ${k} = ؟`),E(`${n} ${o} ${k} = ?`)),v:r,show:N(r),
+   sol:[B(`${k} یعنی ${z} صفر؛ ارقام ${z} ستون به ${o==='×'?'چپ':'راست'} می‌روند (یا ممیز ${z} جا به ${o==='×'?'راست':'چپ'}).`,`${k} has ${z} zero${z>1?'s':''}: digits move ${z} column${z>1?'s':''} ${o==='×'?'left':'right'} (or the point moves ${z} place${z>1?'s':''} ${o==='×'?'right':'left'}).`),E(`${n} ${o} ${k} = ${N(r)}`)]}},
+  L=>{const k=pick([10,100,1000]),t=L===1?R(2,99):R(11,999)/10,x=+(t/k).toFixed(6);return{q:B(E(`□ × ${k} = ${t}`)+' ؛ □ = ؟',E(`□ × ${k} = ${t}`)+' ; □ = ?'),v:x,show:N(x),sol:[B('ضرب را با تقسیم برعکس کنید.','Undo the multiplication with division.'),E(`□ = ${t} ÷ ${k} = ${N(x)}`)]}}],
+ long:[L=>{const a=L===1?R(12,99):L===2?R(12,99):R(102,999),b=L===1?R(3,9):R(12,49),r=a*b,u=b%10,t=b-u;return{q:B(E(`${a} × ${b} = ؟`),E(`${a} × ${b} = ?`)),v:r,show:N(r),
+   sol:b<10?[E(`${a} × ${b} = ${r}`)]:[E(`${a} × ${u} = ${a*u}`),E(`${a} × ${t} = ${a*t}`),B(`دو سطر را جمع کنید: ${a*u} + ${a*t} = ${r}`,`Add the rows: ${a*u} + ${a*t} = ${r}`)]}},
+  L=>{const d=L===3?R(12,25):R(3,9),qv=L===1?R(12,99):R(102,999),n=d*qv;return{q:B(E(`${n} ÷ ${d} = ؟`),E(`${n} ÷ ${d} = ?`)),v:qv,show:qv,sol:[B('ارقام را از چپ یکی‌یکی پایین بیاورید و هر بار بپرسید «چند بار جا می‌شود؟».','Bring digits down from the left one at a time and ask “how many times does it go?”.'),E(`${n} ÷ ${d} = ${qv}`),B(`بررسی: ${qv} × ${d} = ${n}`,`Check: ${qv} × ${d} = ${n}`)]}}],
+ mental:[L=>{const a=R(12,L===3?499:89),b=R(12,L===3?399:89),r=a+b,ta=a-a%10,tb=b-b%10;return{q:B(E(`${a} + ${b} = ؟`),E(`${a} + ${b} = ?`)),v:r,show:r,sol:[B('افراز: ده‌گان‌ها و یکان‌ها را جدا جمع کنید.','Partition: add tens and units separately.'),E(`${ta} + ${tb} = ${ta+tb}`),E(`${a%10} + ${b%10} = ${a%10+b%10}`),E(`${ta+tb} + ${a%10+b%10} = ${r}`)]}},
+  L=>{const b=pick([19,29,39,49,99,98,199].slice(0,L*2+1)),a=R(b+5,b+120),up=Math.ceil(b/10)*10,dlt=up-b,r=a-b;return{q:B(E(`${a} − ${b} = ؟`),E(`${a} − ${b} = ?`)),v:r,show:r,sol:[B(`جبران: به‌جای ${b}، ${up} را کم کنید و ${dlt} را برگردانید.`,`Compensate: subtract ${up} instead of ${b}, then add ${dlt} back.`),E(`${a} − ${up} = ${a-up}`),E(`${a-up} + ${dlt} = ${r}`)]}}],
+ powers:[L=>{const b=L===1?R(2,12):L===2?R(2,9):R(2,5),e=L===1?2:L===2?3:R(4,6),r=b**e;return{q:B(E(`${b}${sup(e)} = ؟`),E(`${b}${sup(e)} = ?`)),v:r,show:r,sol:[E(`${b}${sup(e)} = ${Array(e).fill(b).join(' × ')} = ${r}`),B('یادتان باشد: توان یعنی ضربِ تکراری، نه ضرب در نما.','Remember: a power is repeated multiplication, not multiplying by the exponent.')]}},
+  L=>{const e=L===3?3:2,b=L===1?R(2,12):L===2?R(11,20):R(2,10),n=b**e;return{q:B(`کدام عدد ${e===2?'به توان ۲ (مربع)':'به توان ۳ (مکعب)'} برابر ${E(n)} می‌شود؟`,`Which number ${e===2?'squared':'cubed'} gives ${E(n)}?`),v:b,show:b,sol:[E(`${b}${sup(e)} = ${n}`),B(`پس جواب ${e===2?'ریشهٔ دوم':'ریشهٔ سوم'} ${n} یعنی ${b} است.`,`So the answer is the ${e===2?'square':'cube'} root of ${n}: ${b}.`)]}}],
+ factors:[L=>{const n=pick(L===1?[6,8,9,10,12,14,15,16,18]:L===2?[18,20,21,24,26,28,30,32,36,42]:[36,40,44,45,48,50,54,60,64,72,80,90]),f=[];for(let k=1;k<=n;k++)if(n%k===0)f.push(k);const pr=f.filter(k=>k*k<=n).map(k=>`${k}×${n/k}`);return{q:B(`عدد ${E(n)} چند عامل دارد؟`,`How many factors does ${E(n)} have?`),v:f.length,show:f.length,sol:[B('عامل‌ها را جفت‌جفت پیدا کنید:','Find the factors in pairs:'),E(pr.join(' , ')),B(`عامل‌ها: ${f.join('، ')} ← ${f.length} عامل`,`Factors: ${f.join(', ')} → ${f.length} factors`)]}},
+  L=>{const a=R(3,L===1?9:15),M=R(20,L*60),r=(Math.floor(M/a)+1)*a;return{q:B(`کوچک‌ترین مضرب ${E(a)} که از ${E(M)} بزرگ‌تر است؟`,`The smallest multiple of ${E(a)} that is greater than ${E(M)}?`),v:r,show:r,sol:[E(`${M} ÷ ${a} = ${Math.floor(M/a)} ${tr(B('باقی‌مانده','r'))} ${M%a}`),E(`(${Math.floor(M/a)} + 1) × ${a} = ${r}`)]}}],
+ primes:[L=>{const pool=L===1?[11,13,15,17,19,21,23,25,27,29,33,35]:L===2?[31,33,37,39,41,43,45,47,49,51,53,55,57,59,61]:[67,71,73,77,79,81,83,87,89,91,93,97,101,103,107,111,113,119,121],n=pick(pool),p=isP(n);let d=0;for(let k=2;k*k<=n;k++)if(n%k===0){d=k;break}
+   return{q:B(`آیا ${E(n)} عدد اول است؟`,`Is ${E(n)} a prime number?`),opts:YN,ans:p?0:1,show:tr(p?YN[0]:YN[1]),sol:[B(`فقط کافی است تقسیم بر اول‌های تا √${n} (یعنی ${[2,3,5,7,11].filter(k=>k*k<=n).join('، ')}) را امتحان کنید.`,`You only need to test the primes up to √${n} (${[2,3,5,7,11].filter(k=>k*k<=n).join(', ')}).`),p?B('بر هیچ‌کدام بخش‌پذیر نیست ← اول است.','None divides it → prime.'):E(`${n} = ${d} × ${n/d}`)]}},
+  L=>{const n=R(L*10,L*30),p=(()=>{let k=n+1;while(!isP(k))k++;return k})();return{q:B(`اولین عدد اول بزرگ‌تر از ${E(n)}؟`,`The first prime greater than ${E(n)}?`),v:p,show:p,sol:[B('عددهای بعدی را یکی‌یکی امتحان کنید:','Test the next numbers one by one:'),E(Array.from({length:p-n},(_,i)=>n+1+i).map(k=>isP(k)?`<b>${k}</b>`:`${k}✗`).join(' '))]}}],
+ pf:[L=>{const n=pick(L===1?[12,18,20,24,28,30,42,44,45,50]:L===2?[36,48,54,56,60,63,72,75,80,84,90,96]:[120,168,180,210,240,252,264,270,280,300,315,360]);return{q:B(`${E(n)} را به‌صورت ضرب عددهای اول بنویسید (مثل 2×2×3).`,`Write ${E(n)} as a product of primes (like 2×2×3).`),
+   chk:s=>{const t=String(s).replace(/²/g,'^2').replace(/³/g,'^3').replace(/⁴/g,'^4').replace(/⁵/g,'^5').split(/[×x*·.\s]+/).filter(Boolean);let prod=1;for(const k of t){const m=k.match(/^(\d+)(?:\^(\d+))?$/);if(!m)return 0;const p=+m[1],e=+(m[2]||1);if(!isP(p))return 0;prod*=p**e}return prod===n?1:0},show:E(pfH(n)),sol:[B('درخت عامل: عدد را مدام بر کوچک‌ترین اول ممکن تقسیم کنید.','Factor tree: keep dividing by the smallest prime you can.'),E(`${n} = ${pfs(n).join(' × ')}`),E(`= ${pfH(n)}`)]}},
+  L=>{const n=pick(L===1?[14,22,26,33,34,35,38,39,46,55]:L===2?[51,57,65,69,77,85,87,91,95,115]:[133,187,209,221,247,253,299,319,323,391]),f=pfs(n),b=Math.max(...f);return{q:B(`بزرگ‌ترین عامل اول ${E(n)}؟`,`The largest prime factor of ${E(n)}?`),v:b,show:b,sol:[E(`${n} = ${f.join(' × ')}`)]}}],
+ hcf:[L=>{const g=R(2,L*4+2),x=R(2,6),y=pick([...Array(7).keys()].map(k=>k+2).filter(k=>gc(k,x)===1&&k!==x))||x+1,a=g*x,b=g*y;return{q:B(`ب.م.م ${E(a)} و ${E(b)}؟`,`The HCF of ${E(a)} and ${E(b)}?`),v:gc(a,b),show:gc(a,b),sol:[E(`${a} = ${pfH(a)}`),E(`${b} = ${pfH(b)}`),B('اول‌های مشترک را در هم ضرب کنید.','Multiply the shared primes.'),E(`HCF = ${gc(a,b)}`)]}},
+  L=>{const a=R(2,L*4+4),b=R(2,L*4+5),l=lm(a,b);return{q:B(`ک.م.م ${E(a)} و ${E(b)}؟`,`The LCM of ${E(a)} and ${E(b)}?`),v:l,show:l,sol:[B(`مضرب‌های ${Math.max(a,b)} را بشمارید تا به اولین مضربِ ${Math.min(a,b)} برسید:`,`List multiples of ${Math.max(a,b)} until one is a multiple of ${Math.min(a,b)}:`),E(Array.from({length:l/Math.max(a,b)},(_,i)=>(i+1)*Math.max(a,b)).join(', '))]}}],
+ bidmas:[L=>{let ex,v,sol;if(L===1){const a=R(2,9),b=R(2,9),c=R(2,9);ex=`${a} + ${b} × ${c}`;v=a+b*c;sol=[B('اول ضرب:','Multiply first:'),E(`${b} × ${c} = ${b*c}`),E(`${a} + ${b*c} = ${v}`)]}
+   else if(L===2){const a=R(2,9),b=R(2,9),c=R(2,6),d=R(1,9);ex=`(${a} + ${b}) × ${c} − ${d}`;v=(a+b)*c-d;sol=[B('اول پرانتز:','Brackets first:'),E(`${a} + ${b} = ${a+b}`),E(`${a+b} × ${c} = ${(a+b)*c}`),E(`${(a+b)*c} − ${d} = ${v}`)]}
+   else{const e=R(2,5),c=e*R(2,4)+R(1,5),d=c-e*R(1,3),b=R(2,4),a=R(1,9);const br=(c-d);ex=`${a} + ${b}² × (${c} − ${d}) ÷ ${e}`;v=a+b*b*br/e;sol=[E(`(${c} − ${d}) = ${br}`),E(`${b}² = ${b*b}`),E(`${b*b} × ${br} ÷ ${e} = ${N(b*b*br/e)}`),E(`${a} + ${N(b*b*br/e)} = ${N(v)}`)]}
+   return{q:B(E(ex+' = ؟'),E(ex+' = ?')),v,show:N(v),sol}}],
+ frac:[L=>{let a,b;do{b=R(3,L*3+4);a=R(1,b-1)}while(gc(a,b)>1);const g=R(2,L+3);return{q:B(`${E(Fr(a*g,b*g))} را ساده کنید.`,`Simplify ${E(Fr(a*g,b*g))}.`),v:a/b,low:1,show:E(Fr(a,b)),sol:[B(`ب.م.م صورت و مخرج ${g} است.`,`The HCF of top and bottom is ${g}.`),E(`${Fr(a*g,b*g)} = ${Fr(a*g+'÷'+g,b*g+'÷'+g)} = ${Fr(a,b)}`)]}},
+  L=>{const b=R(2,9),a=R(1,b-1),k=R(2,L*3+2);return{q:B(`${E(`${Fr(a,b)} = ${Fr('□',b*k)}`)} ؛ □ = ؟`,`${E(`${Fr(a,b)} = ${Fr('□',b*k)}`)} ; □ = ?`),v:a*k,show:a*k,sol:[E(`${b} × ${k} = ${b*k}`),B('صورت را هم در همان عدد ضرب کنید:','Multiply the numerator by the same number:'),E(`${a} × ${k} = ${a*k}`)]}}],
+ mixed:[L=>{const d=R(2,L*3+3),w=R(1,L*3),r=R(1,d-1);return{q:B(`${E(Fr(w*d+r,d))} را به عدد مخلوط بنویسید.`,`Write ${E(Fr(w*d+r,d))} as a mixed number.`),v:w+r/d,form:'mixed',show:E(Mx(w*d+r,d)),sol:[E(`${w*d+r} ÷ ${d} = ${w} ${tr(B('باقی‌مانده','r'))} ${r}`),B('خارج‌قسمت عدد صحیح است و باقی‌مانده صورتِ کسر.','The quotient is the whole number; the remainder is the numerator.')]}},
+  L=>{const d=R(2,L*3+3),w=R(1,L*3),r=R(1,d-1),m=`<span class="mx"><span>${w}</span>${Fr(r,d)}</span>`;return{q:B(`${E(m)} را به کسر ناسره بنویسید.`,`Write ${E(m)} as an improper fraction.`),v:w+r/d,form:'frac',show:E(Fr(w*d+r,d)),sol:[E(`${w} × ${d} + ${r} = ${w*d+r}`),E(`${m} = ${Fr(w*d+r,d)}`)]}}],
+ cmpf:[L=>{let a,b,c,d;do{b=R(3,L*3+5);d=R(3,L*3+5);a=R(1,b-1);c=R(1,d-1)}while(a*d===c*b||b===d);const L2=lm(b,d),ans=a*d>c*b?0:1;return{q:B('کدام کسر بزرگ‌تر است؟','Which fraction is bigger?'),opts:[E(Fr(a,b)),E(Fr(c,d))],ans,show:E(ans?Fr(c,d):Fr(a,b)),sol:[B(`مخرج مشترک (ک.م.م): ${L2}`,`Common denominator (LCM): ${L2}`),E(`${Fr(a,b)} = ${Fr(a*L2/b,L2)} , ${Fr(c,d)} = ${Fr(c*L2/d,L2)}`),B('صورت بزرگ‌تر یعنی کسر بزرگ‌تر.','The bigger numerator wins.')]}},
+  L=>{const b=R(2,L*4+2),d=R(2,L*4+3),l=lm(b,d);return{q:B(`کوچک‌ترین مخرج مشترک ${E(Fr(1,b))} و ${E(Fr(1,d))}؟`,`The lowest common denominator of ${E(Fr(1,b))} and ${E(Fr(1,d))}?`),v:l,show:l,sol:[B(`ک.م.م ${b} و ${d} را پیدا کنید.`,`Find the LCM of ${b} and ${d}.`),E(`LCM(${b}, ${d}) = ${l}`)]}}],
+ addf:[L=>{const b=R(2,L*2+5),d=R(2,L*2+5),a=R(1,b-1),c=R(1,d-1),l=lm(b,d),n=a*l/b+c*l/d;return{q:B(E(`${Fr(a,b)} + ${Fr(c,d)} = ؟`),E(`${Fr(a,b)} + ${Fr(c,d)} = ?`)),v:n/l,show:E(Mx(n,l)),sol:[B(`مخرج مشترک: ${l}`,`Common denominator: ${l}`),E(`${Fr(a*l/b,l)} + ${Fr(c*l/d,l)} = ${Fr(n,l)} = ${Mx(n,l)}`)]}},
+  L=>{let b=R(2,L*2+5),d=R(2,L*2+5),a=R(1,b-1),c=R(1,d-1);if(a*d<c*b)[a,b,c,d]=[c,d,a,b];const w=L===3?R(1,3):0,l=lm(b,d),n=(w*b+a)*l/b-c*l/d,X=w?`<span class="mx"><span>${w}</span>${Fr(a,b)}</span>`:Fr(a,b);return{q:B(E(`${X} − ${Fr(c,d)} = ؟`),E(`${X} − ${Fr(c,d)} = ?`)),v:n/l,show:n?E(Mx(n,l)):'0',sol:[...(w?[E(`${X} = ${Fr(w*b+a,b)}`)]:[]),B(`مخرج مشترک: ${l}`,`Common denominator: ${l}`),E(`${Fr((w*b+a)*l/b,l)} − ${Fr(c*l/d,l)} = ${Fr(n,l)}${n?' = '+Mx(n,l):''}`)]}}],
+ fofa:[L=>{const b=R(2,L*3+3),a=R(1,b-1),N0=b*R(2,L*15),r=N0/b*a;return{q:B(`${E(Fr(a,b))} از ${E(N0)} چند است؟`,`What is ${E(Fr(a,b))} of ${E(N0)}?`),v:r,show:r,sol:[E(`${N0} ÷ ${b} = ${N0/b}`),E(`${N0/b} × ${a} = ${r}`)]}},
+  L=>{const b=R(2,L*2+3),a=R(1,b-1),one=R(2,12),part=one*a,tot=one*b;return{q:B(`${E(Fr(a,b))} یک عدد برابر ${E(part)} است. خود عدد چند است؟`,`${E(Fr(a,b))} of a number is ${E(part)}. What is the number?`),v:tot,show:tot,sol:[B(`${a} بخش = ${part} ← یک بخش:`,`${a} parts = ${part} → one part:`),E(`${part} ÷ ${a} = ${one}`),B(`کل = ${b} بخش:`,`The whole = ${b} parts:`),E(`${one} × ${b} = ${tot}`)]}}],
+ mulf:[L=>{const b=R(2,L*3+4),a=R(1,b-1),k=R(2,L*3+2);return{q:B(E(`${Fr(a,b)} × ${k} = ؟`),E(`${Fr(a,b)} × ${k} = ?`)),v:a*k/b,show:E(Mx(a*k,b)),sol:[B('فقط صورت در عدد صحیح ضرب می‌شود.','Only the numerator is multiplied by the whole number.'),E(`${Fr(a+' × '+k,b)} = ${Fr(a*k,b)} = ${Mx(a*k,b)}`)]}},
+  L=>{const b=R(2,L*3+3),d=R(2,L*3+3),a=R(1,b-1),c=R(1,d-1);return{q:B(E(`${Fr(a,b)} × ${Fr(c,d)} = ؟`),E(`${Fr(a,b)} × ${Fr(c,d)} = ?`)),v:a*c/(b*d),show:E(Rf(a*c,b*d)),sol:[E(`${Fr(a+'×'+c,b+'×'+d)} = ${Fr(a*c,b*d)}`),...(gc(a*c,b*d)>1?[E(`= ${Rf(a*c,b*d)}`)]:[])]}}],
+ divf:[L=>{const b=R(2,L*2+4),d=R(2,L*2+4),a=R(1,b-1),c=R(1,d-1);return{q:B(E(`${Fr(a,b)} ÷ ${Fr(c,d)} = ؟`),E(`${Fr(a,b)} ÷ ${Fr(c,d)} = ?`)),v:a*d/(b*c),show:E(Mx(a*d,b*c)),sol:[B('کسر دوم را برعکس کنید و ضرب کنید:','Flip the second fraction and multiply:'),E(`${Fr(a,b)} × ${Fr(d,c)} = ${Fr(a*d,b*c)} = ${Mx(a*d,b*c)}`)]}},
+  L=>{const d=R(2,L*2+3),c=R(1,d-1),w=R(1,L*3);return{q:B(E(`${w} ÷ ${Fr(c,d)} = ؟`),E(`${w} ÷ ${Fr(c,d)} = ?`)),v:w*d/c,show:E(Mx(w*d,c)),sol:[B(`چند تا ${Fr(c,d)} در ${w} جا می‌شود؟`,`How many ${Fr(c,d)} fit into ${w}?`),E(`${Fr(w,1)} × ${Fr(d,c)} = ${Fr(w*d,c)} = ${Mx(w*d,c)}`)]}}],
+ pct:[L=>{const[a,b]=pick(L===1?[[1,2],[1,4],[3,4],[1,10],[1,5],[2,5],[9,10],[3,10]]:L===2?[[1,5],[2,5],[3,10],[7,20],[3,25],[4,5],[9,20],[11,25],[17,20],[13,50]]:[[1,8],[3,8],[1,40],[7,8],[1,3],[5,8],[3,40],[2,3],[1,16],[9,40]]);const p=a*100/b;return{q:B(`${E(Fr(a,b))} چند درصد است؟ (فقط عدد)`,`${E(Fr(a,b))} as a percentage? (number only)`),v:p,show:N(+p.toFixed(4))+'%',chk:b===3?(s=>{const x=prs(s);return x&&Math.abs(x.n/x.d-p)<0.06?1:0}):null,sol:[E(`${a} ÷ ${b} = ${N(+(a/b).toFixed(4))}${b===3?'…':''}`),E(`× 100 = ${N(+p.toFixed(2))}%`)]}},
+  L=>{const p=pick(L===1?[50,25,10,20,75,5,40,60]:L===2?[40,75,15,35,45,55,65,85,12,18]:[12,45,64,125,36,48,72,150,24,35]);return{q:B(`${E(p+'%')} را به ساده‌ترین کسر بنویسید.`,`Write ${E(p+'%')} as a fraction in its simplest form.`),v:p/100,low:1,show:E(Mx(p,100)),sol:[E(`${p}% = ${Fr(p,100)} = ${Rf(p,100)}`)]}}],
+ fdp:[L=>{const d=L===1?pick([0.5,0.25,0.1,0.7,0.3,0.9,0.75,0.2]):L===2?pick([0.35,0.05,0.62,1.2,0.48,0.07,0.84,1.5,0.15]):pick([0.125,0.035,2.5,0.008,0.375,0.045,3.2,0.065]);return{q:B(`${E(d)} چند درصد است؟ (فقط عدد)`,`${E(d)} as a percentage? (number only)`),v:+(d*100).toFixed(4),show:N(d*100)+'%',sol:[E(`${d} × 100 = ${N(d*100)}%`),B('ضرب در ۱۰۰ یعنی ممیز دو جا به راست.','× 100 moves the point two places right.')]}},
+  L=>{const p=L===1?pick([30,75,5,60,20,45,90,15]):L===2?pick([12.5,2,150,45,37.5,8,120,65]):pick([0.5,7.25,250,0.04,0.25,3.75,125,0.8]);return{q:B(`${E(p+'%')} را به اعشار بنویسید.`,`Write ${E(p+'%')} as a decimal.`),v:+(p/100).toFixed(6),show:N(p/100),sol:[E(`${p} ÷ 100 = ${N(p/100)}`),B('تقسیم بر ۱۰۰ یعنی ممیز دو جا به چپ.','÷ 100 moves the point two places left.')]}}],
+ pctof:[L=>{const p=pick(L===1?[10,50,25,20]:L===2?[15,30,40,75]:[12,35,65,17.5]),N0=L===3?R(4,40)*40:R(2,30)*20,r=p*N0/100;return{q:B(`${E(p+'%')} از ${E(N0)} چند است؟`,`What is ${E(p+'%')} of ${E(N0)}?`),v:r,show:N(r),sol:[E(`${p} ÷ 100 = ${N(p/100)}`),E(`${N(p/100)} × ${N0} = ${N(r)}`)]}},
+  L=>{const p=pick(L===1?[11,21]:L===2?[15,35,55]:[19,29,41,95]),N0=R(2,L*8)*100,parts=[];let rr=p;[50,10,5,1].forEach(k=>{while(rr>=k){parts.push(k);rr-=k}});const r=p*N0/100;return{q:B(`محاسبهٔ ذهنی: ${E(p+'%')} از ${E(N0)}؟`,`Mentally: ${E(p+'%')} of ${E(N0)}?`),v:r,show:N(r),sol:[B(`${p}٪ را بشکنید: ${parts.join(' + ')}`,`Split ${p}%: ${parts.join(' + ')}`),E([...new Set(parts)].map(k=>`${k}% = ${N(k*N0/100)}`).join(' , ')),E(`${parts.map(k=>N(k*N0/100)).join(' + ')} = ${N(r)}`)]}}],
+ pchg:[L=>{const o=pick([20,40,50,80,200,250]),p=pick(L===1?[10,50,100]:L===2?[20,25,75]:[15,35,140,-20,-35]),n=o*(1+p/100);return{q:B(`مقداری از ${E(o)} به ${E(N(n))} رسیده. تغییر چند درصد است؟ (برای کاهش، منفی بنویسید)`,`A value went from ${E(o)} to ${E(N(n))}. What is the percentage change? (negative for a decrease)`),v:p,show:p+'%',sol:[E(`${N(n)} − ${o} = ${N(n-o)}`),E(`${Fr(N(n-o),o)} × 100% = ${p}%`)]}},
+  L=>{const v=R(2,L*20)*20,p=pick([5,10,15,20,25,30]),k=L===3?pick([1,-1]):(L===1?1:-1),r=v*(1+k*p/100);if(L===3&&Math.random()<.5){const o=R(2,40)*100,pp=pick([10,20,25,50]),nn=o*(1+pp/100);return{q:B(`قیمتی بعد از ${E(pp+'%')} افزایش شده ${E(N(nn))}. قیمت اولیه؟`,`After a ${E(pp+'%')} rise a price is ${E(N(nn))}. The original price?`),v:o,show:N(o),sol:[B(`${N(nn)} یعنی ${100+pp}٪ قیمت اولیه.`,`${N(nn)} is ${100+pp}% of the original.`),E(`1% = ${N(nn)} ÷ ${100+pp} = ${N(o/100)}`),E(`100% = ${N(o)}`)]}}
+   return{q:B(`${E(v)} را ${E(p+'%')} ${k>0?'افزایش':'کاهش'} دهید.`,`${k>0?'Increase':'Decrease'} ${E(v)} by ${E(p+'%')}.`),v:r,show:N(r),sol:[B(`ضریب: ${100+k*p}٪ = ${N(1+k*p/100)}`,`Multiplier: ${100+k*p}% = ${N(1+k*p/100)}`),E(`${v} × ${N(1+k*p/100)} = ${N(r)}`)]}}],
+ growth:[L=>{const N0=R(1,9)*1000,p=pick(L===1?[10,20]:L===2?[10,20,50]:[5,15,30]),n=L===3?3:2,m=1+p/100,r=+(N0*m**n).toFixed(2);return{q:B(`${E(N0)} با سود مرکب ${E(p+'%')} بعد از ${n} سال چند می‌شود؟`,`${E(N0)} at ${E(p+'%')} compound interest. How much after ${n} years?`),v:r,show:N(r),chk:s=>{const x=prs(s);return x&&Math.abs(x.n/x.d-r)<0.51?1:0},sol:[B(`ضریب: ${N(m)}`,`Multiplier: ${N(m)}`),E(`${N0} × ${N(m)}${sup(n)} = ${N0} × ${N(+(m**n).toFixed(6))} = ${N(r)}`)]}},
+  L=>{const p=pick(L===1?[10,20,50,25,5,40,30]:L===2?[15,35,4,45,8,60,12]:[2.5,12.5,0.5,7.5,1.5,17.5,0.25]),k=pick([1,-1]),m=+(1+k*p/100).toFixed(6);return{q:B(`ضریبِ ${E(p+'%')} ${k>0?'افزایش':'کاهش'} چند است؟`,`What is the multiplier for a ${E(p+'%')} ${k>0?'increase':'decrease'}?`),v:m,show:N(m),sol:[E(`100% ${k>0?'+':'−'} ${p}% = ${N(100+k*p)}%`),E(`${N(100+k*p)} ÷ 100 = ${N(m)}`)]}}],
+ recur:[L=>{const a=L===1?R(1,8):R(1,98),dg=L===1?1:2,den=dg===1?9:99,s=String(a).padStart(dg,'0');return{q:B(`${E(`0.<span class="rep">${s}</span>`)} را به ساده‌ترین کسر بنویسید.`,`Write ${E(`0.<span class="rep">${s}</span>`)} as a fraction in its simplest form.`),v:a/den,low:1,show:E(Rf(a,den)),sol:[E(`d = 0.<span class="rep">${s}</span>`),E(`${10**dg}d = ${s}.<span class="rep">${s}</span>`),E(`${den}d = ${a}`),E(`d = ${Fr(a,den)}${gc(a,den)>1?' = '+Rf(a,den):''}`)]}},
+  L=>{const d=pick(L===1?[2,3,4,5,6,7,8,9]:L===2?[8,12,20,15,6,10,14,16,18]:[40,24,35,64,22,25,28,30,36,45,48]),n=R(1,d-1),[a,b]=rd(n,d),f=pfs(b),t=f.every(x=>x===2||x===5);return{q:B(`اعشارِ ${E(Fr(n,d))} مختوم است یا متناوب؟`,`Is ${E(Fr(n,d))} a terminating or a recurring decimal?`),opts:[B('مختوم','Terminating'),B('متناوب','Recurring')],ans:t?0:1,show:tr(t?B('مختوم','Terminating'):B('متناوب','Recurring')),sol:[E(`${Fr(n,d)}${a!==n?' = '+Fr(a,b):''}`),B(`عامل‌های اول مخرج: ${f.join(' × ')||'1'}`,`Prime factors of the denominator: ${f.join(' × ')||'1'}`),t?B('فقط ۲ و ۵ ← مختوم.','Only 2s and 5s → terminating.'):B('عاملی غیر از ۲ و ۵ ← متناوب.','A factor other than 2 or 5 → recurring.')]}}]
+};
+
+/* ---------- common mistakes ---------- */
+const MS={
+ intro:[B('«صفر عدد طبیعی است.»','“Zero is a natural number.”'),B('اعداد طبیعی از ۱ شروع می‌شوند؛ صفر فقط در اعداد کامل و صحیح هست.','Natural numbers start at 1; zero belongs to the whole numbers and the integers.')],
+ place:[B('«0.45 از 0.5 بزرگ‌تر است، چون 45 از 5 بزرگ‌تر است.»','“0.45 is bigger than 0.5 because 45 is bigger than 5.”'),B('ستون‌به‌ستون مقایسه کنید: 0.50 و 0.45 ← دهم‌ها: ۵ > ۴، پس 0.5 بزرگ‌تر است.','Compare column by column: 0.50 vs 0.45 → tenths: 5 > 4, so 0.5 is bigger.')],
+ addsub:[B('«2.5 + 1.25 = 1.50» (ارقام از راست زیر هم نوشته شده‌اند).','“2.5 + 1.25 = 1.50” (digits lined up from the right).'),B('ممیزها را زیر هم بنویسید: 2.50 + 1.25 = 3.75.','Line up the decimal points: 2.50 + 1.25 = 3.75.')],
+ neg:[B('«−3 − (−5) = −8»','“−3 − (−5) = −8”'),B('تفریق عدد منفی یعنی جمع: −3 + 5 = 2.','Subtracting a negative means adding: −3 + 5 = 2.')],
+ shift:[B('«3.5 × 10 = 3.50» (فقط یک صفر اضافه شده).','“3.5 × 10 = 3.50” (just adding a zero).'),B('ضرب در ۱۰ ارقام را یک ستون به چپ می‌برد: 35. «اضافه کردن صفر» فقط برای عدد صحیح درست است.','× 10 moves every digit one column left: 35. “Adding a zero” only works for whole numbers.')],
+ long:[B('در ضرب بلند، صفرِ جانگه‌دار در سطر دوم فراموش می‌شود: 23 × 14 = 92 + 23 = 115.','Forgetting the placeholder zero in the second row: 23 × 14 = 92 + 23 = 115.'),B('سطر دوم در واقع ضرب در 10 است: 92 + 230 = 322.','The second row is really × 10: 92 + 230 = 322.')],
+ mental:[B('«63 − 29 = 63 − 30 − 1 = 32»','“63 − 29 = 63 − 30 − 1 = 32”'),B('یکی بیشتر کم کرده‌اید، پس باید یکی برگردانید: 63 − 30 + 1 = 34.','You took away one too many, so add one back: 63 − 30 + 1 = 34.')],
+ powers:[B('«5² = 10»','“5² = 10”'),B('توان یعنی ضرب تکراری، نه ضرب در نما: 5² = 5 × 5 = 25.','A power is repeated multiplication, not × the exponent: 5² = 5 × 5 = 25.')],
+ factors:[B('عامل و مضرب را جابه‌جا گرفتن: «۲۴ عامل ۶ است.»','Mixing up factors and multiples: “24 is a factor of 6.”'),B('۶ عامل ۲۴ است (۲۴ را می‌شمارد) و ۲۴ مضرب ۶ است.','6 is a factor of 24 (it divides 24) and 24 is a multiple of 6.')],
+ primes:[B('«۱ عدد اول است» یا «همهٔ اعداد فرد اول‌اند».','“1 is prime” or “all odd numbers are prime”.'),B('عدد اول دقیقاً دو عامل دارد، پس ۱ اول نیست. ۹، ۱۵ و ۲۱ فردند ولی اول نیستند. ۲ تنها اول زوج است.','A prime has exactly two factors, so 1 is not prime. 9, 15 and 21 are odd but not prime. 2 is the only even prime.')],
+ pf:[B('«12 = 2 × 6» به‌عنوان جواب نهایی.','“12 = 2 × 6” as the final answer.'),B('۶ اول نیست؛ تا جایی ادامه دهید که همه اول باشند: 12 = 2 × 2 × 3 = 2² × 3.','6 is not prime; keep going until every factor is prime: 12 = 2 × 2 × 3 = 2² × 3.')],
+ hcf:[B('جابه‌جا گرفتن ب.م.م و ک.م.م: «ب.م.م ۴ و ۶ برابر ۱۲ است.»','Swapping HCF and LCM: “the HCF of 4 and 6 is 12”.'),B('ب.م.م بزرگ‌ترین عامل مشترک است (۲) و هیچ‌وقت از عددها بزرگ‌تر نیست؛ ک.م.م (۱۲) کوچک‌ترین مضرب مشترک است.','The HCF is the highest common factor (2) and is never bigger than the numbers; the LCM (12) is the lowest common multiple.')],
+ bidmas:[B('«2 + 3 × 4 = 20» (از چپ به راست).','“2 + 3 × 4 = 20” (working left to right).'),B('ضرب قبل از جمع: 3 × 4 = 12، بعد 2 + 12 = 14.','Multiply before adding: 3 × 4 = 12, then 2 + 12 = 14.')],
+ frac:[B('«2/3 = 4/5» (به صورت و مخرج یک عدد اضافه شده).','“2/3 = 4/5” (adding the same number to top and bottom).'),B('برای کسر هم‌ارز باید ضرب یا تقسیم کرد، نه جمع: 2/3 = 4/6.','Equivalent fractions come from multiplying or dividing, not adding: 2/3 = 4/6.')],
+ mixed:[B('«2 1/3 = 3/3» یا «= 2/3»','“2 1/3 = 3/3” or “= 2/3”'),B('عدد صحیح را در مخرج ضرب کنید و صورت را اضافه کنید: 2 × 3 + 1 = 7 ← 7/3.','Multiply the whole number by the denominator and add the numerator: 2 × 3 + 1 = 7 → 7/3.')],
+ cmpf:[B('«1/8 از 1/6 بزرگ‌تر است، چون ۸ از ۶ بزرگ‌تر است.»','“1/8 is bigger than 1/6 because 8 is bigger than 6.”'),B('مخرج بزرگ‌تر یعنی بخش‌های کوچک‌تر: 1/8 < 1/6. با هم‌مخرج کردن مطمئن شوید: 3/24 < 4/24.','A bigger denominator means smaller pieces: 1/8 < 1/6. Check with a common denominator: 3/24 < 4/24.')],
+ addf:[B('«1/2 + 1/3 = 2/5» (صورت‌ها با هم و مخرج‌ها با هم جمع شده‌اند).','“1/2 + 1/3 = 2/5” (adding tops and adding bottoms).'),B('اول هم‌مخرج کنید: 3/6 + 2/6 = 5/6. مخرج‌ها جمع نمی‌شوند.','Use a common denominator first: 3/6 + 2/6 = 5/6. Denominators are never added.')],
+ fofa:[B('«3/4 از 20 = 20 ÷ 3 × 4»','“3/4 of 20 = 20 ÷ 3 × 4”'),B('بر مخرج تقسیم کنید و در صورت ضرب کنید: 20 ÷ 4 × 3 = 15.','Divide by the denominator, multiply by the numerator: 20 ÷ 4 × 3 = 15.')],
+ mulf:[B('«2/3 × 4 = 8/12» (مخرج هم در ۴ ضرب شده).','“2/3 × 4 = 8/12” (multiplying the denominator too).'),B('عدد صحیح یعنی 4/1؛ فقط صورت ضرب می‌شود: 8/3 = 2 2/3.','A whole number is 4/1, so only the numerator is multiplied: 8/3 = 2 2/3.')],
+ divf:[B('«1/2 ÷ 1/4 = 1/8» (به‌جای تقسیم، ضرب شده).','“1/2 ÷ 1/4 = 1/8” (multiplying instead of dividing).'),B('کسر دوم را برعکس کنید و ضرب کنید: 1/2 × 4/1 = 2. یعنی دو تا یک‌چهارم در یک‌دوم جا می‌شود.','Flip the second fraction and multiply: 1/2 × 4/1 = 2 — two quarters fit into a half.')],
+ pct:[B('«1/4 = 4٪»','“1/4 = 4%”'),B('اول اعشار، بعد ضرب در ۱۰۰: 1 ÷ 4 = 0.25 ← 25٪.','Decimal first, then × 100: 1 ÷ 4 = 0.25 → 25%.')],
+ fdp:[B('«0.5 = 5٪» یا «0.07 = 70٪»','“0.5 = 5%” or “0.07 = 70%”'),B('ضرب در ۱۰۰ یعنی ممیز دقیقاً دو جا به راست: 0.5 = 50٪ و 0.07 = 7٪.','× 100 moves the point exactly two places right: 0.5 = 50% and 0.07 = 7%.')],
+ pctof:[B('«15٪ از 60 = 60 ÷ 15 = 4»','“15% of 60 = 60 ÷ 15 = 4”'),B('درصد یعنی از صد: 15 ÷ 100 × 60 = 9 (یا 10٪ = 6 و 5٪ = 3).','Per cent means out of 100: 15 ÷ 100 × 60 = 9 (or 10% = 6 and 5% = 3).')],
+ pchg:[B('«بعد از ۲۰٪ افزایش شده ۱۲۰؛ پس قبلش ۱۲۰ − ۲۰٪ = ۹۶ بوده.»','“After a 20% rise it is 120, so before it was 120 − 20% = 96.”'),B('۱۲۰ همان ۱۲۰٪ مقدار اولیه است: 120 ÷ 1.2 = 100. درصد معکوس را با ۱٪ حل کنید، نه با کم کردن.','120 is 120% of the original: 120 ÷ 1.2 = 100. Solve reverse percentages through 1%, not by subtracting.')],
+ growth:[B('«۱۰٪ سود مرکب برای ۲ سال = ۲۰٪»','“10% compound interest for 2 years = 20%”'),B('سود سال دوم روی پول بیشتری حساب می‌شود: 1.1² = 1.21 ← یعنی ۲۱٪.','Year two’s interest is on a bigger amount: 1.1² = 1.21 → 21%.')],
+ recur:[B('«0.3̅ = 3/10»','“0.3̅ = 3/10”'),B('3/10 همان 0.3 است که تمام می‌شود. 0.3̅ تا بی‌نهایت ادامه دارد و برابر 3/9 = 1/3 است.','3/10 is 0.3, which stops. 0.3̅ goes on forever and equals 3/9 = 1/3.')]
+};
+
+/* ---------- glossary ---------- */
+const GL=[['عدد طبیعی','natural number','عددهای ۱، ۲، ۳، …','the counting numbers 1, 2, 3, …'],['عدد کامل','whole number','عددهای طبیعی به‌اضافهٔ صفر','the natural numbers plus zero'],['عدد صحیح','integer','عددهای کامل و منفی‌هایشان','whole numbers and their negatives'],['عدد منفی','negative number','عدد کوچک‌تر از صفر','a number below zero'],['ارزش مکانی','place value','ارزش رقم بر اساس ستونی که در آن است','what a digit is worth because of its column'],['ممیز','decimal point','نقطه‌ای که بخش صحیح را از بخش کسری جدا می‌کند','the dot between the whole part and the fractional part'],['رقم','digit','یکی از نمادهای ۰ تا ۹','one of the symbols 0 to 9'],['تخمین','estimate','جواب تقریبی برای بررسی جواب دقیق','a rough answer used to check the exact one'],['افراز','partitioning','شکستن عدد به ارزش‌های مکانی','splitting a number into its place values'],['جبران','compensation','گرد کردن یک عدد و اصلاح جواب بعد از آن','rounding one number and correcting the answer afterwards'],['خارج‌قسمت','quotient','جواب تقسیم','the answer to a division'],['باقی‌مانده','remainder','مقداری که بعد از تقسیم می‌ماند','what is left over after dividing'],['حاصل‌ضرب','product','جواب ضرب','the answer to a multiplication'],['توان','power','ضرب تکراری یک عدد در خودش','repeated multiplication of a number by itself'],['پایه','base','عددی که در خودش ضرب می‌شود','the number being multiplied by itself'],['نما','exponent','تعداد دفعات ضرب پایه','how many times the base is used'],['مربع','square','توان ۲ یک عدد','a number to the power 2'],['مکعب','cube','توان ۳ یک عدد','a number to the power 3'],['عامل','factor','عددی که عدد دیگر را بدون باقی‌مانده می‌شمارد','a number that divides another exactly'],['مضرب','multiple','حاصل‌ضرب عدد در یک عدد صحیح','a number times a whole number'],['عدد اول','prime number','عددی با دقیقاً دو عامل: ۱ و خودش','a number with exactly two factors: 1 and itself'],['تجزیهٔ اول','prime factorisation','نوشتن عدد به‌صورت ضرب عددهای اول','writing a number as a product of primes'],['ب.م.م','HCF','بزرگ‌ترین عامل مشترک','highest common factor'],['ک.م.م','LCM','کوچک‌ترین مضرب مشترک','lowest common multiple'],['ترتیب عملیات','order of operations','قاعدهٔ اینکه کدام عمل اول انجام شود','the rule for which operation comes first'],['مخرج','denominator','عدد پایین کسر','the bottom number of a fraction'],['کسر سره','proper fraction','کسری که از ۱ کوچک‌تر است','a fraction less than 1'],['کسر ناسره','improper fraction','کسری که صورتش از مخرجش بزرگ‌تر است','a fraction whose numerator is bigger than its denominator'],['عدد مخلوط','mixed number','عدد صحیح به‌اضافهٔ یک کسر سره','a whole number plus a proper fraction'],['هم‌ارز','equivalent','با ظاهر متفاوت ولی مقدار یکسان','different-looking but equal in value'],['ساده‌ترین شکل','simplest form','کسری که صورت و مخرجش عامل مشترکی جز ۱ ندارند','a fraction whose top and bottom share no factor but 1'],['مخرج مشترک','common denominator','مخرجی که همهٔ کسرها را می‌شود به آن برد','a denominator all the fractions can be changed to'],['معکوس','reciprocal','کسرِ برعکس‌شده','a fraction turned upside down'],['اعشار','decimal','عددی با ممیز','a number with a decimal point'],['درصد','percentage','مقدار از ۱۰۰','an amount out of 100'],['ضریب','multiplier','عددی که برای تغییر درصدی در آن ضرب می‌کنیم','the number you multiply by for a percentage change'],['تغییر درصدی','percentage change','تغییر ÷ مقدار اولیه × ۱۰۰','change ÷ original × 100'],['درصد معکوس','reverse percentage','پیدا کردن مقدار قبل از تغییر درصدی','finding the value before a percentage change'],['بهرهٔ مرکب','compound interest','سودی که روی اصل و سودهای قبلی حساب می‌شود','interest on the original amount plus earlier interest'],['بهرهٔ ساده','simple interest','سودی که فقط روی اصل پول حساب می‌شود','interest on the original amount only'],['رشد نمایی','exponential growth','افزایش با درصد ثابت در هر دوره','growth by the same percentage each period'],['زوال','decay','کاهش با درصد ثابت در هر دوره','decrease by the same percentage each period'],['اعشار متناوب','recurring decimal','اعشاری که دسته‌ای از رقم‌ها را تا بی‌نهایت تکرار می‌کند','a decimal that repeats a set of digits forever'],['اعشار مختوم','terminating decimal','اعشاری که تمام می‌شود','a decimal that ends']];
+const glTip=g=>S.lang==='fa'?`${g[1]} — ${g[2]}`:`${g[0]} — ${g[3]}`;
+const glossify=v=>{const seen=new Set(),terms=GL.map(g=>({g,t:S.lang==='fa'?g[0]:g[1]})).sort((a,b)=>b.t.length-a.t.length);
+ const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const re=new RegExp(S.lang==='fa'?`(^|[^\\u0600-\\u06FF])(${terms.map(x=>esc(x.t)).join('|')})(?![\\u0600-\\u06FF])`:`\\b(${terms.map(x=>esc(x.t)).join('|')})(s|es)?\\b`,'i');
+ v.querySelectorAll('.hero p,.facts li,section.glass>p,.mist p').forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];let n;while(n=w.nextNode())if(!n.parentElement.closest('.math,.gl,.fr,button'))nodes.push(n);
+  nodes.forEach(t=>{let node=t,guard=0;while(node&&guard++<6){const m=node.data.match(re);if(!m)break;const word=S.lang==='fa'?m[2]:m[1],g=terms.find(x=>x.t.toLowerCase()===word.toLowerCase()).g,start=m.index+(S.lang==='fa'?m[1].length:0);
+   if(seen.has(g[0])){const rest=node.splitText(start+word.length);node=rest;continue}seen.add(g[0]);
+   const mid=node.splitText(start),rest=mid.splitText(word.length),sp=document.createElement('span');sp.className='gl';sp.tabIndex=0;sp.dataset.t=glTip(g);sp.textContent=word;mid.replaceWith(sp);node=rest}})})};
+const glossDialog=()=>{let d=$('gld');if(!d){d=document.createElement('dialog');d.id='gld';document.body.appendChild(d)}
+ const rows=GL.map(g=>`<tr><td><b>${g[0]}</b></td><td dir="ltr">${g[1]}</td><td>${S.lang==='fa'?g[2]:g[3]}</td></tr>`).join('');
+ d.innerHTML=`<div class="gl-h"><b>${tr(B('واژه‌نامه','Glossary'))}</b><input id="glq" placeholder="${tr(B('جستجو…','Search…'))}" style="width:180px;font-size:15px;direction:${S.lang==='fa'?'rtl':'ltr'}"><button class="tb" id="glx" aria-label="close">✕</button></div><div class="gl-b"><table class="gl-t"><thead><tr><th>فارسی</th><th>English</th><th>${tr(B('معنی','Meaning'))}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+ d.querySelector('#glx').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};
+ d.querySelector('#glq').oninput=e=>{const k=e.target.value.trim().toLowerCase();d.querySelectorAll('tbody tr').forEach(r=>r.hidden=k&&!r.textContent.toLowerCase().includes(k))};
+ d.showModal();d.querySelector('#glq').focus()};
+
+/* ---------- question rendering ---------- */
+const qRow=(x,i,pre)=>`<div class="q pq" data-i="${i}"><b>${i+1}.</b><span class="qq">${tr(x.q)}</span>${x.opts?`<span class="opts">${x.opts.map((o,k)=>`<button class="chip opt" data-k="${k}">${tr(o)}</button>`).join('')}</span>`:`<input id="${pre}${i}" inputmode="decimal" style="direction:ltr" placeholder="${x.form==='mixed'?'2 3/4':x.low||x.form?'3/4':''}" aria-label="${i+1}"><button type="button" class="tb pm" aria-label="±">±</button>`}<span class="res" id="${pre}r${i}"></span></div><div class="solw" id="${pre}s${i}"></div>`;
+const wireOpts=(root,Q)=>root.querySelectorAll('.pq').forEach(r=>{const x=Q[+r.dataset.i];r.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{x.pick=+b.dataset.k;r.querySelectorAll('.opt').forEach(z=>z.classList.toggle('on',z===b))})});
+const solHTML=(x,mine)=>`<details class="sol"${mine?' open':''}><summary>${tr(B('راه‌حل گام‌به‌گام','Step-by-step solution'))}</summary>${steps(x.sol||[])}<p class="ans">${tr(B('جواب','Answer'))}: <b>${x.show}</b></p></details>`;
+const mark=(root,Q,pre)=>{let ok=0;Q.forEach((x,i)=>{const inp=q(root,'#'+pre+i),s=inp?inp.value:'',r=(x.opts?x.pick!=null:s.trim()!=='')?judge(x,s):-1;x.res=r;if(r===1){ok++;if(inp)sparkEl(inp)}
+  q(root,'#'+pre+'r'+i).innerHTML=r===1?'<span class="ok">✓</span>':r===2?`<span class="bad">≈ ${tr(B('مقدار درست، شکل نادرست','right value, wrong form'))}</span>`:r===-1?`<span class="bad">${tr(B('بی‌جواب','no answer'))}</span>`:'<span class="bad">✗</span>';
+  q(root,'#'+pre+'s'+i).innerHTML=solHTML(x,r!==1)});return ok};
+
+/* ---------- practice card ---------- */
+const practice=(v,id)=>{const G=PR[id];if(!G)return;const c=card(v,B('تمرین کوتاه','Quick practice'),`<p class="hint">${tr(['frac','mixed','cmpf','addf','fofa','mulf','divf','pct','fdp','pctof','pchg','growth','recur'].includes(id)?B('سه پرسش، از آسان به سخت. کسر را مثل 3/4 و عدد مخلوط را مثل 1 1/2 بنویسید.','Three questions, easy to hard. Write fractions like 3/4 and mixed numbers like 1 1/2.'):B('سه پرسش، از آسان به سخت.','Three questions, easy to hard.'))}</p><div id="pq"></div><div class="row"><button class="btn" id="pk">${tr(B('بررسی','Check'))}</button><button class="btn alt" id="pn">${tr(B('پرسش‌های تازه','New questions'))}</button><b id="pt"></b></div>`,'prac');
+ let Q=[];const nw=()=>{Q=[1,2,3].map(L=>fresh(G[(L+R(0,1))%G.length],L));q(c,'#pq').innerHTML=Q.map((x,i)=>qRow(x,i,'p')).join('');wireOpts(c,Q);q(c,'#pt').textContent=''};
+ q(c,'#pn').onclick=nw;q(c,'#pk').onclick=()=>{const ok=mark(c,Q,'p');q(c,'#pt').textContent=`${ok} / 3`};nw()};
+const mistake=(v,id)=>{const m=MS[id];if(!m)return;card(v,null,`<div class="mist"><h3>⚠️ ${tr(B('اشتباه رایج','Common mistake'))}</h3><p class="w">✗ ${tr(m[0])}</p><p class="r">✓ ${tr(m[1])}</p></div>`,'mistc')};
+
+/* ---------- quiz engine ---------- */
+const quiz=(v,ids)=>{let L=2,T=0,tm=null,left=0,Q=[],done=false;const stop=()=>{if(tm){clearInterval(tm);tm=null}};S.clean.push(stop);
+ const c=card(v,null,`<div class="row"><span>${tr(B('سطح','Level'))}:</span><div class="chips" id="lv">${[B('آسان','Easy'),B('متوسط','Medium'),B('سخت','Hard')].map((x,i)=>`<button class="chip${i===1?' on':''}" data-l="${i+1}">${tr(x)}</button>`).join('')}</div>
+  <label for="tmr">${tr(B('زمان','Timer'))}:</label><select id="tmr" style="width:auto"><option value="0">${tr(B('بدون زمان','No timer'))}</option><option value="3">${tr(B('۳ دقیقه','3 minutes'))}</option><option value="5">${tr(B('۵ دقیقه','5 minutes'))}</option><option value="10">${tr(B('۱۰ دقیقه','10 minutes'))}</option></select><b class="clock math" id="ck" hidden></b></div>
+  <div id="qz"></div><div class="row"><button class="btn" id="chk">${tr(B('بررسی','Check'))}</button><button class="btn alt" id="nw">${tr(B('پرسش‌های جدید','New questions'))}</button></div><div class="note" id="t"></div><div id="rv"></div>`);
+ const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+ const nw=()=>{stop();done=false;const pool=ids.filter(i=>PR[i]).sort(()=>Math.random()-.5).slice(0,6);Q=pool.map(i=>fresh(pick(PR[i]),L));
+  q(c,'#qz').innerHTML=Q.map((x,i)=>qRow(x,i,'a')).join('');wireOpts(c,Q);q(c,'#t').textContent='';q(c,'#rv').innerHTML='';q(c,'#chk').disabled=false;
+  T=+q(c,'#tmr').value;const ck=q(c,'#ck');ck.hidden=!T;if(T){left=T*60;ck.textContent='⏱ '+fmt(left);tm=setInterval(()=>{left--;ck.textContent='⏱ '+fmt(Math.max(0,left));ck.classList.toggle('late',left<=30);if(left<=0){stop();check(true)}},1000)}};
+ const check=timeout=>{if(done)return;done=true;stop();const ok=mark(c,Q,'a');c.querySelectorAll('#qz input,#qz .opt,#qz .pm').forEach(e=>e.disabled=true);q(c,'#chk').disabled=true;
+  Q.forEach((x,i)=>{q(c,'#as'+i).innerHTML=''});
+  const wrong=Q.map((x,i)=>({x,i})).filter(z=>z.x.res!==1);
+  q(c,'#t').innerHTML=`<b class="big">${ok} / ${Q.length}</b>${timeout?' — '+tr(B('زمان تمام شد.','Time is up.')):''} ${ok===Q.length?'🎉':''}`;
+  q(c,'#rv').innerHTML=wrong.length?`<h3>${tr(B('مرور اشتباه‌ها','Review your mistakes'))}</h3>`+wrong.map(({x,i})=>{const inp=q(c,'#a'+i);const mine=x.opts?(x.pick!=null?tr(x.opts[x.pick]):'—'):(inp&&inp.value.trim()?`<span dir="ltr">${inp.value}</span>`:'—');
+   return `<div class="rvi"><p><b>${i+1}.</b> ${tr(x.q)}</p><p>${tr(B('جواب شما','Your answer'))}: <span class="bad">${mine}</span> — ${tr(B('جواب درست','Correct answer'))}: <span class="ok">${x.show}</span></p>${steps(x.sol||[])}</div>`}).join(''):`<p class="ok">${tr(B('همه درست! آفرین.','All correct — well done!'))}</p>`;
+  if(ok===Q.length)sparkEl(q(c,'#t'))};
+ c.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{L=+b.dataset.l;c.querySelectorAll('[data-l]').forEach(z=>z.classList.toggle('on',z===b));nw()});
+ q(c,'#tmr').onchange=nw;q(c,'#nw').onclick=nw;q(c,'#chk').onclick=()=>check(false);nw()};
+
+/* hook into the existing modules */
+const C1=['intro','place','addsub','neg','shift','long','mental','powers','factors','primes','pf','hcf','bidmas'],C3=['frac','mixed','cmpf','addf','fofa','mulf','divf','pct','fdp','pctof','pchg','growth','recur'];
+const qm1=MODS.find(m=>m.id==='quiz'),qm3=MODS.find(m=>m.id==='quiz3');
+if(qm1){qm1.d=B('شش پرسش تصادفی از بخش‌های فصل ۱. سطح و زمان را انتخاب کنید؛ بعد از بررسی، راه‌حل اشتباه‌ها را ببینید.','Six random questions from chapter 1. Choose a level and an optional timer; after checking, review the solutions to your mistakes.');qm1.run=v=>quiz(v,C1)}
+if(qm3){qm3.d=B('شش پرسش تصادفی از بخش‌های فصل ۳. کسر را مثل 3/4 و عدد مخلوط را مثل 1 1/2 بنویسید.','Six random questions from chapter 3. Write fractions like 3/4 and mixed numbers like 1 1/2.');qm3.run=v=>quiz(v,C3)}
+window.EXT=(m,v)=>{mistake(v,m.id);practice(v,m.id);glossify(v)};
+window.GLOSS=glossDialog;
+/* touch / click: tap a term to see its meaning in a small bubble */
+{let tmr=null;const hide=()=>{const e=document.getElementById('glt');if(e)e.classList.remove('on');clearTimeout(tmr)};
+ document.addEventListener('click',ev=>{const g=ev.target.closest&&ev.target.closest('.gl');
+  if(!g){hide();return}
+  let e=document.getElementById('glt');if(!e){e=document.createElement('div');e.id='glt';e.setAttribute('role','status');document.body.appendChild(e)}
+  e.textContent=g.dataset.t;e.classList.add('on');clearTimeout(tmr);tmr=setTimeout(hide,7000)});
+ document.addEventListener('keydown',ev=>{if(ev.key==='Escape')hide()})}
+window.__quiz=quiz;window.__MS=MS;window.__GL=GL;window.__PR=PR;window.__fresh=fresh;window.__judge=judge;
+}
+
+</script>
+<script>
+{
+const T={
+2:`30|Angles|زاویه‌ها
+31|Angle facts|ویژگی‌های زاویه
+32|Angles and parallel lines|زاویه‌ها و خطوط موازی
+34|Measuring and drawing angles|اندازه‌گیری و رسم زاویه
+35|Symmetry|تقارن
+36|Properties of triangles|ویژگی‌های مثلث‌ها
+37|Properties of quadrilaterals|ویژگی‌های چهارضلعی‌ها
+38|Properties of polygons|ویژگی‌های چندضلعی‌ها
+39|Angles in a triangle|زاویه‌های مثلث
+40|Angles in a quadrilateral|زاویه‌های چهارضلعی
+41|Exterior angles of a polygon|زاویه‌های خارجی چندضلعی
+42|Interior angles of a polygon|زاویه‌های داخلی چندضلعی
+43|Properties of a circle|ویژگی‌های دایره
+44|Practice question: Working with angles|پرسش تمرینی: کار با زاویه‌ها`,
+4:`66|Metric units of measure and time|یکاهای متریک اندازه‌گیری و زمان
+67|Imperial units of measure|یکاهای امپریال
+68|Converting units of measure|تبدیل یکاهای اندازه‌گیری
+69|Converting units of area and volume|تبدیل یکاهای مساحت و حجم
+70|Compound units of measure|یکاهای مرکب
+72|Practice questions: Working with compound units|پرسش‌های تمرینی: کار با یکاهای مرکب
+73|Perimeter and area|محیط و مساحت
+74|Area formulas|فرمول‌های مساحت
+75|How area formulas work|فرمول‌های مساحت چگونه کار می‌کنند
+76|Circumference and area of a circle|محیط و مساحت دایره
+77|Length of an arc and area of a sector|طول کمان و مساحت قطاع
+78|Practice questions: Compound 2-D shapes|پرسش‌های تمرینی: شکل‌های دوبعدی مرکب
+79|3-D shapes|شکل‌های سه‌بعدی
+80|3-D sections|مقطع‌های سه‌بعدی
+81|Plans and elevations|پلان و نما
+82|Volume of a cuboid|حجم مکعب‌مستطیل
+83|Surface area of a cuboid|مساحت سطح مکعب‌مستطیل
+84|Volume and surface area of a prism|حجم و مساحت سطح منشور
+85|Volume and surface area of a cylinder|حجم و مساحت سطح استوانه
+86|Volume and surface area of a pyramid|حجم و مساحت سطح هرم
+87|Volume and surface area of a cone|حجم و مساحت سطح مخروط
+88|Volume and surface area of a sphere|حجم و مساحت سطح کره
+89|Practice questions: Compound 3-D shapes|پرسش‌های تمرینی: شکل‌های سه‌بعدی مرکب
+90|Rounding and estimating|گرد کردن و تخمین
+92|Bounds of accuracy|کران‌های دقت`,
+5:`95|Algebraic terms|جمله‌های جبری
+96|Expressions|عبارت‌ها
+97|Substitution|جانشینی
+98|Indices in algebra|توان‌ها در جبر
+99|Expanding brackets|باز کردن پرانتز
+100|Expanding quadratics|بسط عبارت‌های درجه دوم
+101|Factorizing|تجزیه
+102|Factorizing quadratics|تجزیهٔ عبارت‌های درجه دوم
+104|Factorizing harder quadratic expressions|تجزیهٔ عبارت‌های درجه دوم دشوارتر
+105|The difference of two squares|تفاضل دو مربع
+106|Algebraic fractions|کسرهای جبری
+107|Adding and subtracting algebraic fractions|جمع و تفریق کسرهای جبری
+108|Multiplying and dividing algebraic fractions|ضرب و تقسیم کسرهای جبری
+109|Formulas|فرمول‌ها
+110|Rearranging formulas|جابه‌جا کردن فرمول‌ها
+111|Functions|تابع‌ها
+112|Inverse functions|تابع‌های وارون
+113|Composite functions|تابع‌های مرکب`,
+6:`115|Higher powers and estimating powers|توان‌های بزرگ‌تر و تخمین توان‌ها
+116|Roots|ریشه‌ها
+117|Negative powers|توان‌های منفی
+118|Multiplying and dividing with powers|ضرب و تقسیم توان‌ها
+119|Raising a power to a power|توان یک توان
+120|Fractional powers and roots|توان‌های کسری و ریشه‌ها
+121|Practice questions: Calculating with powers|پرسش‌های تمرینی: محاسبه با توان‌ها
+122|Surds and irrational numbers|ریشه‌های گنگ و اعداد گنگ
+123|Simplifying surd expressions|ساده کردن عبارت‌های گنگ
+124|Surds in fractions|ریشه‌های گنگ در کسرها
+125|Exact calculations|محاسبه‌های دقیق
+126|Standard form|نمایش علمی
+127|Multiplying and dividing with standard form|ضرب و تقسیم در نمایش علمی
+128|Adding and subtracting with standard form|جمع و تفریق در نمایش علمی`,
+7:`130|Equations|معادله‌ها
+131|Solving simple equations|حل معادله‌های ساده
+132|Solving harder equations|حل معادله‌های دشوارتر
+133|Equations with brackets|معادله‌های پرانتزدار
+134|Simultaneous equations|دستگاه معادله‌ها
+136|Practice question: Real-world simultaneous equations|پرسش تمرینی: دستگاه معادله‌های دنیای واقعی
+137|Solving simple quadratic equations|حل معادله‌های درجه دوم ساده
+138|Solving harder quadratic equations|حل معادله‌های درجه دوم دشوارتر
+139|Completing the square|مربع کامل کردن
+140|How to complete the square|چگونه مربع کامل کنیم
+141|The quadratic formula|فرمول درجه دوم
+142|Practice question: Choosing a method for quadratic problems|پرسش تمرینی: انتخاب روش برای مسئله‌های درجه دوم
+143|Trial and improvement|آزمون و بهبود
+144|The coordinate grid|شبکهٔ مختصات
+145|Linear graphs|نمودارهای خطی
+146|Equation of a straight line|معادلهٔ خط راست
+147|Parallel and perpendicular lines|خطوط موازی و عمود
+148|Length and midpoint of a line segment|طول و نقطهٔ وسط پاره‌خط
+149|Quadratic graphs|نمودارهای درجه دوم
+150|Quadratics in the real world|درجه دوم در دنیای واقعی
+152|Solving simple equations using graphs|حل معادله‌های ساده با نمودار
+153|Solving harder equations using graphs|حل معادله‌های دشوارتر با نمودار
+154|Inequalities|نامعادله‌ها
+155|Graphing linear inequalities|رسم نامعادله‌های خطی
+156|Quadratic inequalities|نامعادله‌های درجه دوم`,
+8:`158|Ratios|نسبت‌ها
+159|Dividing in a given ratio|تقسیم بر اساس یک نسبت
+160|Direct proportion|تناسب مستقیم
+161|Inverse proportion|تناسب معکوس
+162|Unitary method|روش واحد
+163|Scaling method|روش مقیاس‌بندی
+164|Proportion|تناسب
+165|Comparing proportions|مقایسهٔ تناسب‌ها
+166|Proportion equations|معادله‌های تناسب
+167|Practice questions: Ratio and proportion|پرسش‌های تمرینی: نسبت و تناسب`,
+9:`169|Vectors|بردارها
+170|Working with vectors|کار با بردارها
+171|Adding and subtracting vectors|جمع و تفریق بردارها
+172|Multiplying vectors|ضرب بردارها
+173|Practice question: Vectors and geometry|پرسش تمرینی: بردار و هندسه
+174|Translations|انتقال
+175|Reflections|بازتاب
+176|Rotations|دوران
+177|Constructing rotations|رسم دوران
+178|Enlargements|بزرگ‌نمایی
+179|Fractional and negative enlargements|بزرگ‌نمایی کسری و منفی
+180|Scaling area and volume|مقیاس‌بندی مساحت و حجم
+181|Practice questions: Combinations of transformations|پرسش‌های تمرینی: ترکیب تبدیل‌ها
+182|Scale drawings|نقشه‌های مقیاس‌دار
+183|Bearings|زاویهٔ مسیر (بیرینگ)
+184|Constructing perpendicular lines|رسم خطوط عمود
+185|Constructing angles|رسم زاویه‌ها
+186|Loci|مکان هندسی
+187|Practice questions: Using loci|پرسش‌های تمرینی: استفاده از مکان هندسی
+188|Congruent and similar shapes|شکل‌های همنهشت و متشابه
+189|Congruent triangles|مثلث‌های همنهشت
+190|Similar triangles|مثلث‌های متشابه
+191|Practice questions: Similarity and congruence|پرسش‌های تمرینی: تشابه و همنهشتی
+192|Constructing triangles|رسم مثلث‌ها
+193|Circle theorems 1|قضیه‌های دایره ۱
+194|Circle theorems 2|قضیه‌های دایره ۲`,
+10:`196|Pythagoras’s theorem|قضیهٔ فیثاغورس
+197|Trigonometry|مثلثات
+198|Sine, cosine, and tangent|سینوس، کسینوس و تانژانت
+199|Finding lengths and angles|یافتن طول‌ها و زاویه‌ها
+200|Special angles|زاویه‌های خاص
+201|The sine rule|قانون سینوس‌ها
+202|The cosine rule|قانون کسینوس‌ها
+203|Area of a triangle|مساحت مثلث
+204|Practice question: Using trigonometry|پرسش تمرینی: استفاده از مثلثات
+205|Angles of elevation and depression|زاویه‌های ارتفاع و انخفاض
+206|Pythagoras in 3-D|فیثاغورس در سه‌بعد
+207|Practice question: 3-D trigonometry|پرسش تمرینی: مثلثات سه‌بعدی`,
+11:`209|Probability scale|مقیاس احتمال
+210|Calculating probability|محاسبهٔ احتمال
+211|Mutually exclusive events|پیشامدهای ناسازگار
+212|Counting outcomes|شمارش برآمدها
+213|Probability of two events|احتمال دو پیشامد
+214|Tree diagrams|نمودارهای درختی
+215|Conditional probability|احتمال شرطی
+216|Conditional probability tables|جدول‌های احتمال شرطی
+217|Venn diagrams|نمودارهای ون
+218|Venn diagrams and probability|نمودارهای ون و احتمال
+219|Relative frequency|فراوانی نسبی
+220|Frequency trees|درخت‌های فراوانی
+221|Probability distributions|توزیع‌های احتمال`,
+12:`223|Statistical inquiry|پژوهش آماری
+224|Types of data|انواع داده
+225|Populations and samples|جامعه و نمونه
+226|Frequency tables|جدول‌های فراوانی
+227|Bar charts|نمودارهای میله‌ای
+228|Pictograms|نمودارهای تصویری
+229|Line graphs|نمودارهای خطی
+230|Pie charts|نمودارهای دایره‌ای
+231|Mean, median, mode, and range|میانگین، میانه، نما و دامنه
+232|Frequency tables and averages|جدول‌های فراوانی و میانگین‌ها
+234|Standard deviation|انحراف معیار
+235|Practice question: Using standard deviation|پرسش تمرینی: استفاده از انحراف معیار
+236|Cumulative frequency|فراوانی تجمعی
+237|Quartiles|چارک‌ها
+238|Histograms|هیستوگرام‌ها
+239|Drawing histograms|رسم هیستوگرام
+240|Time series|سری‌های زمانی
+241|Box plots|نمودارهای جعبه‌ای
+242|Practice questions: Comparing distributions|پرسش‌های تمرینی: مقایسهٔ توزیع‌ها
+243|Scatter graphs|نمودارهای پراکندگی
+244|Lines of best fit|خط برازش`,
+13:`246|Distance-time graphs|نمودارهای مسافت–زمان
+247|Speed-time graphs|نمودارهای سرعت–زمان
+248|Area under a curve|مساحت زیر منحنی
+249|Gradient of a curve|شیب منحنی
+250|Linear real-life graphs|نمودارهای خطی زندگی واقعی
+251|Non-linear real-life graphs|نمودارهای غیرخطی زندگی واقعی
+252|Domain and range of a function|دامنه و برد تابع
+254|Cubic graphs|نمودارهای درجه سوم
+255|Reciprocal graphs|نمودارهای وارون
+256|Exponential graphs|نمودارهای نمایی
+258|Trigonometric graphs|نمودارهای مثلثاتی
+260|Transformations of graphs|تبدیل نمودارها
+262|Equation of a circle|معادلهٔ دایره`,
+14:`265|Number sequences|دنباله‌های عددی
+266|Term-to-term rule|قاعدهٔ جمله به جمله
+267|Position-to-term rule|قاعدهٔ جایگاه به جمله
+268|Finding the nth term|یافتن جملهٔ n‌ام
+269|The nth term formula|فرمول جملهٔ n‌ام
+270|Arithmetic pattern sequences|دنباله‌های الگوی حسابی
+271|Arithmetic series|سری حسابی
+272|Square and cube number sequences|دنباله‌های عددهای مربع و مکعب
+273|The triangular number sequence|دنبالهٔ عددهای مثلثی
+274|Quadratic sequences|دنباله‌های درجه دوم
+276|Geometric sequences|دنباله‌های هندسی
+278|The Fibonacci sequence|دنبالهٔ فیبوناچی`};
+const sec=n=>T[n].split('\n').map(l=>{const [p,en,fa]=l.split('|');return {p:+p,t:B(fa,en)}});
+const NEW=[[4,'اندازه‌گیری','Measure','#ff5a36'],[5,'آشنایی با جبر','Introducing algebra','#2f6fe4'],[6,'توان‌ها و محاسبات','Powers and calculations','#7a4cc2'],[7,'معادله‌ها و نمودارها','Equations and graphs','#e0408a'],[8,'نسبت و تناسب','Ratio and proportion','#a23aa8'],[9,'هندسه','Geometry','#8cb82a'],[10,'مثلثات','Trigonometry','#ef8a1f'],[11,'احتمال','Probability','#1f9aa8'],[12,'آمار','Statistics','#4a56c9'],[13,'نمودارهای بیشتر','Further graphs','#e8467c'],[14,'دنباله‌ها','Sequences','#c43a8a']];
+const L=window.CHS;
+const c2=L.find(x=>x.n===2);if(c2)c2.sec=sec(2);
+NEW.forEach(([n,fa,en,c])=>L.push({t:B(fa,en),n,c,soon:true,sec:sec(n)}));
+}
+
+</script>
+<script>
+{
+/* ===== فصل ۵: آشنایی با جبر (بخش ۱: صفحه‌های ۹۵ تا ۱۰۵) ===== */
+const CHX=window.CHS.find(x=>x.n===5),CH5=CHX.t;
+CHX.soon=false;CHX.sec=CHX.sec.filter(x=>x.p>=106);CHX.bg=['#2f6fe4','#8cb82a','#35b6c9'];
+document.head.insertAdjacentHTML('beforeend',`<style>
+.al i{font-family:'Times New Roman',Cambria,serif;font-style:italic;font-weight:700;padding:0 .02em}
+svg .al{font-family:'Times New Roman',Cambria,serif;font-style:italic}
+.math.al{font-variant-numeric:normal}
+.al sup{font-size:.65em;line-height:0}
+.alx{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;direction:ltr;margin:12px 0}
+.tile{min-width:70px;height:62px;padding:0 12px;border-radius:14px;border:0;color:#fff;font:700 24px var(--font);cursor:pointer;background:linear-gradient(145deg,var(--t),color-mix(in srgb,var(--t),#000 30%));box-shadow:0 6px 0 color-mix(in srgb,var(--t),#000 50%),0 12px 22px #0003;transition:transform .15s}
+.tile:hover,.tile.on{transform:translateY(-5px)}.tile.on{outline:3px solid var(--amber)}
+.ln{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;direction:ltr;font-size:26px;font-weight:800;margin:10px 0}
+.tg{padding:2px 12px;border-radius:12px;border:2px solid var(--t);background:color-mix(in srgb,var(--t),transparent 82%)}
+.wide{width:220px!important}
+</style>`);
+/* ---------- ابزارها ---------- */
+const X=s=>String(s).replace(/([a-z])|\^(\d+)|-/g,(m,l,p)=>l?`<i>${l}</i>`:p?`<sup>${p}</sup>`:'−');
+const M=s=>`<span class="math al">${X(s)}</span>`;
+const BIG=s=>`<span class="big math al">${X(s)}</span>`;
+const COL=['#e0405a','#2f6fe4','#d99a00','#3f9b4b','#8a55c8','#0b95a6'];
+const gg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};
+const term=(c,k)=>k===''?String(c):(c===1?'':c===-1?'-':c)+k;
+/* list of [coef,key] → "3x^2 - x + 2" */
+const poly=a=>{const L=a.filter(t=>t[0]);return L.length?L.map(([c,k],i)=>i===0?term(c,k):(c<0?' - ':' + ')+term(Math.abs(c),k)).join(''):'0'};
+const par=n=>n<0?`(${n})`:String(n);
+const sgn=n=>n<0?`- ${-n}`:`+ ${n}`;
+const lin=(p,q)=>poly([[p,'x'],[q,'']]);
+const br=(p,q)=>`(${lin(p,q)})`;
+const quad=(a,b,c)=>poly([[a,'x^2'],[b,'x'],[c,'']]);
+/* "3x+7-x^2+2ab" → [{c,k}] یا null */
+const parseP=s=>{s=String(s).replace(/[−–]/g,'-').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s+/g,'').toLowerCase();if(!s||s.length>80)return null;
+ const re=/([+-]?)(\d{0,4})((?:[a-z](?:\^\d)?)*)/y,out=[];let i=0;
+ while(i<s.length){re.lastIndex=i;const m=re.exec(s);if(!m||(!m[2]&&!m[3])||(i>0&&!m[1]))return null;i=re.lastIndex;
+  const pw={};(m[3].match(/[a-z](\^\d)?/g)||[]).forEach(f=>{pw[f[0]]=(pw[f[0]]||0)+(f.length>1?+f[2]:1)});
+  const k=Object.keys(pw).sort().filter(l=>pw[l]).map(l=>l+(pw[l]>1?'^'+pw[l]:'')).join('');
+  out.push({c:(m[1]==='-'?-1:1)*(m[2]===''?1:+m[2]),k,pw})}
+ return out};
+const collect=T=>{const m=new Map();T.forEach(t=>m.set(t.k,(m.get(t.k)||0)+t.c));return[...m].map(([k,c])=>[c,k])};
+const wire=(c,fn)=>{c.querySelectorAll('input,select').forEach(i=>i.oninput=fn);fn()};
+const V=(c,id)=>q(c,'#'+id).value.trim();
+const N=(c,id)=>+V(c,id);
+const sl=(id,label,min,max,val)=>`<label for="${id}">${label}</label><input id="${id}" type="range" min="${min}" max="${max}" value="${val}" style="width:150px"><b class="math" id="${id}v">${val}</b>`;
+const show=(c,...ids)=>ids.forEach(i=>q(c,'#'+i+'v').textContent=V(c,i));
+const chips=(c,sel,list,fn)=>{const h=q(c,sel);h.innerHTML=list.map((x,i)=>`<button class="chip" data-i="${i}">${X(x.l)}</button>`).join('');
+ h.querySelectorAll('button').forEach(b=>b.onclick=()=>{h.querySelectorAll('button').forEach(z=>z.classList.toggle('on',z===b));fn(list[+b.dataset.i]);sparkEl(b)})};
+const stepsL=(el,a,k)=>{el.innerHTML=a.map((s,i)=>`<li class="${k==null||i<k?'on':''}">${s}</li>`).join('')};
+const T_=(fa,en)=>tr(B(fa,en));
+const rect=(x,y,w,h,col,label,op)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${col}" fill-opacity="${op??.35}" stroke="${col}" stroke-width="2"/>`+(label&&w>14&&h>14?`<text x="${x+w/2}" y="${y+h/2+6}" text-anchor="middle" font-size="${Math.min(20,w*.55,h*.8)}" font-weight="700">${label}</text>`:'');
+const txt=(x,y,t,fs)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${fs||16}" font-weight="700">${t}</text>`;
+const svg=(w,h,body,max)=>`<svg viewBox="0 0 ${w} ${h}" width="100%" style="direction:ltr;display:block;margin:8px auto;max-width:${max||w}px">${body}</svg>`;
+const I=l=>`<tspan class="al">${l}</tspan>`;
+
+/* ========== 1. جمله‌های جبری ========== */
+reg({id:'terms',chT:CH5,c:'#2f6fe4',ic:'x',t:B('جمله‌های جبری','Algebraic terms'),
+ d:B('در جبر به‌جای عددی که نمی‌دانیم یا تغییر می‌کند، حرف می‌گذاریم. هر عدد، حرف یا ضربِ آن‌ها یک «جمله» است.','Algebra puts a letter in place of a number we do not know, or one that changes. A number, a letter, or a product of them is called a term.'),
+ f:[B('حرفی که مقدارش معلوم نیست یا عوض می‌شود «متغیر» است؛ عدد تنها «ثابت» است.','A letter whose value is unknown or can change is a variable; a plain number is a constant.'),
+  B(`عددِ پشت حرف «ضریب» است: در ${M('3n')} ضریب ۳ است.`,`The number in front of a letter is its coefficient: in ${M('3n')} it is 3.`),
+  B('قانون‌های حساب برای جمله‌ها هم درست است.','The rules of arithmetic work for terms too.')],
+ run(v){
+  const L=[['2','2',B('فقط یک عدد است، پس جملهٔ ثابت است.','Just a number, so it is a constant term.')],
+   ['x','x',B('یک متغیر. ضریبش ۱ است که نوشته نمی‌شود.','A variable. Its coefficient is 1, which we do not write.')],
+   ['-5','-5',B('ثابتِ منفی. علامت منها جزو خود جمله است.','A negative constant. The minus sign belongs to the term.')],
+   ['3n','3 × n = n + n + n',B('ضریب ۳ و متغیر n. عدد همیشه اول نوشته می‌شود.','Coefficient 3, variable n. The number is always written first.')],
+   ['9tu','9 × t × u',B('ضرب عدد در دو متغیر. حرف‌ها به ترتیب الفبا می‌آیند.','A number times two variables. Letters go in alphabetical order.')],
+   ['ab','a × b',B('علامت ضرب بین حرف‌ها نوشته نمی‌شود.','We leave out the multiplication sign between letters.')],
+   ['y^2','y × y',B('y در خودش ضرب شده است.','y multiplied by itself.')],
+   ['c/2','c ÷ 2',B('تقسیم را به شکل کسر می‌نویسند.','Division is written as a fraction.')],
+   ['4b/c','4 × b ÷ c',B('ضرب و تقسیم با هم، در یک جمله.','Multiplying and dividing together in one term.')]];
+  const fr=s=>s.includes('/')?`<span class="fr"><span>${X(s.split('/')[0])}</span><span>${X(s.split('/')[1])}</span></span>`:X(s);
+  const c=card(v,B('مکعب‌های جمله','Term blocks'),`<p>${T_('روی هر مکعب بزنید تا ببینید چه معنایی دارد.','Tap a block to see what it means.')}</p><div class="alx al" id="bx"></div><div class="ln al" id="m"></div><div class="note" id="t"></div>`);
+  q(c,'#bx').innerHTML=L.map((x,i)=>`<button class="tile" data-i="${i}" style="--t:${COL[i%6]}">${fr(x[0])}</button>`).join('');
+  const bs=c.querySelectorAll('.tile'),pick=i=>{bs.forEach((b,j)=>b.classList.toggle('on',i===j));q(c,'#m').innerHTML=`<span class="math">${fr(L[i][0])}</span>${L[i][1]!==L[i][0]?`<span>=</span><span class="math">${X(L[i][1])}</span>`:''}`;q(c,'#t').textContent=tr(L[i][2])};
+  bs.forEach(b=>b.onclick=()=>{pick(+b.dataset.i);sparkEl(b)});pick(3);
+  const g=card(v,B('جمله‌ساز','Term builder'),`<p>${T_('ضریب و توان‌ها را تغییر دهید و ببینید ریاضی‌دان‌ها آن را چگونه کوتاه می‌نویسند.','Change the coefficient and powers and see how mathematicians write it briefly.')}</p><div class="row">${sl('k',T_('ضریب','Coefficient'),-9,9,3)}</div><div class="row">${sl('a',T_('توان a','Power of a'),0,3,1)}${sl('b',T_('توان b','Power of b'),0,3,2)}</div><div class="ln al" id="o"></div><div class="note" id="n"></div>`);
+  wire(g,()=>{show(g,'k','a','b');const k=N(g,'k'),a=N(g,'a'),b=N(g,'b');
+   const f=[String(k<0?`(${k})`:k),...Array(a).fill('a'),...Array(b).fill('b')];const key=(a?'a'+(a>1?'^'+a:''):'')+(b?'b'+(b>1?'^'+b:''):''),r=k===0?'0':term(k,key);
+   q(g,'#o').innerHTML=`<span class="math">${X(f.join(' × '))}</span><span>=</span><b style="color:var(--mct)" class="math">${X(r)}</b>`;
+   const n=[];if(k===0)n.push(T_('هر چیزی ضرب در صفر، صفر است.','Anything times zero is zero.'));else{if(Math.abs(k)===1&&key)n.push(T_('ضریب ۱ نوشته نمی‌شود.','A coefficient of 1 is not written.'));if(k<0)n.push(T_('علامت منفی جلوی جمله می‌آید.','The minus sign goes in front of the term.'));if(!key)n.push(T_('بدون حرف: جملهٔ ثابت.','No letters: a constant term.'));else n.push(T_('علامت × حذف می‌شود و ضرب تکراری با توان نوشته می‌شود.','The × signs are dropped and repeated factors become powers.'))}
+   q(g,'#n').textContent=n.join(' ')})}});
+
+/* ========== 2. عبارت‌ها ========== */
+reg({id:'expr',chT:CH5,c:'#3f9b4b',ic:'x+y',t:B('عبارت‌های جبری','Expressions'),
+ d:B('چند جمله که با + یا − کنار هم بیایند یک «عبارت» می‌سازند. عبارت علامت مساوی ندارد. با جمع کردن جمله‌های متشابه آن را ساده می‌کنیم.','Terms joined by + or − make an expression. It has no equals sign. We simplify it by collecting like terms.'),
+ f:[B('جمله‌های متشابه دقیقاً همان حرف‌ها را <b>با همان توان‌ها</b> دارند.','Like terms have exactly the same letters <b>with the same powers</b>.'),
+  B(`${M('2ab')} و ${M('-5ab')} متشابه‌اند، ولی ${M('x')} و ${M('x^2')} نه.`,`${M('2ab')} and ${M('-5ab')} are like terms, but ${M('x')} and ${M('x^2')} are not.`),
+  B('علامتِ پیش از هر جمله مالِ همان جمله است.','The sign in front of a term belongs to that term.')],
+ run(v){
+  const c=card(v,B('جمع کردن جمله‌های متشابه','Collect like terms'),`<div class="chips" id="ex"></div><div class="row" style="justify-content:center"><input id="e" class="wide" value="3x + 7 - x + 2ab - 2 + y - 5ab" style="width:min(100%,460px)!important" aria-label="expression"></div><div class="ln al" id="a"></div><div class="ln al" id="g"></div><div class="ln al" id="r"></div><div class="note" id="t"></div>${`<p class="hint">${T_('عبارت خودتان را بنویسید. برای توان از ^ استفاده کنید، مثل x^2. روی هر جمله بزنید تا متشابه‌هایش روشن شوند.','Type your own expression. Use ^ for powers, like x^2. Tap a term to light up its like terms.')}</p>`}`);
+  const draw=()=>{const T=parseP(V(c,'e'));if(!T){q(c,'#a').innerHTML=q(c,'#g').innerHTML=q(c,'#r').innerHTML='';q(c,'#t').innerHTML=`<span class="bad">${T_('عبارت خوانده نشد. مثال: 4a + 2b - a','Could not read that. Example: 4a + 2b - a')}</span>`;return}
+   const keys=[...new Set(T.map(t=>t.k))],col=k=>COL[keys.indexOf(k)%6];
+   q(c,'#a').innerHTML=T.map((t,i)=>`<button class="tile" data-k="${t.k}" style="--t:${col(t.k)}">${X((t.c<0?'- ':i?'+ ':'')+term(Math.abs(t.c),t.k))}</button>`).join('');
+   q(c,'#g').innerHTML=keys.map(k=>`<span class="tg math" style="--t:${col(k)}">${X(T.filter(t=>t.k===k).map((t,i)=>(t.c<0?(i?' - ':'-'):(i?' + ':''))+term(Math.abs(t.c),t.k)).join(''))}</span>`).join('');
+   const R_=collect(T);q(c,'#r').innerHTML=`<span>=</span><b class="math" style="color:var(--mct)">${X(poly(R_))}</b>`;
+   q(c,'#t').textContent=T_(`${T.length} جمله در ${keys.length} گروهِ متشابه.`,`${T.length} terms in ${keys.length} groups of like terms.`);
+   c.querySelectorAll('#a .tile').forEach(b=>b.onclick=()=>{c.querySelectorAll('#a .tile').forEach(z=>z.classList.toggle('on',z.dataset.k===b.dataset.k));sparkEl(b)})};
+  chips(c,'#ex',[{l:'3n + 2x'},{l:'4 + 3 - 1'},{l:'7ab - y + 12'},{l:'2x + 5y - y + 6z - 2'},{l:'x^2 + 3x - x^2 + x'}],z=>{q(c,'#e').value=z.l;draw()});
+  q(c,'#e').oninput=draw;draw()}});
+
+/* ========== 3. جانشینی ========== */
+reg({id:'subst',chT:CH5,c:'#d99a00',ic:'x=8',t:B('جانشینی','Substitution'),
+ d:B('اگر مقدار حرف‌ها را بدانیم، عدد را جای حرف می‌گذاریم و حاصل عبارت را حساب می‌کنیم.','When we know what the letters stand for, we put the numbers in their place and work out the value.'),
+ f:[B('هر جا یک حرف تکرار شده، همان عدد را بگذارید.','Every copy of the same letter gets the same number.'),
+  B(`${M('3x')} یعنی ${M('3 × x')}؛ پس اگر ${M('x = 8')} باشد حاصل ۲۴ است، نه ۳۸.`,`${M('3x')} means ${M('3 × x')}, so with ${M('x = 8')} it is 24, not 38.`),
+  B('بعد از جانشینی، ترتیب عملیات را رعایت کنید.','After substituting, follow the order of operations.')],
+ run(v){
+  const P=n=>n<0?`(${n})`:`${n}`;
+  const EX=[{l:'3x',f:x=>3*x,s:x=>[`3 × ${P(x)}`]},
+   {l:'x - 3y + 5',f:(x,y)=>x-3*y+5,s:(x,y)=>[`${x} - 3 × ${P(y)} + 5`,`${x} - ${P(3*y)} + 5`]},
+   {l:'2xy + y',f:(x,y)=>2*x*y+y,s:(x,y)=>[`2 × ${P(x)} × ${P(y)} + ${P(y)}`,`${2*x*y} + ${P(y)}`]},
+   {l:'x^2 - y^2',f:(x,y)=>x*x-y*y,s:(x,y)=>[`${P(x)}^2 - ${P(y)}^2`,`${x*x} - ${y*y}`]},
+   {l:'4(x + y)',f:(x,y)=>4*(x+y),s:(x,y)=>[`4 × (${x} + ${P(y)})`,`4 × ${P(x+y)}`]}];
+  let e=EX[1];
+  const c=card(v,B('ماشین جانشینی','Substitution machine'),`<div class="chips" id="ex"></div><div class="row">${sl('x',M('x')+' =',-10,10,7)}${sl('y',M('y')+' =',-10,10,2)}</div><div class="ln al" id="o"></div><div class="note" id="t"></div><div class="scroll"><table class="tbl" id="tb"></table></div>`);
+  const draw=()=>{show(c,'x','y');const x=N(c,'x'),y=N(c,'y'),r=e.f(x,y);
+   q(c,'#o').innerHTML=[e.l,...e.s(x,y),String(r)].map((s,i)=>(i?'<span>=</span>':'')+`<span class="math"${i===e.s(x,y).length+1?' style="color:var(--mct)"':''}>${X(s)}</span>`).join('');
+   q(c,'#t').innerHTML=T_(`اول عددها را جای حرف‌ها می‌گذاریم، بعد ضرب و توان، و آخر جمع و تفریق.`,`Put the numbers in, then do powers and multiplication, and finally add and subtract.`);
+   const xs=[-2,-1,0,1,2,3].map(d=>d);q(c,'#tb').innerHTML=`<tr><td class="math">${M('x')}</td>${xs.map(a=>`<td class="math">${a}</td>`).join('')}</tr><tr><td class="math al">${X(e.l)}</td>${xs.map(a=>`<td class="math">${e.f(a,y)}</td>`).join('')}</tr>`};
+  chips(c,'#ex',EX,z=>{e=z;draw()});q(c,'#ex').children[1].classList.add('on');wire(c,draw)}});
+
+/* ========== 4. توان‌ها در جبر ========== */
+reg({id:'indices',chT:CH5,c:'#8a55c8',ic:'y⁴',t:B('توان‌ها در جبر','Indices in algebra'),
+ d:B('توان می‌گوید یک عدد، جمله یا عبارت چند بار در خودش ضرب شده است.','An index (power) says how many times a number, term or expression is multiplied by itself.'),
+ f:[B(`${M('z^2')} همان ${M('z × z')} است.`,`${M('z^2')} is the same as ${M('z × z')}.`),
+  B(`در ${M('ab^2')} فقط ${M('b')} به توان ۲ رسیده است.`,`In ${M('ab^2')} only ${M('b')} is squared.`),
+  B(`در ${M('(ab)^2')} هر دو حرف به توان ۲ می‌رسند.`,`In ${M('(ab)^2')} both letters are squared.`),
+  B(`عبارتی که بزرگ‌ترین توانش ۲ است «درجه دوم» نام دارد: ${M('ax^2 + bx + c')} (با ${M('a')} غیرصفر).`,`An expression whose highest power is 2 is quadratic: ${M('ax^2 + bx + c')} (with ${M('a')} not zero).`)],
+ run(v){
+  const c=card(v,B('باز کردن توان','Unpack the power'),`<div class="row">${sl('n',T_('توان','Index'),1,8,4)}</div><div class="ln al" id="o"></div>`);
+  wire(c,()=>{show(c,'n');const n=N(c,'n');q(c,'#o').innerHTML=`<span class="math" style="font-size:34px">${X('y^'+n)}</span><span>=</span><span class="math">${X(Array(n).fill('y').join(' × '))}</span>`});
+  const g=card(v,B('ab² در برابر (ab)²','ab² versus (ab)²'),`<div class="row">${sl('a',M('a')+' =',1,5,3)}${sl('b',M('b')+' =',1,5,2)}</div><div id="s"></div><div class="note" id="t"></div>`);
+  wire(g,()=>{show(g,'a','b');const a=N(g,'a'),b=N(g,'b'),u=Math.min(30,230/(a*b));let s='';
+   /* چپ: a تا مربع b×b ؛ راست: یک مربع (ab)×(ab) */
+   const gap=40,w1=a*b*u+(a-1)*4,w2=a*b*u,W=Math.max(520,w1+w2+gap+40),x0=(W-w1-gap-w2)/2,H=w2+60;
+   for(let i=0;i<a;i++)for(let r=0;r<b;r++)for(let k=0;k<b;k++)s+=rect(x0+i*(b*u+4)+k*u,H-35-(r+1)*u,u,u,COL[i%6]);
+   const x1=x0+w1+gap;for(let r=0;r<a*b;r++)for(let k=0;k<a*b;k++)s+=rect(x1+k*u,H-35-(r+1)*u,u,u,COL[(Math.floor(k/b)+Math.floor(r/b)*a)%6]);
+   s+=txt(x0+w1/2,H-10,`${I('a')}${I('b')}² = ${a*b*b}`)+txt(x1+w2/2,H-10,`(${I('a')}${I('b')})² = ${(a*b)**2}`);
+   q(g,'#s').innerHTML=svg(W,H,s,640);
+   q(g,'#t').innerHTML=`${M(`ab^2 = a × b × b = ${a} × ${b} × ${b} = ${a*b*b}`)}<br>${M(`(ab)^2 = a × a × b × b = ${a} × ${a} × ${b} × ${b} = ${(a*b)**2}`)}`})}});
+
+/* ========== 5. باز کردن پرانتز ========== */
+reg({id:'expand',chT:CH5,c:'#0b95a6',ic:'( )',t:B('باز کردن پرانتز','Expanding brackets'),
+ d:B('باز کردن پرانتز یعنی عددِ بیرون را در تک‌تک جمله‌های داخل ضرب کنیم.','Expanding means multiplying the value outside by every term inside the brackets.'),
+ f:[B('هیچ جمله‌ای داخل پرانتز جا نماند.','Do not miss any term inside the brackets.'),
+  B('منفی × مثبت = منفی و منفی × منفی = مثبت.','Negative × positive = negative, and negative × negative = positive.'),
+  B(`منهای تنها پیش از پرانتز یعنی ضرب در ۱−: ${M('a - (b + 2) = a - b - 2')}`,`A lone minus before brackets means × −1: ${M('a - (b + 2) = a - b - 2')}`)],
+ run(v){
+  const c=card(v,B('مساحت یک مستطیل، دو جور','One rectangle, two ways'),`<div class="row">${sl('k',T_('عرض','Width'),1,6,2)}${sl('x',M('x')+' =',1,8,5)}${sl('y',M('y')+' =',1,8,3)}</div><button class="btn" id="cut">${T_('✂ بریدن / چسباندن','✂ Cut / join')}</button><div id="s"></div><div class="ln al" id="o"></div><div class="note" id="t"></div>`);
+  let cut=false;const draw=()=>{show(c,'k','x','y');const k=N(c,'k'),x=N(c,'x'),y=N(c,'y'),u=30,g=cut?34:0,w=(x+y)*u,h=k*u,x0=(540-w-g)/2;
+   let s=rect(x0,34,x*u,h,COL[2],`${k===1?'':k}${I('x')}`)+rect(x0+x*u+g,34,y*u,h,COL[1],`${k===1?'':k}${I('y')}`)+txt(x0+x*u/2,24,I('x'))+txt(x0+x*u+g+y*u/2,24,I('y'))+txt(x0-16,34+h/2+6,k);
+   q(c,'#s').innerHTML=svg(540,h+44,s);
+   q(c,'#o').innerHTML=M(`${k===1?'':k}(x + y) = ${k===1?'':k}x + ${k===1?'':k}y`);
+   q(c,'#t').innerHTML=T_('عددها: ','With the numbers: ')+M(`${k} × (${x} + ${y}) = ${k*x} + ${k*y} = ${k*(x+y)}`)};
+  q(c,'#cut').onclick=()=>{cut=!cut;draw();sparkEl(q(c,'#cut'))};wire(c,draw);
+  const g=card(v,B('علامت‌ها، قدم‌به‌قدم','Signs, step by step'),`<div class="row"><span class="fin al" style="font-size:24px;font-weight:800"><input id="k" type="number" min="-9" max="9" value="-3" style="width:80px"><span>(</span><input id="p" type="number" min="-9" max="9" value="2" style="width:80px"><i>b</i><select id="o"><option value="1">+</option><option value="-1">−</option></select><input id="r" type="number" min="0" max="9" value="4" style="width:80px"><span>)</span></span></div><div id="s"></div><div id="st"></div><ol class="steps" id="l"></ol>`);
+  let A=[];const st=stepper(q(g,'#st'),i=>stepsL(q(g,'#l'),A,i));
+  wire(g,()=>{const k=N(g,'k'),p=N(g,'p'),r=N(g,'o')*N(g,'r');if(![k,p,r].every(z=>Number.isInteger(z)&&Math.abs(z)<=9)){A=[];st.set(0,0);return}
+   q(g,'#s').innerHTML=svg(320,96,`<path d="M62 58 Q100 8 140 54" fill="none" stroke="${COL[0]}" stroke-width="3"/><path d="M62 58 Q140 -20 228 54" fill="none" stroke="${COL[1]}" stroke-width="3"/>`+txt(62,82,k,26)+txt(95,82,'(',26)+txt(140,82,`${p}${I('b')}`,26)+txt(228,82,`${r<0?'−':'+'} ${Math.abs(r)}`,26)+txt(272,82,')',26),360);
+   const a=k*p,b=k*r;A=[M(`${par(k)} × ${p<0?`(${p}b)`:`${p}b`} = ${term(a,'b')||0}`),M(`${par(k)} × ${par(r)} = ${b}`),T_('نتیجه: ','Result: ')+M(`${k}(${poly([[p,'b'],[r,'']])}) = ${poly([[a,'b'],[b,'']])}`)];st.set(3,0)})}});
+
+/* ========== 6. بسط درجه دوم ========== */
+reg({id:'quadx',chT:CH5,c:'#e0405a',ic:'x²',t:B('بسط عبارت‌های درجه دوم','Expanding quadratics'),
+ d:B('برای ضرب دو پرانتز، هر جملهٔ پرانتز اول را در هر جملهٔ پرانتز دوم ضرب و سپس متشابه‌ها را جمع کنید.','To multiply two brackets, multiply each term in the first by each term in the second, then collect like terms.'),
+ f:[B('دو جمله × دو جمله = چهار حاصل‌ضرب.','Two terms × two terms = four products.'),
+  B(`اگر متغیر در هر دو پرانتز باشد، ${M('x^2')} پیدا می‌شود.`,`If the unknown is in both brackets, you get ${M('x^2')}.`),
+  B(`شکل استاندارد: ${M('ax^2 + bx + c')}`,`Standard form: ${M('ax^2 + bx + c')}`)],
+ run(v){
+  const c=card(v,B('مستطیلِ دو پرانتز','The two-bracket rectangle'),`<div class="row">${sl('a',M('a')+' =',-6,6,2)}${sl('b',M('b')+' =',-6,6,1)}</div><div class="ln al" id="h"></div><div id="s"></div><div id="st"></div><ol class="steps" id="l"></ol><p class="hint">${T_('وقتی عددها مثبت‌اند شکل، مساحت واقعی است؛ با عدد منفی، همان جدول ضرب را می‌بینید.','With positive numbers the picture is a true area; with negative numbers it becomes a multiplication grid.')}</p>`);
+  let A=[],a=2,b=1;const pic=i=>{const area=a>=0&&b>=0,X0=130,xw=170,aw=area?a*24:100,bh=area?b*24:70,cells=[[0,0,xw,xw,'x^2',`${I('x')}²`,COL[2]],[0,xw,xw,bh,term(b,'x')||'0',term(b,I('x'))||'0',COL[0]],[xw,0,aw,xw,term(a,'x')||'0',term(a,I('x'))||'0',COL[3]],[xw,xw,aw,bh,String(a*b),a*b,COL[1]]];
+   let s='';cells.forEach((z,j)=>{const on=i>j;s+=rect(X0+z[0],34+z[1],z[2],z[3],z[6],on?String(z[5]).replace(/-/g,'−'):'',on?.45:.08)});
+   s+=txt(X0+xw/2,24,I('x'))+(aw?txt(X0+xw+aw/2,24,String(a).replace('-','−')):'')+txt(X0-22,34+xw/2,I('x'))+(bh?txt(X0-22,34+xw+bh/2+6,String(b).replace('-','−')):'');
+   q(c,'#s').innerHTML=svg(540,34+xw+Math.max(bh,0)+10,s);stepsL(q(c,'#l'),A,i)};
+  const st=stepper(q(c,'#st'),i=>pic(i));
+  wire(c,()=>{show(c,'a','b');a=N(c,'a');b=N(c,'b');q(c,'#h').innerHTML=M(`${br(1,a)}${br(1,b)}`);
+   A=[M('x × x = x^2'),M(`x × ${par(b)} = ${term(b,'x')||0}`),M(`${par(a)} × x = ${term(a,'x')||0}`),M(`${par(a)} × ${par(b)} = ${a*b}`),T_('متشابه‌ها را جمع کنید: ','Collect like terms: ')+M(`${poly([[1,'x^2'],[b,'x'],[a,'x'],[a*b,'']])} = ${quad(1,a+b,a*b)}`)];st.set(5,0)})}});
+
+/* ========== 7. تجزیه ========== */
+reg({id:'factorise',chT:CH5,c:'#2f9e77',ic:'k( )',t:B('تجزیه (فاکتورگیری)','Factorizing'),
+ d:B('تجزیه برعکسِ باز کردن پرانتز است: عامل مشترک جمله‌ها را بیرون می‌کشیم.','Factorizing is the reverse of expanding: we take a common factor outside brackets.'),
+ f:[B('هر جمله را بر عامل مشترک تقسیم کنید؛ خارج‌قسمت‌ها داخل پرانتز می‌روند.','Divide each term by the common factor; the results go inside the brackets.'),
+  B('اگر بزرگ‌ترین عامل مشترک را بردارید، تجزیه «کامل» است.','Taking out the highest common factor factorizes it fully.'),
+  B('جواب را با باز کردن پرانتز بررسی کنید.','Check by expanding the brackets again.')],
+ run(v){
+  const c=card(v,B('بزرگ‌ترین عامل مشترک را پیدا کنید','Find the highest common factor'),`<div class="chips" id="ex"></div><div class="row" style="justify-content:center"><input id="e" class="wide" value="3ab + 6b" style="width:min(100%,360px)!important" aria-label="expression"></div><ol class="steps" id="l"></ol><div class="ln al" id="r"></div><div class="note" id="t"></div>`);
+  const draw=()=>{let T=parseP(V(c,'e'));const fail=m=>{q(c,'#l').innerHTML=q(c,'#r').innerHTML='';q(c,'#t').innerHTML=`<span class="bad">${m}</span>`};
+   if(!T)return fail(T_('عبارت خوانده نشد. مثال: 8x^2 + 12x','Could not read that. Example: 8x^2 + 12x'));
+   const P=collect(T).filter(t=>t[0]).map(([cc,k])=>({c:cc,k,pw:(T.find(t=>t.k===k)||{}).pw}));if(P.length<2)return fail(T_('دست‌کم دو جملهٔ نامتشابه بنویسید.','Enter at least two unlike terms.'));
+   let g=P.reduce((s,t)=>gg(s,t.c),0);if(P.every(t=>t.c<0))g=-g;
+   const low={};Object.keys(P[0].pw).forEach(l=>{const m=Math.min(...P.map(t=>t.pw[l]||0));if(m)low[l]=m});
+   const key=o=>Object.keys(o).sort().filter(l=>o[l]).map(l=>l+(o[l]>1?'^'+o[l]:'')).join(''),fk=key(low);
+   const inner=P.map(t=>{const o={...t.pw};Object.keys(low).forEach(l=>o[l]-=low[l]);return[t.c/g,key(o)]});
+   const fac=fk?term(g,fk):String(g),one=g===1&&!fk;
+   q(c,'#t').innerHTML=one?T_('جز ۱ عامل مشترکی ندارند؛ این عبارت با فاکتورگیری ساده‌تر نمی‌شود.','They share no factor except 1, so no common factor can be taken out.'):T_('بررسی: پرانتز را باز کنید؛ دوباره به عبارت اول می‌رسید.','Check: expand the brackets and you get the original expression back.');
+   stepsL(q(c,'#l'),[T_('ب.م.م ضریب‌ها: ','HCF of the coefficients: ')+M(String(Math.abs(g))),T_('حرف‌های مشترک (با کوچک‌ترین توان): ','Shared letters (lowest power): ')+(fk?M(fk):T_('ندارد','none')),T_('هر جمله را تقسیم کنید: ','Divide each term: ')+P.map((t,i)=>M(`${term(t.c,t.k)} ÷ ${g<0?`(${fac})`:fac} = ${term(inner[i][0],inner[i][1])}`)).join(' ، ')]);
+   q(c,'#r').innerHTML=`<span class="math">${X(poly(P.map(t=>[t.c,t.k])))}</span><span>=</span><b class="math" style="color:var(--mct)">${X(one?poly(inner):`${g===-1&&!fk?'-':fac}(${poly(inner)})`)}</b>`};
+  chips(c,'#ex',[{l:'2x + 2y'},{l:'-6 - 8a'},{l:'3ab + 6b'},{l:'12x^2 - 18x'},{l:'5pq + 10p - 15p^2'}],z=>{q(c,'#e').value=z.l;draw()});q(c,'#e').oninput=draw;draw();
+  const g=card(v,B('چیدن در ردیف‌های مساوی','Arrange into equal rows'),`<p>${T_(`${M('12x + 18')} را داریم: ۱۲ نوار ${M('x')} و ۱۸ مربعِ یک‌واحدی. تعداد ردیف‌ها را انتخاب کنید.`,`We have ${M('12x + 18')}: 12 strips of ${M('x')} and 18 unit squares. Choose a number of rows.`)}</p><div class="row">${sl('k',T_('تعداد ردیف','Rows'),1,9,2)}</div><div id="s"></div><div class="note" id="t"></div>`);
+  wire(g,()=>{show(g,'k');const k=N(g,'k'),ok=12%k===0&&18%k===0;let s='',W=560,H=60;
+   if(ok){const a=12/k,b=18/k,u=Math.min(30,520/(a*2.2+b)),x0=(W-(a*2.2+b)*u)/2;for(let r=0;r<k;r++){for(let i=0;i<a;i++)s+=rect(x0+i*2.2*u,10+r*(u+4),2.2*u-2,u,COL[1],I('x'));for(let i=0;i<b;i++)s+=rect(x0+a*2.2*u+i*u,10+r*(u+4),u-2,u,COL[2],'1')}H=20+k*(u+4)}
+   q(g,'#s').innerHTML=ok?svg(W,H,s):'';
+   q(g,'#t').innerHTML=ok?`${M(`12x + 18 = ${k===1?'1':k}(${lin(12/k,18/k)})`)} ${k===6?'✅ '+T_('۶ بزرگ‌ترین عامل مشترک است: تجزیهٔ کامل.','6 is the highest common factor: fully factorized.'):T_('درست است، ولی هنوز می‌شود ردیف بیشتری ساخت.','Correct, but you can still make more rows.')}`:`<span class="bad">${T_(`با ${k} ردیفِ مساوی نمی‌شود؛ ${k} عامل مشترک ۱۲ و ۱۸ نیست.`,`${k} equal rows do not work: ${k} is not a common factor of 12 and 18.`)}</span>`})}});
+
+/* ========== 8. تجزیهٔ درجه دوم ========== */
+reg({id:'quadf',chT:CH5,c:'#c2527a',ic:'( )( )',t:B('تجزیهٔ عبارت‌های درجه دوم','Factorizing quadratics'),
+ d:B('بعضی عبارت‌های درجه دوم را می‌توان به ضرب دو پرانتز تبدیل کرد. اول با کاشی‌ها مستطیل بسازید، بعد راه عددی را یاد بگیرید.','Some quadratics can be written as two brackets multiplied together. First build a rectangle with tiles, then learn the number method.'),
+ f:[B(`برای ${M('x^2 + bx + c')} دو عدد بیابید که جمعشان ${M('b')} و ضربشان ${M('c')} باشد.`,`For ${M('x^2 + bx + c')}, find two numbers with sum ${M('b')} and product ${M('c')}.`),
+  B('با باز کردن پرانتزها جواب را بررسی کنید.','Check by expanding the brackets.'),
+  B('همهٔ عبارت‌های درجه دوم با عدد صحیح تجزیه نمی‌شوند.','Not every quadratic factorizes with whole numbers.')],
+ run(v){
+  const c=card(v,B('کاشی‌ها را مستطیل کنید','Make the tiles into a rectangle'),`<div class="chips" id="ex"></div><div class="row">${sl('p',T_('چند نوار x سمت راست باشد؟','How many x-strips go on the right?'),0,5,0)}</div><div id="s"></div><div class="note" id="t"></div><p class="hint">${T_('بقیهٔ نوارها زیر مربع می‌روند. مستطیل وقتی کامل است که مربع‌های ۱×۱ دقیقاً گوشه را پر کنند.','The other strips go under the square. The rectangle is complete when the 1×1 squares exactly fill the corner.')}</p>`);
+  let E_={b:3,c:2};const draw=()=>{show(c,'p');const{b,c:cc}=E_,p=Math.min(N(c,'p'),b),r=b-p,S0=150,u=26,x0=110,need=p*r;
+   let s=rect(x0,30,S0,S0,COL[2],`${I('x')}²`);for(let i=0;i<p;i++)s+=rect(x0+S0+i*u,30,u,S0,COL[1],I('x'));for(let i=0;i<r;i++)s+=rect(x0,30+S0+i*u,S0,u,COL[1],I('x'));
+   let n=0;for(let y=0;y<r;y++)for(let x=0;x<p;x++){s+=n<cc?rect(x0+S0+x*u,30+S0+y*u,u,u,COL[3],'1',.55):`<rect x="${x0+S0+x*u}" y="${30+S0+y*u}" width="${u}" height="${u}" fill="none" stroke="var(--bad)" stroke-dasharray="4 3"/>`;n++}
+   const extra=Math.max(0,cc-need);for(let i=0;i<extra;i++)s+=rect(440+(i%3)*u,30+Math.floor(i/3)*u,u-3,u-3,COL[3],'1',.55);if(extra)s+=txt(478,22,T_('جا مانده','left over'),12);
+   q(c,'#s').innerHTML=svg(540,30+S0+Math.max(r*u,0)+14,s);const ok=need===cc;
+   q(c,'#t').innerHTML=ok?`<span class="ok">✓</span> ${T_('مستطیل کامل شد: ','The rectangle is complete: ')}${M(`${quad(1,b,cc)} = ${br(1,p)}${br(1,r)}`)}`:T_(`گوشه ${need} خانه دارد ولی ${cc} مربع داریم.`,`The corner has ${need} spaces but we have ${cc} squares.`);
+   if(ok)sparkEl(q(c,'#t'))};
+  const pickE=z=>{E_=z;const i=q(c,'#p');i.max=z.b;i.value=0;draw()};
+  const EX=[{l:'x^2 + 3x + 2',b:3,c:2},{l:'x^2 + 5x + 6',b:5,c:6},{l:'x^2 + 6x + 8',b:6,c:8},{l:'x^2 + 7x + 12',b:7,c:12},{l:'x^2 + 6x + 9',b:6,c:9}];
+  chips(c,'#ex',EX,pickE);q(c,'#ex').children[0].classList.add('on');q(c,'#p').oninput=draw;pickE(EX[0]);
+  const g=card(v,B('بدون شکل: جمع و ضرب','Without pictures: sum and product'),`<div class="row"><span class="fin al" style="font-size:22px;font-weight:800"><span><i>x</i><sup>2</sup></span><span>+</span><input id="b" type="number" min="-20" max="20" value="3" style="width:90px"><i>x</i><span>+</span><input id="c" type="number" min="-60" max="60" value="-10" style="width:90px"></span></div><div class="ln al" id="h"></div><p>${T_('روی جفت‌عددها بزنید و جمعشان را امتحان کنید.','Tap a pair and test its sum.')}</p><div class="chips" id="pr"></div><div class="note" id="t"></div>`);
+  wire(g,()=>{const b=N(g,'b'),cc=N(g,'c');q(g,'#t').textContent='';if(!Number.isInteger(b)||!Number.isInteger(cc)||Math.abs(b)>20||Math.abs(cc)>60||!cc){q(g,'#pr').innerHTML=q(g,'#h').innerHTML='';q(g,'#t').textContent=T_('b بین منفی ۲۰ و ۲۰، و c بین منفی ۶۰ و ۶۰ (غیر صفر). اگر c صفر باشد، x را فاکتور بگیرید.','b from −20 to 20, c from −60 to 60 (not 0). If c is 0, just take out x.');return}
+   q(g,'#h').innerHTML=M(quad(1,b,cc));const P=[];for(let m=-Math.abs(cc);m<=Math.abs(cc);m++)if(m&&cc%m===0&&m<=cc/m)P.push([m,cc/m]);
+   const has=P.some(p=>p[0]+p[1]===b);
+   chips(g,'#pr',P.map(p=>({l:`${p[0]} , ${p[1]}`,p})),z=>{const[m,n]=z.p,s=m+n;q(g,'#t').innerHTML=s===b?`<span class="ok">✓</span> ${M(`${par(m)} + ${par(n)} = ${b}`)}<br>${M(`${quad(1,b,cc)} = ${br(1,m)}${br(1,n)}`)}<br>${T_('بررسی: ','Check: ')}${M(`${poly([[1,'x^2'],[n,'x'],[m,'x'],[cc,'']])} = ${quad(1,b,cc)}`)}`:`<span class="bad">✗</span> ${M(`${par(m)} + ${par(n)} = ${s}`)} ${T_(`ولی ${b} لازم است.`,`but we need ${b}.`)}${has?'':' '+T_('هیچ جفتی جواب نمی‌دهد: با عدد صحیح تجزیه نمی‌شود.','No pair works: it does not factorize with whole numbers.')}`})})}});
+
+/* ========== 9. درجه دوم دشوارتر ========== */
+reg({id:'quadh',chT:CH5,c:'#b5651d',ic:'ax²',t:B('تجزیهٔ درجه دوم دشوارتر','Harder quadratics'),
+ d:B('وقتی ضریب x² یک نیست، جفت‌عامل‌ها را در پرانتزها امتحان می‌کنیم تا جملهٔ وسط درست شود.','When the coefficient of x² is not 1, we try factor pairs in the brackets until the middle term is right.'),
+ f:[B(`اول اگر ${M('a, b, c')} عامل مشترک دارند، آن را بیرون بکشید.`,`First take out any factor shared by ${M('a, b, c')}.`),
+  B('ترتیب دو عدد مهم است؛ هر دو حالت را امتحان کنید.','The order of the two numbers matters, so try both ways round.'),
+  B(`اگر ${M('b')} و ${M('c')} هر دو مثبت‌اند، جفت‌های منفی را کنار بگذارید.`,`If ${M('b')} and ${M('c')} are both positive, ignore negative pairs.`)],
+ run(v){
+  const c=card(v,B('آزمون و خطا، هوشمندانه','Smart trial and error'),`<div class="chips" id="ex"></div><div class="row"><span class="fin al" style="font-size:22px;font-weight:800"><input id="a" type="number" min="1" max="12" value="3" style="width:80px"><span><i>x</i><sup>2</sup></span><span>+</span><input id="b" type="number" min="-60" max="60" value="11" style="width:90px"><i>x</i><span>+</span><input id="c" type="number" min="-30" max="30" value="6" style="width:80px"></span></div><div class="ln al" id="h"></div><p>${T_('یک گزینه را انتخاب کنید تا باز شود و جملهٔ وسط را ببینید.','Pick an option to expand it and check the middle term.')}</p><div class="chips" id="op"></div><div class="note" id="t"></div>`);
+  const draw=()=>{const a=N(c,'a'),b=N(c,'b'),cc=N(c,'c');q(c,'#t').textContent='';
+   if(![a,b,cc].every(Number.isInteger)||a<1||a>12||Math.abs(b)>60||!cc||Math.abs(cc)>30){q(c,'#op').innerHTML=q(c,'#h').innerHTML='';q(c,'#t').textContent=T_('a از ۱ تا ۱۲، b بین منفی ۶۰ و ۶۰، و c بین منفی ۳۰ و ۳۰ (غیر صفر).','a 1 to 12, b −60 to 60, c −30 to 30 (not 0).');return}
+   const g=gg(gg(a,b),cc),A=a/g,Bv=b/g,C=cc/g,pre=g>1?g:'';
+   q(c,'#h').innerHTML=M(quad(a,b,cc)+(g>1?` = ${g}(${quad(A,Bv,C)})`:''));
+   const O=[],seen=new Set();for(let p=A;p>=1;p--){if(A%p)continue;const r=A/p;if(p<r)continue;for(let m=-Math.abs(C);m<=Math.abs(C);m++){if(!m||C%m||(Bv>0&&C>0&&m<0)||(Bv<0&&C>0&&m>0))continue;const n=C/m,k=[`${p},${m}`,`${r},${n}`].sort().join('|');if(seen.has(k))continue;seen.add(k);O.push({p,m,r,n,l:br(p,m)+br(r,n),mid:p*n+m*r})}}
+   const has=O.some(o=>o.mid===Bv);
+   chips(c,'#op',O,o=>{const ok=o.mid===Bv;q(c,'#t').innerHTML=`${M(`${o.l} = ${quad(A,o.mid,C)}`)} ${ok?'<span class="ok">✓</span>':'<span class="bad">✗</span>'}<br>${T_('جملهٔ وسط: ','Middle term: ')}${M(`${par(o.p)}x × ${par(o.n)} + ${par(o.m)} × ${par(o.r)}x = ${term(o.mid,'x')||0}`)}`+(ok?`<br>${T_('جواب: ','Answer: ')}${M(`${quad(a,b,cc)} = ${pre}${o.l}`)}`:'')+(has?'':`<br>${T_('هیچ گزینه‌ای جملهٔ وسط را نمی‌دهد: با عدد صحیح به دو پرانتز تجزیه نمی‌شود.','No option gives the middle term: it does not split into two brackets with whole numbers.')}`)})};
+  chips(c,'#ex',[{l:'3x^2 + 11x + 6',v:[3,11,6]},{l:'2x^2 + 7x + 3',v:[2,7,3]},{l:'6x^2 - x - 2',v:[6,-1,-2]},{l:'4x^2 + 10x + 6',v:[4,10,6]}],z=>{['a','b','c'].forEach((k,i)=>q(c,'#'+k).value=z.v[i]);draw()});
+  wire(c,draw)}});
+
+/* ========== 10. تفاضل دو مربع ========== */
+reg({id:'dsq',chT:CH5,c:'#d6409f',ic:'p²−q²',t:B('تفاضل دو مربع','The difference of two squares'),
+ d:B('وقتی یک مربع کامل را از مربع کامل دیگری کم می‌کنیم، عبارت همیشه به دو پرانتز تجزیه می‌شود، حتی بدون جملهٔ x.','When one square is taken from another, the expression always factorizes into two brackets, even with no x term.'),
+ f:[B(`${M('p^2 - q^2 = (p + q)(p - q)')}`,`${M('p^2 - q^2 = (p + q)(p - q)')}`),
+  B(`مثال: ${M('9x^2 - 4 = (3x + 2)(3x - 2)')}`,`Example: ${M('9x^2 - 4 = (3x + 2)(3x - 2)')}`),
+  B(`<b>مجموع</b> دو مربع مثل ${M('x^2 + 4')} این‌طور تجزیه نمی‌شود.`,`A <b>sum</b> of two squares, such as ${M('x^2 + 4')}, does not factorize this way.`)],
+ run(v){
+  const c=card(v,B('ببُر، بچرخان، بچسبان','Cut, turn and join'),`<div class="row">${sl('p',M('p')+' =',3,10,6)}${sl('q',M('q')+' =',1,9,2)}</div><div id="s"></div><div class="row"><button class="btn" id="go">${T_('▶ پخش','▶ Play')}</button><input id="t" type="range" min="0" max="100" value="0" aria-label="animation" style="flex:1"></div><div class="note" id="n"></div>`);
+  let raf=0;S.clean.push(()=>cancelAnimationFrame(raf));
+  const draw=()=>{const pi=q(c,'#p'),qi=q(c,'#q');qi.max=+pi.value-1;show(c,'p','q');const p=+pi.value,m=Math.min(N(c,'q'),p-1),t=N(c,'t')/100,u=24,P=p*u,Q=m*u,D=P-Q,x0=110,y0=34;
+   const cut=Math.min(1,t*4),mv=Math.max(0,(t-.25)/.75),cx=x0+D/2+(P+Q/2-D/2)*mv,cy=y0+D+Q/2+(D/2-D-Q/2)*mv-Math.sin(mv*Math.PI)*-30;
+   let s=rect(x0,y0,P,D,COL[5],'',.35)+`<g transform="translate(${cx} ${cy}) rotate(${-90*mv})">`+rect(-D/2,-Q/2,D,Q,COL[0],'',.4)+'</g>';
+   s+=`<rect x="${x0+D}" y="${y0+D}" width="${Q}" height="${Q}" fill="none" stroke="var(--ink)" stroke-dasharray="5 4" opacity="${.7*(1-mv)}"/>`;
+   if(cut>0&&mv===0)s+=`<line x1="${x0}" y1="${y0+D}" x2="${x0+D*cut}" y2="${y0+D}" stroke="var(--ink)" stroke-width="3" stroke-dasharray="8 4"/>`;
+   if(mv===0)s+=txt(x0+P/2,24,I('p'))+txt(x0-18,y0+P/2+6,I('p'))+txt(x0+D+Q/2,y0+D+Q/2+6,`${I('q')}²`,Math.min(18,Q*.6));
+   if(mv===1)s+=txt(x0+(P+Q)/2,24,`${I('p')} + ${I('q')}`)+txt(x0-32,y0+D/2+6,`${I('p')} − ${I('q')}`);
+   q(c,'#s').innerHTML=svg(540,y0+P+40,s);
+   q(c,'#n').innerHTML=mv===1?`${T_('مستطیل با ضلع‌های ','A rectangle with sides ')}${M('(p + q)')} ${T_('و','and')} ${M('(p - q)')}: ${M(`${p}^2 - ${m}^2 = ${p*p} - ${m*m} = ${p*p-m*m} = ${p+m} × ${p-m}`)}`:`${T_('مربع بزرگ منهای مربع کوچک: ','Big square minus small square: ')}${M(`p^2 - q^2 = ${p*p} - ${m*m} = ${p*p-m*m}`)}`};
+  q(c,'#go').onclick=()=>{cancelAnimationFrame(raf);const t=q(c,'#t');let st=null;const f=now=>{if(st===null)st=now;const k=Math.min(1,(now-st)/2600);t.value=Math.round(k*100);draw();if(k<1)raf=requestAnimationFrame(f);else sparkEl(q(c,'#go'))};raf=requestAnimationFrame(f)};
+  ['p','q','t'].forEach(i=>q(c,'#'+i).oninput=()=>{cancelAnimationFrame(raf);draw()});draw();
+  const g=card(v,B('تجزیه و ترفندِ ذهنی','Factorize, and a mental trick'),`<div class="row">${sl('a',T_('ضریب','Coefficient'),1,9,3)}${sl('b',T_('عدد','Number'),1,12,2)}</div><div class="ln al" id="o"></div><div class="row">${sl('m',T_('عدد وسط','Middle number'),20,100,50)}${sl('d',T_('فاصله','Gap'),1,9,1)}</div><div class="ln al" id="k"></div>`);
+  wire(g,()=>{show(g,'a','b','m','d');const a=N(g,'a'),b=N(g,'b'),m=N(g,'m'),d=N(g,'d');
+   q(g,'#o').innerHTML=M(`${term(a*a,'x^2')} - ${b*b} = ${br(a,b)}${br(a,-b)}`);
+   q(g,'#k').innerHTML=M(`${m+d} × ${m-d} = ${m}^2 - ${d}^2 = ${m*m} - ${d*d} = ${m*m-d*d}`)})}});
+
+/* ---------- تمرین کوتاه ---------- */
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+/* گزینه‌ها رشته‌های ریاضی‌اند؛ تکراری‌ها حذف می‌شوند */
+const mc=(qq,right,wrong,sol)=>{const w=[...new Set(wrong)].filter(x=>x!==right).slice(0,3),all=shuf([right,...w]);return{q:qq,opts:all.map(x=>M(x)),ans:all.indexOf(right),show:M(right),sol}};
+const nz=n=>{let k;do{k=R(-n,n)}while(!k);return k};
+const num=(qq,val,sol)=>({q:qq,v:val,show:val,sol});
+const PR=window.__PR,MS=window.__MS;
+PR.terms=[L=>{const k=L===1?R(2,9):nz(L*5)||2,l=['n','x','y','a'][R(0,3)];return num(B(`ضریب ${M(term(k,l+(L===3?'^2':'')))} چند است؟`,`What is the coefficient in ${M(term(k,l+(L===3?'^2':'')))}?`),k,[B('ضریب، عددِ همراه علامتش پیش از حرف است.','The coefficient is the number in front of the letter, with its sign.')])},
+ L=>{const k=R(2,9),a=R(1,2),b=L===1?1:R(2,3),f=[k,...Array(a).fill('a'),...Array(b).fill('b')].join(' × '),key=(x,y)=>'a'+(x>1?'^'+x:'')+'b'+(y>1?'^'+y:'');return mc(B(`${M(f)} را کوتاه بنویسید.`,`Write ${M(f)} briefly.`),term(k,key(a,b)),[term(k,key(b,a)),term(k*(a+b),'ab'),term(k+a,key(a,b)),term(k,key(a+1,b))],[B('عدد اول، بعد حرف‌ها به ترتیب؛ ضرب تکراری با توان.','Number first, then letters in order; repeated factors become powers.')])}];
+PR.expr=[L=>{const a=R(2,9),b=R(1,9),c=R(2,9),d=L===1?R(1,9):nz(9),r=poly([[a+(L===3?-c:c),'x'],[b+d,'']]),s=poly([[a,'x'],[b,''],[L===3?-c:c,'x'],[d,'']]);return mc(B(`ساده کنید: ${M(s)}`,`Simplify ${M(s)}`),r,[poly([[a+c+b+d,'x']]),poly([[a+(L===3?c:-c),'x'],[b+d,'']]),poly([[a+(L===3?-c:c),'x'],[b-d,'']]),poly([[a+(L===3?-c:c),'x^2'],[b+d,'']])],[B('جمله‌های x را با هم و عددها را با هم جمع کنید؛ علامت‌ها را نگه دارید.','Collect the x terms together and the numbers together, keeping their signs.')])},
+ L=>{const k=['ab','x^2','y','mn'][R(0,3)],w={ab:['a','b','a^2b'],'x^2':['x','x^3','xy'],y:['y^2','x','xy'],mn:['m','n','m^2n']}[k],n=R(2,9);return mc(B(`کدام با ${M(term(R(2,9),k))} متشابه است؟`,`Which is a like term with ${M(term(R(2,9),k))}?`),term(L===1?n:-n,k),w.map(z=>term(n,z)),[B('حرف‌ها و توان‌ها باید دقیقاً یکی باشند.','Letters and powers must match exactly.')])}];
+PR.subst=[L=>{const a=R(2,9),x=L===1?R(1,9):nz(9),b=R(1,9);return num(B(`اگر ${M(`x = ${x}`)} باشد، ${M(`${a}x + ${b}`)} چند است؟`,`If ${M(`x = ${x}`)}, what is ${M(`${a}x + ${b}`)}?`),a*x+b,[M(`${a} × ${par(x)} + ${b} = ${a*x+b}`)])},
+ L=>{const x=R(2,9),y=L===1?R(1,4):nz(5),k=R(2,4);return L===3?num(B(`اگر ${M(`x = ${x}`)} و ${M(`y = ${y}`)}، حاصل ${M('x^2 - y^2')}؟`,`If ${M(`x = ${x}`)} and ${M(`y = ${y}`)}, find ${M('x^2 - y^2')}.`),x*x-y*y,[M(`${x}^2 - ${par(y)}^2 = ${x*x} - ${y*y}`)]):num(B(`اگر ${M(`x = ${x}`)} و ${M(`y = ${y}`)}، حاصل ${M(`x - ${k}y`)}؟`,`If ${M(`x = ${x}`)} and ${M(`y = ${y}`)}, find ${M(`x - ${k}y`)}.`),x-k*y,[M(`${x} - ${k} × ${par(y)} = ${x-k*y}`)])}];
+PR.indices=[L=>{const n=R(2,3+L),l=['y','z','a'][R(0,2)];return mc(B(`${M(Array(n).fill(l).join(' × '))} برابر است با؟`,`${M(Array(n).fill(l).join(' × '))} equals?`),`${l}^${n}`,[term(n,l),`${l}^${n+1}`,`${n}^${n}`],[B('توان، تعداد دفعه‌های ضرب است.','The index counts how many times it is multiplied.')])},
+ L=>{const a=R(2,L+2),b=R(2,L+2),br_=L>1&&R(0,1);return num(B(`اگر ${M(`a = ${a}`)} و ${M(`b = ${b}`)}، ${M(br_?'(ab)^2':'ab^2')} چند است؟`,`If ${M(`a = ${a}`)} and ${M(`b = ${b}`)}, what is ${M(br_?'(ab)^2':'ab^2')}?`),br_?(a*b)**2:a*b*b,[M(br_?`(${a} × ${b})^2 = ${(a*b)**2}`:`${a} × ${b}^2 = ${a*b*b}`)])}];
+PR.expand=[L=>{const k=R(2,9),b=L===1?R(1,9):nz(9),a=L===3?R(2,5):1;const s=`${k}(${lin(a,b)})`;return mc(B(`باز کنید: ${M(s)}`,`Expand ${M(s)}`),lin(k*a,k*b),[lin(k*a,b),lin(k*a,-k*b),lin(a,k*b),lin(k+a,k+b)],[M(`${k} × ${term(a,'x')} = ${term(k*a,'x')}`),M(`${k} × ${par(b)} = ${k*b}`)])},
+ L=>{const k=-R(1,L*3),b=nz(9),s=`${k===-1?'-':k}(${lin(1,b)})`;return mc(B(`باز کنید: ${M(s)}`,`Expand ${M(s)}`),lin(k,k*b),[lin(k,-k*b),lin(k,b),lin(-k,k*b),lin(-k,-k*b)],[B('عدد منفی را در هر دو جمله ضرب کنید.','Multiply both terms by the negative number.'),M(`${s} = ${lin(k,k*b)}`)])}];
+PR.quadx=[L=>{const a=L===1?R(1,5):nz(L*3),b=L===1?R(1,5):nz(L*3),s=br(1,a)+br(1,b);return mc(B(`بسط دهید: ${M(s)}`,`Expand ${M(s)}`),quad(1,a+b,a*b),[quad(1,a*b,a+b),quad(1,a+b,-a*b),quad(1,0,a*b),quad(1,-(a+b),a*b),quad(1,a+b+1,a*b)],[M(`${s} = ${poly([[1,'x^2'],[b,'x'],[a,'x'],[a*b,'']])}`),M(`= ${quad(1,a+b,a*b)}`)])},
+ L=>{const a=nz(L*3),b=nz(L*3);return num(B(`ضریب ${M('x')} در بسط ${M(br(1,a)+br(1,b))}؟`,`The coefficient of ${M('x')} in ${M(br(1,a)+br(1,b))}?`),a+b,[M(`${term(b,'x')} ${a<0?'-':'+'} ${term(Math.abs(a),'x')} = ${term(a+b,'x')||0}`)])}];
+PR.factorise=[L=>{const k=R(2,3+L*2);let a,b;do{a=R(1,5);b=L===1?R(1,7):nz(7)}while(gg(a,b)>1);const s=lin(k*a,k*b);return mc(B(`کامل تجزیه کنید: ${M(s)}`,`Factorize fully: ${M(s)}`),`${k}(${lin(a,b)})`,[`${k}(${lin(a,k*b)})`,`${k}(${lin(k*a,b)})`,`${k}(${lin(a,-b)})`,`${k+1}(${lin(a,b)})`],[B(`ب.م.م ضریب‌ها ${k} است.`,`The HCF of the coefficients is ${k}.`),M(`${s} = ${k}(${lin(a,b)})`)])},
+ L=>{const k=R(2,5);let a,b;do{a=R(2,5);b=R(1,7)}while(gg(a,b)>1);const s=poly([[k*a,'x^2'],[k*b,'x']]);return mc(B(`کامل تجزیه کنید: ${M(s)}`,`Factorize fully: ${M(s)}`),`${k}x(${lin(a,b)})`,[`${k}(${poly([[a,'x^2'],[b,'x']])})`,`x(${lin(k*a,k*b)})`,`${k}x(${poly([[a,'x^2'],[b,'']])})`],[B('هم عدد مشترک و هم x را بیرون بکشید.','Take out both the common number and x.'),M(`${s} = ${k}x(${lin(a,b)})`)])}];
+const qf=(a,b)=>br(1,a)+br(1,b);
+PR.quadf=[L=>{const a=L===1?R(1,5):nz(L*3),b=L===1?R(1,6):nz(L*3),s=quad(1,a+b,a*b);return mc(B(`تجزیه کنید: ${M(s)}`,`Factorize ${M(s)}`),qf(...[a,b].sort((x,y)=>x-y)),[[-a,-b],[-a,b],[a,-b],[a+1,b-1],[1,a*b]].map(p=>p.sort((x,y)=>x-y)).filter(p=>p[0]&&p[1]&&!(p[0]+p[1]===a+b&&p[0]*p[1]===a*b)).map(p=>qf(...p)),[B(`دو عدد با جمع ${a+b} و ضرب ${a*b}: ${a} و ${b}.`,`Two numbers with sum ${a+b} and product ${a*b}: ${a} and ${b}.`),M(`${s} = ${qf(a,b)}`)])}];
+PR.quadh=[L=>{let p,m,n;do{p=R(2,L===3?5:3);m=L===1?R(1,5):nz(5);n=L===1?R(1,5):nz(5)}while(gg(p,m)>1);const s=quad(p,p*n+m,m*n);return mc(B(`تجزیه کنید: ${M(s)}`,`Factorize ${M(s)}`),br(p,m)+br(1,n),[[m,n],[n,m],[-m,-n],[m,-n],[-m,n],[1,m*n]].filter(([x,y])=>x&&y&&!(p*y+x===p*n+m&&x*y===m*n)).map(([x,y])=>br(p,x)+br(1,y)),[B('پرانتزها را باز کنید و جملهٔ وسط را بسنجید.','Expand and compare the middle term.'),M(`${br(p,m)}${br(1,n)} = ${s}`)])}];
+PR.dsq=[L=>{const a=L===1?1:R(2,L+3),b=R(1,L*4),s=`${term(a*a,'x^2')} - ${b*b}`;return mc(B(`تجزیه کنید: ${M(s)}`,`Factorize ${M(s)}`),br(a,b)+br(a,-b),[br(a,-b)+br(a,-b),br(a,b)+br(a,b),br(a*a,b)+br(1,-b),br(a,b*b)+br(a,-1)],[M(`${s} = ${a===1?'x':`(${a}x)`}^2 - ${b}^2`),M(`= ${br(a,b)}${br(a,-b)}`)])},
+ L=>{const m=[20,30,50,40,60,100][R(0,L*2-1)],d=R(1,L+1);return num(B(`بدون ضرب بلند: ${M(`${m+d} × ${m-d}`)}`,`Without long multiplication: ${M(`${m+d} × ${m-d}`)}`),m*m-d*d,[M(`${m}^2 - ${d}^2 = ${m*m} - ${d*d} = ${m*m-d*d}`)])}];
+
+/* ---------- اشتباه‌های رایج ---------- */
+const mist=(w,r)=>[w,r];
+Object.assign(MS,{
+ terms:mist(B(`«${M('3n')} یعنی ${M('3 + n')}»`,`“${M('3n')} means ${M('3 + n')}”`),B(`عدد و حرفِ کنار هم ضرب شده‌اند: ${M('3 × n')}.`,`A number next to a letter means multiply: ${M('3 × n')}.`)),
+ expr:mist(B(`«${M('2x + 3y = 5xy')}»`,`“${M('2x + 3y = 5xy')}”`),B('جمله‌های نامتشابه جمع نمی‌شوند؛ عبارت همان‌طور می‌ماند.','Unlike terms cannot be added; the expression stays as it is.')),
+ subst:mist(B(`«اگر ${M('x = -3')} باشد، ${M('x^2 = -9')}»`,`“If ${M('x = -3')}, then ${M('x^2 = -9')}”`),B(`عدد منفی را داخل پرانتز بگذارید: ${M('(-3)^2 = 9')}.`,`Put negatives in brackets: ${M('(-3)^2 = 9')}.`)),
+ indices:mist(B(`«${M('y^4 = 4y')}»`,`“${M('y^4 = 4y')}”`),B(`${M('y^4 = y × y × y × y')} ولی ${M('4y = y + y + y + y')}.`,`${M('y^4 = y × y × y × y')}, but ${M('4y = y + y + y + y')}.`)),
+ expand:mist(B(`«${M('2(x + 5) = 2x + 5')}»`,`“${M('2(x + 5) = 2x + 5')}”`),B(`عدد بیرون در هر دو جمله ضرب می‌شود: ${M('2x + 10')}.`,`The outside number multiplies both terms: ${M('2x + 10')}.`)),
+ quadx:mist(B(`«${M('(x + 3)^2 = x^2 + 9')}»`,`“${M('(x + 3)^2 = x^2 + 9')}”`),B(`دو پرانتز بنویسید: ${M('(x + 3)(x + 3) = x^2 + 6x + 9')}.`,`Write two brackets: ${M('(x + 3)(x + 3) = x^2 + 6x + 9')}.`)),
+ factorise:mist(B(`«${M('6x + 6 = 6(x)')}»`,`“${M('6x + 6 = 6(x)')}”`),B(`${M('6 ÷ 6 = 1')}؛ آن ۱ باید بماند: ${M('6(x + 1)')}.`,`${M('6 ÷ 6 = 1')}, and that 1 must stay: ${M('6(x + 1)')}.`)),
+ quadf:mist(B(`«برای ${M('x^2 - 5x + 6')}: ${M('(x + 2)(x + 3)')}»`,`“${M('x^2 - 5x + 6')} is ${M('(x + 2)(x + 3)')}”`),B(`جمع باید ${M('-5')} باشد: ${M('(x - 2)(x - 3)')}.`,`The sum must be ${M('-5')}: ${M('(x - 2)(x - 3)')}.`)),
+ quadh:mist(B('استفاده از روش «جمع ' + M('b') + ' و ضرب ' + M('c') + '» وقتی ضریب ' + M('x^2') + ' یک نیست.','Using “sum ' + M('b') + ', product ' + M('c') + '” when the coefficient of ' + M('x^2') + ' is not 1.'),B('ضریب هم در جملهٔ وسط اثر دارد؛ حتماً پرانتزها را باز کنید و بسنجید.','That coefficient changes the middle term, so always expand and check.')),
+ dsq:mist(B(`«${M('x^2 - 16 = (x - 4)^2')}»`,`“${M('x^2 - 16 = (x - 4)^2')}”`),B(`یکی جمع و یکی تفریق: ${M('(x + 4)(x - 4)')}.`,`One plus and one minus: ${M('(x + 4)(x - 4)')}.`))});
+
+/* ---------- واژه‌نامه ---------- */
+window.__GL.push(['متغیر','variable','حرفی که به‌جای مقداری نامعلوم یا متغیر می‌نشیند','a letter standing for an unknown or changing value'],['ثابت','constant','جمله‌ای که فقط عدد است','a term that is just a number'],['ضریب','coefficient','عددی که در حرف ضرب شده','the number multiplying a letter'],['عبارت','expression','چند جمله با + یا −، بدون علامت مساوی','terms joined by + or −, with no equals sign'],['جمله‌های متشابه','like term','جمله‌هایی با حرف‌ها و توان‌های یکسان','terms with the same letters and powers'],['جانشینی','substitution','گذاشتن عدد به‌جای حرف','putting a number in place of a letter'],['تجزیه','factorizing','نوشتن عبارت به‌صورت ضرب','writing an expression as a product'],['درجه دوم','quadratic','بزرگ‌ترین توان متغیر ۲ است','the highest power of the variable is 2'],['پرانتز','bracket','نشان می‌دهد بخشی با هم حساب می‌شود','groups part of a calculation together']);
+
+/* ===== فصل ۵، بخش ۲: صفحه‌های ۱۰۶ تا ۱۱۳ ===== */
+CHX.sec=[];
+document.head.insertAdjacentHTML('beforeend',`<style>
+.al .fr{margin:0 .15em}
+.al s{text-decoration:none;opacity:.55;background:linear-gradient(to top left,transparent 45%,var(--bad) 46%,var(--bad) 54%,transparent 55%);padding:0 .15em}
+.cond{color:var(--mute);font-size:14px}
+</style>`);
+/* کسر جبری؛ صورت و مخرج عبارت ساده‌اند */
+const FR=(n,d)=>`<span class="fr"><span>${X(n)}</span><span>${X(d)}</span></span>`;
+const H=h=>`<span class="math al">${h}</span>`;
+const eqs=(el,parts)=>{el.innerHTML=parts.map((p,i)=>(i?'<span>=</span>':'')+`<span class="math al"${i===parts.length-1?' style="color:var(--mct)"':''}>${p}</span>`).join('')};
+const cond=list=>`<span class="cond">${T_('شرط: ','Condition: ')}${list.map(x=>M(x)).join(' ، ')}</span>`;
+const coef=(c,k)=>term(c,k)||'0';
+/* ساده‌کردن (c·k)/(d) */
+const ratio=(n,k,d)=>{const g=gg(n,d)||1;n/=g;d/=g;if(d<0){n=-n;d=-d}return d===1?X(coef(n,k)):FR(coef(n,k),String(d))};
+
+/* ========== 11. کسرهای جبری ========== */
+reg({id:'afrac',chT:CH5,c:'#0b95a6',ic:'x/y',t:B('کسرهای جبری','Algebraic fractions'),
+ d:B('کسری که در صورت یا مخرجش حرف باشد «کسر جبری» است و با همان قانون‌های کسر عددی ساده می‌شود.','A fraction with letters in it is an algebraic fraction. It simplifies by the same rules as a number fraction.'),
+ f:[B('عامل مشترکِ صورت و مخرج را ساده کنید.','Cancel factors shared by the top and the bottom.'),
+  B('فقط <b>عامل</b> (چیزی که ضرب شده) ساده می‌شود، نه جمله‌ای که جمع شده.','Only <b>factors</b> (things multiplied) cancel, never terms being added.'),
+  B('مخرج هرگز نباید صفر شود، حتی شرطی که بعد از ساده‌کردن دیده نمی‌شود.','The bottom must never be zero, even where simplifying hides that condition.')],
+ run(v){
+  const c=card(v,B('عامل‌ها را خط بزنید','Cross out the factors'),`<div class="row">${sl('a',T_('ضریب صورت','Top number'),1,12,6)}${sl('m',T_('توان x بالا','Top power of x'),0,5,4)}</div><div class="row">${sl('b',T_('ضریب مخرج','Bottom number'),1,12,4)}${sl('n',T_('توان x پایین','Bottom power of x'),0,5,2)}</div><div class="ln al" id="o"></div><div class="row" style="justify-content:center" id="cd"></div>`);
+  const pf_=n=>{const r=[];for(let p=2;p<=n;p++)while(n%p===0){r.push(p);n/=p}return r};
+  wire(c,()=>{show(c,'a','m','b','n');const a=N(c,'a'),m=N(c,'m'),b=N(c,'b'),n=N(c,'n');
+   const A=pf_(a),Bb=pf_(b),used=[],top=A.map(p=>{const i=Bb.findIndex((z,j)=>z===p&&!used[j]);if(i>=0){used[i]=1;return`<s>${p}</s>`}return p}),bot=Bb.map((p,j)=>used[j]?`<s>${p}</s>`:p),k=Math.min(m,n);
+   for(let i=0;i<m;i++)top.push(i<k?'<s><i>x</i></s>':'<i>x</i>');for(let i=0;i<n;i++)bot.push(i<k?'<s><i>x</i></s>':'<i>x</i>');top.push('<i>y</i>');
+   const g=gg(a,b),xp=e=>e?'x'+(e>1?'^'+e:''):'',rn=coef(a/g,xp(m-k)+'y'),rd=(b/g===1&&n===k)?'':coef(b/g,xp(n-k));
+   const exp=l=>l.length?l.join(' × '):'1';
+   q(c,'#o').innerHTML=`<span class="math">${FR(coef(a,xp(m)+'y'),coef(b,xp(n)))}</span><span>=</span><span class="math"><span class="fr"><span>${exp(top)}</span><span>${exp(bot)}</span></span></span><span>=</span><span class="math" style="color:var(--mct)">${rd?FR(rn,rd):X(rn)}</span>`;
+   q(c,'#cd').innerHTML=n?cond(['x ≠ 0']):''});
+  const g=card(v,B('اول تجزیه، بعد ساده','Factorize first, then cancel'),`<div class="row">${sl('r',T_('عدد مشترک','Shared number'),-6,6,-2)}${sl('s',T_('عدد دیگرِ صورت','Other top number'),-6,6,6)}${sl('t',T_('عدد دیگرِ مخرج','Other bottom number'),-6,6,2)}</div><div class="ln al" id="o"></div><div id="st"></div><ol class="steps" id="l"></ol>`);
+  let A_=[];const st=stepper(q(g,'#st'),i=>stepsL(q(g,'#l'),A_,i));
+  wire(g,()=>{show(g,'r','s','t');const r=N(g,'r'),s=N(g,'s'),t=N(g,'t'),top=quad(1,r+s,r*s),bot=quad(1,r+t,r*t);
+   q(g,'#o').innerHTML=H(FR(top,bot));
+   const no=[...new Set([-r||0,-t||0])];
+   A_=[T_('صورت و مخرج را تجزیه کنید: ','Factorize the top and bottom: ')+H(FR(br(1,r)+br(1,s),br(1,r)+br(1,t))),
+    T_('عامل مشترک را خط بزنید: ','Cross out the shared factor: ')+H(`<span class="fr"><span><s>${X(br(1,r))}</s>${X(br(1,s))}</span><span><s>${X(br(1,r))}</s>${X(br(1,t))}</span></span>`),
+    T_('نتیجه: ','Result: ')+H(s===t?'1':FR(lin(1,s),lin(1,t)))+' &nbsp; '+cond(no.map(z=>`x ≠ ${z}`))];st.set(3,0)})}});
+
+/* ========== 12. جمع و تفریق ========== */
+reg({id:'afadd',chT:CH5,c:'#2f6fe4',ic:'±',t:B('جمع و تفریق کسرهای جبری','Adding & subtracting algebraic fractions'),
+ d:B('مثل کسرهای عددی، اول مخرج مشترک می‌سازیم و بعد صورت‌ها را جمع یا تفریق می‌کنیم.','As with number fractions, first make a common denominator, then add or subtract the numerators.'),
+ f:[B('با مخرج یکسان فقط صورت‌ها جمع یا تفریق می‌شوند.','With the same denominator, only the numerators are added or subtracted.'),
+  B('ضرب دو مخرج در هم همیشه یک مخرج مشترک می‌دهد.','Multiplying the two denominators always gives a common denominator.'),
+  B('هنگام تفریق، منها روی تمام صورتِ دوم اثر می‌کند.','When subtracting, the minus applies to the whole second numerator.')],
+ run(v){
+  const c=card(v,B('روش ۱: یک مخرج مضربِ دیگری است','Method 1: one denominator fits into the other'),`<div class="row">${sl('a',T_('صورت اول','First top'),1,9,1)}${sl('b',T_('صورت دوم','Second top'),1,9,2)}${sl('k',T_('ضریب مخرج دوم','Number in second bottom'),2,6,3)}</div><div class="ln al" id="o"></div><div class="row" style="justify-content:center">${cond(['x ≠ 0'])}</div>`);
+  wire(c,()=>{show(c,'a','b','k');const a=N(c,'a'),b=N(c,'b'),k=N(c,'k'),n=a*k+b,g=gg(n,k);
+   eqs(q(c,'#o'),[FR(String(a),'x')+' + '+FR(String(b),`${k}x`),FR(String(a*k),`${k}x`)+' + '+FR(String(b),`${k}x`),FR(`${a*k} + ${b}`,`${k}x`),FR(String(n/g),coef(k/g,'x'))])});
+  const h=card(v,B('روش ۲: ضرب مخرج‌ها','Method 2: multiply the denominators'),`<div class="row">${sl('a',T_('صورت اول','First top'),1,9,3)}${sl('p',M('x + p')+', p =',1,9,2)}<span class="chips"><select id="o"><option value="-1">−</option><option value="1">+</option></select></span>${sl('b',T_('صورت دوم','Second top'),1,9,2)}</div><div class="ln al">${H(FR('a','x + p')+' ± '+FR('b','x'))}</div><div id="st"></div><ol class="steps" id="l"></ol><div class="note" id="t"></div>`);
+  let A_=[];const st=stepper(q(h,'#st'),i=>stepsL(q(h,'#l'),A_,i));
+  wire(h,()=>{show(h,'a','p','b');const a=N(h,'a'),p=N(h,'p'),b=N(h,'b'),o=N(h,'o'),op=o>0?'+':'−',den=`x(x + ${p})`,num=lin(a+o*b,o*b*p);
+   A_=[T_('مسئله: ','Start: ')+H(FR(String(a),`x + ${p}`)+` ${op} `+FR(String(b),'x')),
+    T_('هر کسر را در مخرج دیگری ضرب کنید: ','Multiply each fraction by the other denominator: ')+H(FR(`${a}x`,den)+` ${op} `+FR(`${b}(x + ${p})`,den)),
+    T_('صورت‌ها را روی یک مخرج بنویسید: ','Put the numerators over one denominator: ')+H(FR(`${a}x ${o>0?'+':'-'} ${b}(x + ${p})`,den)),
+    T_('پرانتز را باز کنید: ','Expand the bracket: ')+H(FR(`${a}x ${o>0?'+':'-'} ${b}x ${o>0?'+':'-'} ${b*p}`,den)),
+    T_('متشابه‌ها را جمع کنید: ','Collect like terms: ')+H(num==='0'?'0':FR(num,den))];st.set(5,1);
+   const x=a+o*b&&5*(a+o*b)+o*b*p?5:7,L=a/(x+p)+o*b/x,R_=((a+o*b)*x+o*b*p)/(x*(x+p));
+   q(h,'#t').innerHTML=T_('آزمایش با ','Test with ')+M(`x = ${x}`)+': '+H(`${+L.toFixed(4)} = ${+R_.toFixed(4)}`)+' <span class="ok">✓</span><br>'+cond(['x ≠ 0',`x ≠ -${p}`])})}});
+
+/* ========== 13. ضرب و تقسیم ========== */
+reg({id:'afmul',chT:CH5,c:'#8a55c8',ic:'×÷',t:B('ضرب و تقسیم کسرهای جبری','Multiplying & dividing algebraic fractions'),
+ d:B('برای ضرب، صورت در صورت و مخرج در مخرج. برای تقسیم، کسر دوم را وارونه و سپس ضرب کنید.','To multiply, multiply tops and bottoms. To divide, turn the second fraction upside down and multiply.'),
+ f:[B('ضرب: صورت‌ها در هم و مخرج‌ها در هم.','Multiply: top × top and bottom × bottom.'),
+  B('تقسیم: کسر دوم وارونه می‌شود و علامت ÷ به × تبدیل می‌شود.','Divide: flip the second fraction and change ÷ into ×.'),
+  B('اگر پیش از ضرب تجزیه و ساده کنید، محاسبه کوچک‌تر می‌شود.','Factorizing and cancelling first keeps the working small.')],
+ run(v){
+  const c=card(v,B('ضرب یا وارونه‌کردن','Multiply, or flip and multiply'),`<div class="row" style="justify-content:center"><div class="chips" id="op"><button class="chip on" data-o="m">×</button><button class="chip" data-o="d">÷</button></div></div><div class="row">${sl('p','p =',1,9,2)}${sl('q','q =',2,9,3)}</div><div class="row">${sl('r','r =',1,9,1)}${sl('s','s =',2,9,3)}</div><div class="ln al" id="o"></div><div class="row" style="justify-content:center" id="cd"></div>`);
+  let op='m';const draw=()=>{show(c,'p','q','r','s');const p=N(c,'p'),Q=N(c,'q'),r=N(c,'r'),s=N(c,'s'),L=FR(coef(p,'a'),String(Q)),R2=FR(coef(r,'a'),coef(s,'b'));
+   if(op==='m'){const n=p*r,d=Q*s,g=gg(n,d);eqs(q(c,'#o'),[L+' × '+R2,FR(`${coef(p,'a')} × ${coef(r,'a')}`,`${Q} × ${coef(s,'b')}`),FR(coef(n,'a^2'),coef(d,'b')),FR(coef(n/g,'a^2'),coef(d/g,'b'))]);q(c,'#cd').innerHTML=cond(['b ≠ 0'])}
+   else{const n=p*s,d=Q*r;eqs(q(c,'#o'),[L+' ÷ '+R2,L+' × '+FR(coef(s,'b'),coef(r,'a')),FR(coef(n,'ab'),coef(d,'a')),ratio(n,'b',d)]);q(c,'#cd').innerHTML=cond(['a ≠ 0','b ≠ 0'])}};
+  c.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{op=b.dataset.o;c.querySelectorAll('[data-o]').forEach(z=>z.classList.toggle('on',z===b));draw();sparkEl(b)});wire(c,draw);
+  const g=card(v,B('اول تجزیه کنید','Factorize first'),`<div class="row">${sl('r',T_('عدد مشترک','Shared number'),1,9,4)}${sl('s',T_('عدد دیگر','Other number'),-9,9,-2)}${sl('k',T_('ضریب مخرج','Bottom multiplier'),2,6,3)}</div><div class="ln al" id="o"></div><div class="row" style="justify-content:center" id="cd"></div>`);
+  wire(g,()=>{show(g,'r','s','k');const r=N(g,'r'),s=N(g,'s'),k=N(g,'k');
+   eqs(q(g,'#o'),[FR(quad(1,r+s,r*s),lin(k,k*r)),`<span class="fr"><span><s>${X(br(1,r))}</s>${X(br(1,s))}</span><span>${k}<s>${X(br(1,r))}</s></span></span>`,FR(lin(1,s),String(k))]);q(g,'#cd').innerHTML=cond([`x ≠ -${r}`])})}});
+
+/* ========== 14. فرمول‌ها ========== */
+reg({id:'formula',chT:CH5,c:'#d99a00',ic:'=',t:B('فرمول‌ها','Formulas'),
+ d:B('فرمول رابطهٔ ثابتی میان چند مقدار است. با جانشینی مقدارهای معلوم، مقدار مجهول به دست می‌آید.','A formula is a fixed rule linking quantities. Substitute what you know to find what you do not.'),
+ f:[B('حرفِ تنها در یک طرف «موضوع فرمول» است.','The letter on its own on one side is the subject of the formula.'),
+  B('مقدارها را جای حرف‌ها بگذارید و ترتیب عملیات را رعایت کنید.','Put the values in place of the letters and follow the order of operations.'),
+  B(`محیط دایره: ${M('C = 2πr')}`,`Circumference of a circle: ${M('C = 2πr')}`)],
+ run(v){
+  const c=card(v,B('چرخی که محیطش را باز می‌کند','A wheel that unrolls its edge'),`<div class="row">${sl('r',T_('شعاع (متر)','Radius (m)'),1,6,3)}</div><div id="s"></div><div class="row"><label for="t">${tr(B('غلتاندن','Roll'))}</label><input id="t" type="range" min="0" max="100" value="0" style="flex:1"></div><div class="ln al" id="o"></div>`);
+  wire(c,()=>{show(c,'r');const r=N(c,'r'),t=N(c,'t')/100,u=12.5,R0=r*u,C=2*Math.PI*r,x0=20+R0,d=C*u*t,cx=x0+d,cy=170-R0,th=d/R0;
+   let s=`<line x1="10" y1="170" x2="630" y2="170" stroke="var(--ink)" opacity=".4"/><line x1="${x0}" y1="170" x2="${x0+d}" y2="170" stroke="${COL[0]}" stroke-width="7"/><circle cx="${cx}" cy="${cy}" r="${R0}" fill="${COL[1]}" fill-opacity=".12" stroke="${COL[1]}" stroke-width="4"/>`;
+   for(let i=0;i<8;i++){const a=th+Math.PI/2+i*Math.PI/4;s+=`<line x1="${cx}" y1="${cy}" x2="${cx+R0*Math.cos(a)}" y2="${cy+R0*Math.sin(a)}" stroke="${i?COL[1]:COL[0]}" stroke-width="${i?1.5:4}"/>`}
+   q(c,'#s').innerHTML=svg(640,192,s+txt(x0+d/2,189,(C*t).toFixed(1),14));
+   q(c,'#o').innerHTML=M(`C = 2 × π × ${r} ≈ ${C.toFixed(2)}`)});
+  const F_=[{l:'A = (a + b) h / 2',n:B('مساحت ذوزنقه','Trapezium area'),v:[['a',10,60,30],['b',10,60,50],['h',10,60,40]],f:(a,b,h)=>(a+b)*h/2,s:(a,b,h)=>[`A = (${a} + ${b}) × ${h} ÷ 2`,`A = ${a+b} × ${h} ÷ 2`],u:'A'},
+   {l:'v = d / t',n:B('سرعت','Speed'),v:[['d',10,500,120],['t',1,10,3]],f:(d,t)=>d/t,s:(d,t)=>[`v = ${d} ÷ ${t}`],u:'v'},
+   {l:'P = 2l + 2w',n:B('محیط مستطیل','Rectangle perimeter'),v:[['l',1,30,8],['w',1,30,5]],f:(l,w)=>2*l+2*w,s:(l,w)=>[`P = 2 × ${l} + 2 × ${w}`,`P = ${2*l} + ${2*w}`],u:'P'},
+   {l:'F = 1.8C + 32',n:B('سلسیوس به فارنهایت','Celsius to Fahrenheit'),v:[['C',-40,100,30]],f:C=>1.8*C+32,s:C=>[`F = 1.8 × ${par(C)} + 32`,`F = ${+(1.8*C).toFixed(1)} + 32`],u:'F'}];
+  const g=card(v,B('به‌کارگیری فرمول','Using formulas'),`<div class="chips" id="ex"></div><div id="in"></div><div id="s"></div><ol class="steps" id="l"></ol>`);
+  const pickF=z=>{q(g,'#in').innerHTML=z.v.map((x,i)=>`<div class="row">${sl('v'+i,M(x[0])+' =',x[1],x[2],x[3])}</div>`).join('');
+   const run=()=>{const a=z.v.map((x,i)=>{show(g,'v'+i);return N(g,'v'+i)}),r=+z.f(...a).toFixed(2);
+    q(g,'#s').innerHTML=z.u==='A'?svg(300,150,(()=>{const[A_,Bb,h]=a,k=3.4,y1=125-h*1.6;return `<polygon points="${150-A_*k/2},${y1} ${150+A_*k/2},${y1} ${150+Bb*k/2},125 ${150-Bb*k/2},125" fill="${COL[4]}" fill-opacity=".3" stroke="${COL[4]}" stroke-width="3"/><line x1="150" y1="${y1}" x2="150" y2="125" stroke="var(--ink)" stroke-dasharray="4 3"/>`+txt(150,y1-6,I('a'))+txt(150,144,I('b'))+txt(160,(y1+125)/2+5,I('h'))})(),360):'';
+    stepsL(q(g,'#l'),[tr(z.n)+': '+M(z.l),...z.s(...a).map(x=>M(x)),T_('جواب: ','Answer: ')+M(`${z.u} = ${r}`)])};
+   q(g,'#in').querySelectorAll('input').forEach(i=>i.oninput=run);run()};
+  chips(g,'#ex',F_,pickF);q(g,'#ex').children[0].classList.add('on');pickF(F_[0])}});
+
+/* ========== 15. تغییر موضوع فرمول ========== */
+reg({id:'rearr',chT:CH5,c:'#3f9b4b',ic:'⚖',t:B('جابه‌جا کردن فرمول‌ها','Rearranging formulas'),
+ d:B('برای تنها کردن یک حرف، عمل‌های دور آن را به ترتیب برعکس برمی‌داریم و هر کاری را با هر دو طرف انجام می‌دهیم.','To get a letter on its own, undo the operations around it in reverse order, doing the same to both sides.'),
+ f:[B('عکسِ جمع تفریق است و عکسِ ضرب تقسیم.','Subtraction undoes addition and division undoes multiplication.'),
+  B('آخرین عملی که انجام شده، اول برداشته می‌شود.','The operation done last is undone first.'),
+  B('هر کاری با یک طرف کردید، با طرف دیگر هم بکنید.','Whatever you do to one side, do to the other.')],
+ run(v){
+  const EX=[{l:'F = 1.8C + 32',g:'C',s:[['F','1.8C + 32','− 32',['+ 32','÷ 1.8']],['F - 32','1.8C','÷ 1.8',['× 1.8','− 1.8']]],e:['(F - 32) / 1.8','C']},
+   {l:'v = u + at',g:'t',s:[['v','u + at','− u',['+ u','÷ t']],['v - u','at','÷ a',['− a','× a']]],e:['(v - u) / a','t']},
+   {l:'P = 2l + 2w',g:'l',s:[['P','2l + 2w','− 2w',['+ 2w','÷ l']],['P - 2w','2l','÷ 2',['× 2','− 2']]],e:['(P - 2w) / 2','l']},
+   {l:'y = (x + 2) / 4',g:'x',s:[['y','(x + 2) / 4','× 4',['÷ 4','− 2']],['4y','x + 2','− 2',['+ 2','÷ 2']]],e:['4y - 2','x']}];
+  const side=s=>{const m=s.match(/^\(?([^()]*)\)? \/ (.+)$/);return m?FR(m[1],m[2]):X(s)};
+  let e=EX[0],k=0,order=[];
+  const c=card(v,B('ترازوی فرمول','The formula balance'),`<div class="chips" id="ex"></div><div id="s"></div><div class="ln al" id="g"></div><div class="row" style="justify-content:center"><div class="chips" id="op"></div></div><div class="note" id="t"></div><ol class="steps" id="l"></ol>`);
+  const pan=(x,content,col)=>`<line x1="${x}" y1="52" x2="${x}" y2="100" stroke="var(--ink)" opacity=".5"/><rect x="${x-105}" y="100" width="210" height="52" rx="14" fill="${col}" fill-opacity=".2" stroke="${col}" stroke-width="2"/>`+txt(x,133,content.replace(/-/g,'−').replace(/([a-zA-Z])/g,'<tspan class="al">$1</tspan>'),22);
+  const draw=(msg,bad)=>{const done=k>=e.s.length,L=done?e.e[1]:e.s[k][0],R2=done?e.e[0]:e.s[k][1],tilt=bad?7:0;
+   q(c,'#s').innerHTML=svg(520,200,`<polygon points="260,56 236,192 284,192" fill="${COL[4]}" fill-opacity=".35"/><g transform="rotate(${tilt} 260 52)"><rect x="118" y="48" width="284" height="8" rx="4" fill="var(--ink)" opacity=".55"/>${pan(118,L.replace(' / ',' ÷ '),COL[1])}${pan(402,R2.replace(' / ',' ÷ '),COL[0])}</g><circle cx="260" cy="52" r="10" fill="${COL[2]}"/>`,560);
+   q(c,'#g').innerHTML=done?H(`${X(L)} = ${side(R2)}`)+' <span class="ok">✓</span>':`<span dir="${S.lang==='fa'?'rtl':'ltr'}">${T_('هدف: تنها کردن ','Goal: get ')}${M(e.g)}${T_('',' on its own')}</span>`;
+   q(c,'#op').innerHTML=done?'':order.map(o=>`<button class="chip" data-o="${o}">${X(o)}</button>`).join('');
+   q(c,'#t').innerHTML=msg||T_('کدام کار را روی هر دو طرف انجام دهیم؟','What should we do to both sides?');
+   stepsL(q(c,'#l'),[...e.s.slice(0,k).map(s=>H(`${side(s[0])} = ${side(s[1])}`)+' &nbsp; '+M(s[2])),H(`${side(L)} = ${side(R2)}`)]);
+   q(c,'#op').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.o===e.s[k][2]){k++;mix();draw(`<span class="ok">✓ ${T_('درست! ترازو در تعادل ماند.','Right! The balance stays level.')}</span>`);sparkEl(q(c,'#s'))}else draw(`<span class="bad">✗ ${T_('این کار حرف را تنها نمی‌کند. ببینید آخرین عملِ دورِ آن چیست.','That does not free the letter. Find the last operation done to it.')}</span>`,true)})};
+  const mix=()=>{order=k<e.s.length?shuf([e.s[k][2],...e.s[k][3]]):[]};
+  const set=z=>{e=z;k=0;mix();draw()};
+  chips(c,'#ex',EX,set);q(c,'#ex').children[0].classList.add('on');set(EX[0]);
+  const g=card(v,B('دماسنج دوطرفه','Two-way thermometer'),`<div class="row">${sl('f',M('F')+' =',-40,212,86)}</div><div class="ln al" id="o"></div>`);
+  wire(g,()=>{show(g,'f');const f=N(g,'f');q(g,'#o').innerHTML=H(`<i>C</i> = ${FR(`${f} - 32`,'1.8')} ≈ ${String(+((f-32)/1.8).toFixed(1)).replace('-','−')}`)})}});
+
+/* ========== ابزار تابع: چندجمله‌ای [c0,c1,c2,...] ========== */
+const pmul=(a,b)=>{const r=Array(a.length+b.length-1).fill(0);a.forEach((x,i)=>b.forEach((y,j)=>r[i+j]+=x*y));return r};
+const pcomp=(f,g)=>{let r=[0],p=[1];f.forEach(c=>{const n=Math.max(r.length,p.length);r=Array.from({length:n},(_,i)=>(r[i]||0)+c*(p[i]||0));p=pmul(p,g)});return r};
+const pval=(f,x)=>f.reduce((s,c,i)=>s+c*x**i,0);
+const pstr=f=>poly(f.map((c,i)=>[c,i===0?'':i===1?'x':'x^'+i]).reverse());
+const num4=n=>String(+n.toFixed(3)).replace('-','−');
+/* ماشین تابع: توپ از قیف وارد و از لوله خارج می‌شود */
+const machine=(x0,label,col)=>`<polygon points="${x0+24},18 ${x0+104},18 ${x0+78},56 ${x0+50},56" fill="${COL[2]}" fill-opacity=".55" stroke="${COL[2]}" stroke-width="2"/><rect x="${x0}" y="56" width="128" height="84" rx="16" fill="${col}" fill-opacity=".3" stroke="${col}" stroke-width="3"/><rect x="${x0+128}" y="100" width="34" height="20" fill="${col}" fill-opacity=".5"/>`+txt(x0+64,104,label,17);
+const ball=(x,y,t,col)=>`<circle cx="${x}" cy="${y}" r="19" fill="${col}"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" style="fill:#fff">${t}</text>`;
+const al=s=>X(s).replace(/<i>(.)<\/i>/g,'<tspan class="al">$1</tspan>').replace(/<sup>(\d)<\/sup>/g,(m,d)=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+/* حرکت چند مرحله‌ای؛ با بستن صفحه متوقف می‌شود */
+const animator=(draw)=>{let raf=0;S.clean.push(()=>cancelAnimationFrame(raf));return{stop:()=>cancelAnimationFrame(raf),play:ms=>{cancelAnimationFrame(raf);let st=null;const f=now=>{if(st===null)st=now;const k=Math.min(1,(now-st)/ms);draw(k);if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}}};
+
+/* ========== 16. تابع ========== */
+reg({id:'func',chT:CH5,c:'#b5651d',ic:'f(x)',t:B('تابع‌ها','Functions'),
+ d:B('تابع مثل یک ماشین است: ورودی می‌گیرد، طبق یک قاعده روی آن کار می‌کند و برای هر ورودی دقیقاً یک خروجی می‌دهد.','A function is like a machine: it takes an input, applies a rule, and gives exactly one output for each input.'),
+ f:[B(`${M('f(x)')} یعنی خروجیِ تابع ${M('f')} برای ورودی ${M('x')}.`,`${M('f(x)')} means the output of function ${M('f')} for input ${M('x')}.`),
+  B(`${M('f(x)')} ضربِ ${M('f')} در ${M('x')} نیست.`,`${M('f(x)')} is not ${M('f')} times ${M('x')}.`),
+  B('برای محاسبه، ورودی را جای همهٔ xها بگذارید.','To evaluate, put the input in place of every x.')],
+ run(v){
+  const OPS=['+','−','×','÷','^'];
+  /* کادر عدد: هر عددی قابل تایپ است؛ دکمهٔ ± برای گوشی‌هایی که کلید منها ندارند */
+  const nf_=(id,val,label,w=96)=>`<input id="${id}" type="text" inputmode="decimal" value="${val}" style="width:${w}px;min-width:0" aria-label="${label}"><button type="button" class="tb pm" aria-label="±">±</button>`;
+  const read=(c,id)=>{const s=toLD(q(c,'#'+id).value).replace(/[−–]/g,'-').replace(/[،,]/g,'.').trim();return /^-?(\d+(\.\d*)?|\.\d+)$/.test(s)&&Math.abs(+s)<=1e6?+s:null};
+  const fmt=n=>String(+n.toFixed(4)).replace('-','−');
+  const sel=(id,none,label)=>`<select id="${id}" aria-label="${label}" style="width:92px">${none?`<option value="">${T_('هیچ','none')}</option>`:''}${OPS.map(o=>`<option value="${o}">${o==='^'?T_('به توان','power'):o}</option>`).join('')}</select>`;
+  const c=card(v,B('ماشین تابع خودت را بساز','Build your own function machine'),`<p>${T_('عددهای قاعده و ورودی را خودتان بنویسید، یا یکی از نمونه‌ها را انتخاب کنید و بعد تغییرش دهید.','Type your own rule numbers and input, or pick an example and then change it.')}</p><div class="chips" id="ex"></div>
+   <div class="row"><label>${T_('گام ۱','Step 1')}</label><span class="fin al">${sel('o1',false,'step 1')}${nf_('n1',5,'n1')}</span></div>
+   <div class="row"><label>${T_('گام ۲','Step 2')}</label><span class="fin al">${sel('o2',true,'step 2')}${nf_('n2',2,'n2')}</span></div>
+   <div class="row"><label for="x">${T_('ورودی','Input')}</label><span class="fin">${nf_('x',6,'x')}</span><button class="btn" id="go">${T_('▶ وارد ماشین کن','▶ Feed it in')}</button></div>
+   <div id="s"></div><div class="ln al" id="r"></div><div class="ln al" id="o"></div><div class="note" id="t"></div>
+   <div class="scroll"><table class="tbl" id="tb"></table></div><div class="row" style="justify-content:center"><button class="btn alt" id="cl">${T_('پاک کردن جدول','Clear the table')}</button></div>`);
+  /* از دو گام، فرمول و محاسبهٔ عددی می‌سازد */
+  const build_=(x)=>{const steps=[];for(const i of [1,2]){const o=q(c,'#o'+i).value;if(!o)continue;const n=read(c,'n'+i);
+     if(n===null)return{err:T_(`در گام ${i} یک عدد بنویسید (حداکثر یک میلیون).`,`Enter a number in step ${i} (up to one million).`)};
+     if(o==='÷'&&n===0)return{err:T_('تقسیم بر صفر ممکن نیست.','You cannot divide by zero.')};
+     if(o==='^'&&!(Number.isInteger(n)&&n>=0&&n<=10))return{err:T_('توان باید عدد صحیح از ۰ تا ۱۰ باشد.','The power must be a whole number from 0 to 10.')};
+     steps.push([o,n])}
+   let ex='x',y=x,sub=x===null?'':par(+x);
+   for(const[o,n]of steps){const p=n<0?`(${n})`:`${n}`,wrap=s=>/^(\d+(\.\d+)?x?|x|\(-?[\d.]+\))$/.test(s)?s:`(${s})`;
+    if(o==='+'){ex=`${ex} + ${p}`;sub=`${sub} + ${p}`;if(x!==null)y+=n}
+    else if(o==='−'){ex=`${ex} - ${p}`;sub=`${sub} - ${p}`;if(x!==null)y-=n}
+    else if(o==='×'){ex=ex==='x'?`${n}x`:`${n}(${ex})`;sub=`${p} × ${wrap(sub)}`;if(x!==null)y*=n}
+    else if(o==='÷'){ex=`${wrap(ex)} / ${p}`;sub=`${wrap(sub)} ÷ ${p}`;if(x!==null)y/=n}
+    else{ex=`${wrap(ex)}^${n}`;sub=`${wrap(sub)}^${n}`;if(x!==null)y=y**n}
+    }
+   return{ex,sub,y,steps}};
+  const history=[];
+  const table=()=>{q(c,'#tb').innerHTML=history.length?`<tr><th>${M('x')}</th><th>${T_('قاعده','Rule')}</th><th>${M('f(x)')}</th></tr>`+history.map(h=>`<tr><td class="math al">${fmt(h.x)}</td><td class="math al">${X(h.ex.replace(' / ',' ÷ '))}</td><td class="math al">${fmt(h.y)}</td></tr>`).join(''):''};
+  let R_=null;
+  const frame=k=>{if(!R_){q(c,'#s').innerHTML='';return}const{x,y,ex}=R_,label=al(ex.replace(' / ',' ÷ ')),short=n=>{const s=fmt(n);return s.length>6?'…':s};
+   let s=machine(190,'',COL[1])+`<text x="254" y="104" text-anchor="middle" font-size="${label.replace(/<[^>]+>/g,'').length>12?12:17}" font-weight="700">${label}</text>`;
+   if(k<.4)s+=ball(254,-4+k/.4*66,short(x),COL[0]);else if(k>.6){const p=(k-.6)/.4;s+=ball(340+p*110,110,short(y),COL[3])}else s+=txt(254,132,'⚙ ⚙',18);
+   q(c,'#s').innerHTML=svg(520,176,`<g transform="translate(0 24)">${s}</g>`,560)};
+  const an=animator(frame);
+  const draw=()=>{an.stop();const x=read(c,'x'),r=build_(x===null?null:x);R_=null;
+   const fail=m=>{frame(0);q(c,'#o').innerHTML='';q(c,'#t').innerHTML=`<span class="bad">${m}</span>`;q(c,'#go').disabled=true};
+   if(r.err){q(c,'#r').innerHTML='';return fail(r.err)}
+   q(c,'#r').innerHTML=H(`<i>f</i>(<i>x</i>) = ${X(r.ex.replace(' / ',' ÷ '))}`);
+   if(x===null)return fail(T_('برای ورودی یک عدد بنویسید (حداکثر یک میلیون).','Enter a number for the input (up to one million).'));
+   if(!Number.isFinite(r.y)||Math.abs(r.y)>1e12)return fail(T_('خروجی خیلی بزرگ است؛ عددهای کوچک‌تری امتحان کنید.','The output is too big; try smaller numbers.'));
+   R_={x,y:r.y,ex:r.ex};q(c,'#go').disabled=false;frame(1);
+   eqs(q(c,'#o'),[`<i>f</i>(${fmt(x)})`,X(r.sub),fmt(r.y)]);
+   q(c,'#t').innerHTML=r.steps.length===2?(()=>{const[[o1,a],[o2,b]]=r.steps,m=o1==='+'?x+a:o1==='−'?x-a:o1==='×'?x*a:o1==='÷'?x/a:x**a,op=o=>o==='^'?T_('به توان','to the power'):o,pn=n=>n<0?`(${fmt(n)})`:fmt(n);return`${T_('گام ۱: ','Step 1: ')}${H(`${pn(x)} ${op(o1)} ${pn(a)} = ${fmt(m)}`)}<br>${T_('گام ۲: ','Step 2: ')}${H(`${pn(m)} ${op(o2)} ${pn(b)} = ${fmt(r.y)}`)}`})():T_('قاعده یک گام دارد.','The rule has one step.')};
+  const record=()=>{if(!R_)return;const last=history[history.length-1];if(!last||last.x!==R_.x||last.ex!==R_.ex){history.push({...R_});if(history.length>8)history.shift()}table()};
+  const feed=()=>{draw();if(!R_)return;record();an.play(1800);sparkEl(q(c,'#go'))};
+  const set=z=>{const[a,b]=z.st;q(c,'#o1').value=a[0];q(c,'#n1').value=a[1];q(c,'#o2').value=b?b[0]:'';if(b)q(c,'#n2').value=b[1];draw();if(R_)an.play(1800)};
+  chips(c,'#ex',[{l:'x + 5',st:[['+',5]]},{l:'3x - 1',st:[['×',3],['−',1]]},{l:'x^2',st:[['^',2]]},{l:'(x + 2) / 4',st:[['+',2],['÷',4]]}],set);
+  c.querySelectorAll('input,select').forEach(i=>i.oninput=()=>{q(c,'#ex').querySelectorAll('.chip').forEach(z=>z.classList.remove('on'));draw()});
+  q(c,'#n2').oninput=()=>{if(!q(c,'#o2').value)q(c,'#o2').value='+';q(c,'#ex').querySelectorAll('.chip').forEach(z=>z.classList.remove('on'));draw()};
+  ['x','n1','n2'].forEach(i=>q(c,'#'+i).onkeydown=e=>{if(e.key==='Enter')feed()});
+  q(c,'#go').onclick=feed;q(c,'#cl').onclick=()=>{history.length=0;table()};
+  q(c,'#ex').children[0].classList.add('on');q(c,'#o2').value='';draw();
+
+  const g=card(v,B('معمای ماشین','Mystery machine'),`<p>${T_('هر ورودی که دوست دارید بنویسید، خروجی را ببینید و قاعده را حدس بزنید.','Type any input, watch the output and guess the rule.')}</p><div class="row"><label for="x">${T_('ورودی','Input')}</label><span class="fin">${nf_('x',1,'x')}</span><button class="btn alt" id="nw">${T_('ماشین تازه','New machine')}</button></div><div class="ln al" id="o"></div>
+   <div class="row" style="justify-content:center"><div class="chips" id="op"></div></div>
+   <p>${T_('یا ضریب و عدد ثابت را خودتان بنویسید:','Or type the coefficient and the constant yourself:')}</p><div class="row" style="justify-content:center"><span class="fin al"><i>f(x) =</i>${nf_('a','','a',64)}<i>x</i><span>+</span>${nf_('b','','b',64)}</span><button class="btn" id="ck">${T_('بررسی','Check')}</button></div><div class="note" id="t"></div>`);
+  let a=2,b=3;
+  const out=()=>{const x=read(g,'x');q(g,'#o').innerHTML=x===null?`<span class="bad">${T_('یک عدد بنویسید.','Enter a number.')}</span>`:H(fmt(x))+'<span>→</span><b>'+T_('؟','?')+'</b><span>→</span>'+H(fmt(a*x+b))};
+  const judge_=(ga,gb)=>{q(g,'#t').innerHTML=ga===a&&gb===b?`<span class="ok">✓ ${T_('درست!','Correct!')}</span> ${M(`f(x) = ${lin(a,b)}`)}`:`<span class="bad">✗ ${T_('ورودی‌های دیگری را امتحان کنید. ورودی‌های ۰ و ۱ خیلی کمک می‌کنند.','Try other inputs. The inputs 0 and 1 help a lot.')}</span>`};
+  const nw=()=>{a=R(2,9);b=nz(9);const set_=new Map([[lin(a,b),[a,b]],[lin(a,-b),[a,-b]],[lin(a+1,b),[a+1,b]],[lin(a-1,b+1),[a-1,b+1]]]);
+   chips(g,'#op',shuf([...set_]).map(([l,p])=>({l,p})),z=>judge_(...z.p));q(g,'#a').value='';q(g,'#b').value='';q(g,'#t').textContent='';out()};
+  q(g,'#x').oninput=out;q(g,'#nw').onclick=nw;
+  q(g,'#ck').onclick=()=>{const ga=read(g,'a'),gb=read(g,'b');if(ga===null||gb===null){q(g,'#t').textContent=T_('هر دو کادر را با عدد پر کنید.','Fill both boxes with numbers.');return}judge_(ga,gb)};
+  nw()}});
+
+/* ========== 17. تابع وارون ========== */
+reg({id:'inverse',chT:CH5,c:'#c2527a',ic:'f⁻¹',t:B('تابع‌های وارون','Inverse functions'),
+ d:B('تابع وارون کارِ تابع را برعکس می‌کند: خروجی را می‌گیرد و ورودی اول را پس می‌دهد.','An inverse function reverses the original: give it the output and it returns the starting input.'),
+ f:[B(`وارونِ ${M('f')} را ${H('<i>f</i><sup>−1</sup>')} می‌نویسند؛ این «یک تقسیم بر f» نیست.`,`The inverse of ${M('f')} is written ${H('<i>f</i><sup>−1</sup>')}; it does not mean 1 divided by f.`),
+  B('برای یافتن آن، جای x و y را عوض کنید و دوباره y را تنها کنید.','To find it, swap x and y, then make y the subject again.'),
+  B(`تابع فقط وقتی وارون دارد که دو ورودی مختلف یک خروجی ندهند؛ ${M('x^2')} روی همهٔ عددها وارون ندارد.`,`A function has an inverse only if different inputs never give the same output; ${M('x^2')} on all numbers has none.`)],
+ run(v){
+  const EX=[{l:'(x + 2) / 4',inv:'4x - 2',f:x=>(x+2)/4,g:y=>4*y-2,st:['y = (x + 2) / 4','x = (y + 2) / 4','4x = y + 2','y = 4x - 2']},
+   {l:'x + 5',inv:'x - 5',f:x=>x+5,g:y=>y-5,st:['y = x + 5','x = y + 5','x - 5 = y','y = x - 5']},
+   {l:'2x - 3',inv:'(x + 3) / 2',f:x=>2*x-3,g:y=>(y+3)/2,st:['y = 2x - 3','x = 2y - 3','x + 3 = 2y','y = (x + 3) / 2']}];
+  const eq=s=>s.replace(' / ',' ÷ ');let e=EX[0];
+  const c=card(v,B('رفت و برگشت','There and back'),`<div class="chips" id="ex"></div><div class="row">${sl('x',T_('ورودی','Input'),-10,10,2)}<button class="btn" id="go">${T_('▶ پخش','▶ Play')}</button></div><div id="s"></div><div class="ln al" id="o"></div>`);
+  const frame=k=>{const x=N(c,'x'),y=e.f(x);let s=machine(120,al(eq(e.l)),COL[1])+machine(390,al(eq(e.inv)),COL[4])+txt(184,164,I('f'))+txt(454,164,`${I('f')}⁻¹`);
+   const b=k<.25?[184,-4+k/.25*66,x,COL[0]]:k<.4?null:k<.6?[280+(k-.4)/.2*174,110-Math.sin((k-.4)/.2*Math.PI)*70-(k-.4)/.2*96,y,COL[3]]:k<.75?null:[560+(k-.75)/.25*50,110,x,COL[0]];
+   if(b)s+=ball(b[0],b[1],num4(b[2]),b[3]);q(c,'#s').innerHTML=svg(640,200,`<g transform="translate(0 26)">${s}</g>`)};
+  const an=animator(frame);
+  const draw=()=>{an.stop();show(c,'x');const x=N(c,'x'),y=e.f(x);frame(1);q(c,'#o').innerHTML=H(`<i>f</i>(${x}) = ${num4(y)}`)+'<span>،</span>'+H(`<i>f</i><sup>−1</sup>(${num4(y)}) = ${num4(e.g(y))}`)};
+  q(c,'#go').onclick=()=>{an.play(3600);sparkEl(q(c,'#go'))};
+  const g=card(v,B('چطور وارون را پیدا کنیم','How to find the inverse'),`<div id="st"></div><ol class="steps" id="l"></ol><div id="gr"></div><p class="hint">${T_('نمودار تابع و وارونش نسبت به خط y = x آینهٔ هم‌اند.','The graphs of a function and its inverse mirror each other in the line y = x.')}</p>`);
+  let A_=[];const st=stepper(q(g,'#st'),i=>stepsL(q(g,'#l'),A_,i));
+  const info=()=>{A_=[T_('خروجی را y بنامید: ','Call the output y: ')+M(eq(e.st[0])),T_('جای x و y را عوض کنید: ','Swap x and y: ')+M(eq(e.st[1])),T_('عمل‌ها را برعکس کنید: ','Undo the operations: ')+M(eq(e.st[2])),T_('نتیجه: ','Result: ')+H(`<i>f</i><sup>−1</sup>(<i>x</i>) = ${X(eq(e.inv))}`)];st.set(4,1);
+   const P=(x,y)=>`${150+x*13},${150-y*13}`,line=(f,col)=>`<polyline points="${Array.from({length:201},(_,i)=>-10+i/10).filter(x=>Math.abs(f(x))<=10.5).map(x=>P(x,f(x))).join(' ')}" fill="none" stroke="${col}" stroke-width="3"/>`;
+   q(g,'#gr').innerHTML=svg(300,300,`<line x1="10" y1="150" x2="290" y2="150" stroke="var(--ink)" opacity=".35"/><line x1="150" y1="10" x2="150" y2="290" stroke="var(--ink)" opacity=".35"/><line x1="20" y1="280" x2="280" y2="20" stroke="var(--ink)" stroke-dasharray="6 5" opacity=".6"/>`+line(e.f,COL[1])+line(e.g,COL[4])+txt(282,140,I('x'))+txt(164,20,I('y')),340)};
+  chips(c,'#ex',EX,z=>{e=z;draw();info();an.play(3600)});q(c,'#ex').children[0].classList.add('on');wire(c,draw);info();
+  const h=card(v,B('چرا x² وارون ندارد؟','Why does x² have no inverse?'),`<div class="row">${sl('x',M('x')+' =',1,9,3)}</div><div class="ln al" id="o"></div><p>${T_('خروجی یکی است، پس ماشینِ برعکس نمی‌داند کدام ورودی را برگرداند. اگر ورودی را فقط صفر و مثبت بگیریم، وارونش ریشهٔ دوم است.','The output is the same, so a reversed machine cannot know which input to return. If inputs are limited to zero and above, the inverse is the square root.')}</p>`);
+  wire(h,()=>{show(h,'x');const x=N(h,'x');q(h,'#o').innerHTML=M(`(${x})^2 = ${x*x}`)+'<span>،</span>'+M(`(-${x})^2 = ${x*x}`)})}});
+
+/* ========== 18. تابع مرکب ========== */
+reg({id:'compose',chT:CH5,c:'#e0405a',ic:'fg',t:B('تابع‌های مرکب','Composite functions'),
+ d:B('وقتی خروجی یک تابع را ورودی تابع دیگری کنیم، تابع مرکب ساخته می‌شود.','Feeding the output of one function into another makes a composite function.'),
+ f:[B(`در ${M('fg(x)')} <b>اول g</b> و بعد ${M('f')} اثر می‌کند.`,`In ${M('fg(x)')}, <b>g acts first</b>, then ${M('f')}.`),
+  B(`یعنی ${M('fg(x) = f(g(x))')}؛ این ضرب دو تابع نیست.`,`That is ${M('fg(x) = f(g(x))')}; it is not the two functions multiplied.`),
+  B(`معمولاً ${M('fg(x)')} و ${M('gf(x)')} برابر نیستند.`,`Usually ${M('fg(x)')} and ${M('gf(x)')} are not equal.`)],
+ run(v){
+  const L=[[0,0,1],[1,1],[0,2],[-3,1],[2,3]];
+  const opts=sel=>L.map((f,i)=>`<option value="${i}"${i===sel?' selected':''}>${pstr(f).replace('^2','²')}</option>`).join('');
+  const c=card(v,B('دو ماشین پشت سر هم','Two machines in a row'),`<div class="row" style="justify-content:center"><span class="fin al"><i>f(x) =</i><select id="f">${opts(0)}</select></span><span class="fin al"><i>g(x) =</i><select id="g">${opts(1)}</select></span></div><div class="row">${sl('x',T_('ورودی','Input'),-5,8,2)}<div class="chips" id="or"><button class="chip on" data-o="fg">fg</button><button class="chip" data-o="gf">gf</button></div><button class="btn" id="go">${T_('▶ پخش','▶ Play')}</button></div><div id="s"></div><ol class="steps" id="l"></ol><div class="note" id="t"></div>`);
+  let o='fg';const parts=()=>{const f=L[N(c,'f')],g=L[N(c,'g')];return o==='fg'?{a:g,b:f,an:'g',bn:'f'}:{a:f,b:g,an:'f',bn:'g'}};
+  const frame=k=>{const{a,b,an,bn}=parts(),x=N(c,'x'),m=pval(a,x),y=pval(b,m);let s=machine(90,al(pstr(a)),COL[1])+machine(360,al(pstr(b)),COL[4])+txt(154,164,I(an))+txt(424,164,I(bn));
+   const p=k<.2?[154,-4+k/.2*66,x,COL[0]]:k<.35?null:k<.6?[250+(k-.35)/.25*174,110-(k-.35)/.25*96-Math.sin((k-.35)/.25*Math.PI)*70,m,COL[2]]:k<.8?null:[530+(k-.8)/.2*70,110,y,COL[3]];
+   if(p)s+=ball(p[0],p[1],num4(p[2]),p[3]);q(c,'#s').innerHTML=svg(640,200,`<g transform="translate(0 26)">${s}</g>`)};
+  const anim=animator(frame);
+  const draw=()=>{anim.stop();show(c,'x');const{a,b,an,bn}=parts(),x=N(c,'x'),m=pval(a,x),f=L[N(c,'f')],g=L[N(c,'g')],fg=pstr(pcomp(f,g)),gf=pstr(pcomp(g,f));frame(1);
+   stepsL(q(c,'#l'),[T_('اول ','First ')+M(an)+': '+M(`${an}(${x}) = ${m}`),T_('بعد ','Then ')+M(bn)+': '+M(`${bn}(${m}) = ${pval(b,m)}`),T_('یک‌جا: ','All in one: ')+M(`${o}(x) = ${o==='fg'?fg:gf}`)]);
+   q(c,'#t').innerHTML=M(`fg(x) = ${fg}`)+'<br>'+M(`gf(x) = ${gf}`)+'<br>'+(fg===gf?T_('در این انتخاب دو ترتیب یکی شدند (استثنا).','With this choice the two orders happen to match.'):T_('ترتیب مهم است: این دو برابر نیستند.','Order matters: these two are not equal.'))};
+  c.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{o=b.dataset.o;c.querySelectorAll('[data-o]').forEach(z=>z.classList.toggle('on',z===b));draw();anim.play(3200)});
+  q(c,'#go').onclick=()=>{anim.play(3200);sparkEl(q(c,'#go'))};wire(c,draw)}});
+
+/* ========== آزمون فصل ۵ ========== */
+const C5=['terms','expr','subst','indices','expand','quadx','factorise','quadf','quadh','dsq','afrac','afadd','afmul','formula','rearr','func','inverse','compose'];
+reg({id:'quiz5',chT:CH5,c:'#2f6fe4',ic:'★',t:B('آزمون فصل ۵','Chapter 5 quiz'),
+ d:B('شش پرسش تصادفی از همهٔ مباحث جبر. سطح و زمان را انتخاب کنید؛ بعد از بررسی، راه‌حل اشتباه‌ها را ببینید.','Six random questions from the whole algebra chapter. Choose a level and an optional timer; after checking, review your mistakes.'),
+ run(v){window.__quiz(v,C5)}});
+
+/* ---------- تمرین کوتاه ---------- */
+/* گزینه‌های HTML آماده (برای کسرها) */
+const mch=(qq,right,wrong,sol)=>{const w=[...new Set(wrong)].filter(x=>x!==right).slice(0,3),all=shuf([right,...w]);return{q:qq,opts:all.map(H),ans:all.indexOf(right),show:H(right),sol}};
+PR.afrac=[L=>{const k=R(2,4),a=R(2,7),m=R(2,4)+(L>1?1:0),n=R(1,m-1);let b;do{b=R(2,7)}while(gg(a,b)>1);const p=e=>e>1?'x^'+e:'x',s=FR(coef(k*a,p(m)),coef(k*b,p(n)));
+  return mch(B(`ساده کنید: ${H(s)}`,`Simplify ${H(s)}`),FR(coef(a,p(m-n)),String(b)),[FR(coef(a,p(m+n)),String(b)),FR(String(a),coef(b,p(m-n))),FR(coef(k*a,p(m-n)),String(b)),FR(coef(a,p(m)),String(b))],[B(`عدد ${k} و ${p(n)===`x`?'x':'توان‌های مشترک x'} را ساده کنید.`,`Cancel the ${k} and the shared x’s.`)])},
+ L=>{const r=nz(L+3);let s,t;do{s=nz(L+3)}while(s===r);do{t=nz(L+3)}while(t===r||t===s);const h=FR(quad(1,r+s,r*s),quad(1,r+t,r*t));
+  return mch(B(`ساده کنید: ${H(h)}`,`Simplify ${H(h)}`),FR(lin(1,s),lin(1,t)),[FR(lin(1,t),lin(1,s)),FR(lin(1,-s),lin(1,-t)),FR(lin(1,r),lin(1,t)),FR(lin(1,s),lin(1,r))],[M(`${br(1,r)}${br(1,s)}`)+' ÷ '+M(`${br(1,r)}${br(1,t)}`),B('عامل مشترک را خط بزنید.','Cancel the shared factor.')])}];
+PR.afadd=[L=>{const a=R(1,L+4),b=R(1,L+4),k=R(2,L+3),n=a*k+b,g=gg(n,k),s=FR(String(a),'x')+' + '+FR(String(b),`${k}x`);
+  return mch(B(`حاصل: ${H(s)}`,`Work out ${H(s)}`),FR(String(n/g),coef(k/g,'x')),[FR(String(a+b),`${k+1}x`),FR(String(a+b),`${k}x`),FR(String(n+1),`${k}x`),FR(String(a*k+b*k),`${k}x`),FR(String(n),`${k*k}x`)],[B('مخرج مشترک بسازید.','Make a common denominator.'),H(`${FR(String(a*k),`${k}x`)} + ${FR(String(b),`${k}x`)} = ${FR(String(n),`${k}x`)}`)])},
+ L=>{const a=R(2,L+5),p=R(1,L+3),b=R(1,a-1),s=FR(String(a),'x')+' − '+FR(String(b),`x + ${p}`),den=`x(x + ${p})`;
+  return mch(B(`حاصل: ${H(s)}`,`Work out ${H(s)}`),FR(lin(a-b,a*p),den),[FR(lin(a-b,-a*p),den),FR(lin(a-b,p),den),FR(lin(a+b,a*p),den),FR(String(a-b),p===0?'x':den)],[H(`${FR(`${a}(x + ${p})`,den)} − ${FR(`${b}x`,den)}`),H(`= ${FR(lin(a-b,a*p),den)}`)])}];
+PR.afmul=[L=>{const p=R(1,L+4),Q=R(2,L+4),r=R(1,L+4),s=R(2,L+4),n=p*r,d=Q*s,g=gg(n,d),h=FR(coef(p,'a'),String(Q))+' × '+FR(coef(r,'a'),coef(s,'b'));
+  return mch(B(`حاصل: ${H(h)}`,`Work out ${H(h)}`),FR(coef(n/g,'a^2'),coef(d/g,'b')),[FR(coef(n/g,'a'),coef(d/g,'b')),FR(coef(n/g,'a^2'),coef(d/g+1,'b')),FR(coef(d/g,'b'),coef(n/g,'a^2')),FR(coef(n/g+1,'a^2'),coef(d/g,'b'))],[B('صورت در صورت، مخرج در مخرج، بعد ساده کنید.','Top × top, bottom × bottom, then simplify.'),H(FR(coef(n,'a^2'),coef(d,'b')))])},
+ L=>{const k=R(2,L+4),m=R(2,L+3),h=FR('a',String(k))+' ÷ '+FR('a',coef(m*k,'b'));return mch(B(`حاصل: ${H(h)}`,`Work out ${H(h)}`),X(coef(m,'b')),[X(coef(m*k,'b')),FR('b',String(m)),X(coef(m,'a^2b')),FR('a^2',coef(m*k*k,'b'))],[B('کسر دوم را وارونه کنید.','Flip the second fraction.'),H(`${FR('a',String(k))} × ${FR(coef(m*k,'b'),'a')} = ${X(coef(m,'b'))}`)])}];
+PR.formula=[L=>{const a=2*R(2,L*5),b=2*R(2,L*5),h=R(2,L*6);return num(B(`در ${M('A = (a + b) h / 2')} با ${M(`a = ${a}`)}، ${M(`b = ${b}`)} و ${M(`h = ${h}`)}، ${M('A')} چند است؟`,`In ${M('A = (a + b) h / 2')} with ${M(`a = ${a}`)}, ${M(`b = ${b}`)}, ${M(`h = ${h}`)}, find ${M('A')}.`),(a+b)*h/2,[M(`(${a} + ${b}) × ${h} ÷ 2 = ${(a+b)*h/2}`)])},
+ L=>{const u=R(0,20),a=R(2,L+4),t=R(2,L*4);return num(B(`در ${M('v = u + at')} با ${M(`u = ${u}`)}، ${M(`a = ${a}`)} و ${M(`t = ${t}`)}، ${M('v')} چند است؟`,`In ${M('v = u + at')} with ${M(`u = ${u}`)}, ${M(`a = ${a}`)}, ${M(`t = ${t}`)}, find ${M('v')}.`),u+a*t,[M(`v = ${u} + ${a} × ${t} = ${u+a*t}`)])}];
+PR.rearr=[L=>{const a=R(2,L+4),b=R(1,L*5),s=`y = ${a}x + ${b}`,f=(n,d)=>`<i>x</i> = ${FR(n,d)}`;
+  return mch(B(`${M('x')} را موضوع فرمول کنید: ${M(s)}`,`Make ${M('x')} the subject: ${M(s)}`),f(`y - ${b}`,String(a)),[f(`y + ${b}`,String(a)),f(`y - ${a}`,String(b)),f(`${a}`,`y - ${b}`),f(`y - ${b}`,String(a+1))],[B(`اول ${b} را از دو طرف کم کنید، بعد بر ${a} تقسیم کنید.`,`Subtract ${b} from both sides, then divide by ${a}.`)])},
+ L=>{const C=5*R(-2,L*6),f=1.8*C+32;return num(B(`${M(`F = ${f}`)} چند درجهٔ سلسیوس است؟ ${M('F = 1.8C + 32')}`,`What is ${M(`F = ${f}`)} in Celsius? ${M('F = 1.8C + 32')}`),C,[M(`C = (${f} - 32) ÷ 1.8 = ${C}`)])}];
+PR.func=[L=>{const a=R(2,L+3),b=nz(L*4),x=L===1?R(1,9):nz(9);return num(B(`اگر ${M(`f(x) = ${lin(a,b)}`)}، ${M(`f(${x})`)} چند است؟`,`If ${M(`f(x) = ${lin(a,b)}`)}, what is ${M(`f(${x})`)}?`),a*x+b,[M(`${a} × ${par(x)} ${b<0?'-':'+'} ${Math.abs(b)} = ${a*x+b}`)])},
+ L=>{const a=R(2,L+4),b=R(1,9),x=nz(L+5);return num(B(`اگر ${M(`f(x) = ${lin(a,b)}`)} و ${M(`f(x) = ${a*x+b}`)}، ${M('x')} چند است؟`,`If ${M(`f(x) = ${lin(a,b)}`)} and ${M(`f(x) = ${a*x+b}`)}, find ${M('x')}.`),x,[M(`x = (${a*x+b} - ${b}) ÷ ${a} = ${x}`)])}];
+PR.inverse=[L=>{const a=R(2,L+4),b=R(1,L*4),s=`f(x) = ${lin(a,-b)}`,f=(n,d)=>FR(n,d);
+  return mch(B(`وارونِ ${M(s)} کدام است؟`,`Which is the inverse of ${M(s)}?`),f(`x + ${b}`,String(a)),[f(`x - ${b}`,String(a)),f('1',lin(a,-b)),X(lin(a,b)),f(`x + ${a}`,String(b+1))],[B('x و y را عوض کنید و y را تنها کنید.','Swap x and y, then make y the subject.'),H(`<i>f</i><sup>−1</sup>(<i>x</i>) = ${f(`x + ${b}`,String(a))}`)])},
+ L=>{const a=R(2,L+4),b=nz(L*4),x=nz(8);return num(B(`اگر ${M(`f(x) = ${lin(a,b)}`)}، ${H(`<i>f</i><sup>−1</sup>(${a*x+b})`)} چند است؟`,`If ${M(`f(x) = ${lin(a,b)}`)}, what is ${H(`<i>f</i><sup>−1</sup>(${a*x+b})`)}?`),x,[B('ببینید کدام ورودی این خروجی را می‌دهد.','Find which input gives that output.'),M(`${lin(a,b)} = ${a*x+b}`),M(`x = ${x}`)])}];
+PR.compose=[L=>{const a=R(1,L*3),x=L===3?nz(5):R(1,6),k=R(2,4);return num(B(`اگر ${M(`f(x) = ${lin(k,0)}`)} و ${M(`g(x) = x + ${a}`)}، ${M(`fg(${x})`)} چند است؟`,`If ${M(`f(x) = ${lin(k,0)}`)} and ${M(`g(x) = x + ${a}`)}, what is ${M(`fg(${x})`)}?`),k*(x+a),[B('اول g، بعد f.','g first, then f.'),M(`g(${x}) = ${x+a}`),M(`f(${x+a}) = ${k*(x+a)}`)])},
+ L=>{const a=R(1,L+4);return mc(B(`اگر ${M('f(x) = x^2')} و ${M(`g(x) = x + ${a}`)}، ${M('fg(x)')} کدام است؟`,`If ${M('f(x) = x^2')} and ${M(`g(x) = x + ${a}`)}, what is ${M('fg(x)')}?`),quad(1,2*a,a*a),[quad(1,0,a),quad(1,0,a*a),quad(1,a,a*a),quad(1,2*a,a)],[M(`fg(x) = (x + ${a})^2 = ${quad(1,2*a,a*a)}`)])}];
+
+/* ---------- اشتباه‌های رایج ---------- */
+Object.assign(MS,{
+ afrac:mist(B(`«${H(FR('x + 6','x + 2')+' = '+FR('6','2'))}»`,`“${H(FR('x + 6','x + 2')+' = '+FR('6','2'))}”`),B(`${M('x')} اینجا جمع شده است، نه ضرب؛ پس ساده نمی‌شود.`,`Here ${M('x')} is added, not multiplied, so it cannot be cancelled.`)),
+ afadd:mist(B(`«${H(FR('1','x')+' + '+FR('2','y')+' = '+FR('3','x + y'))}»`,`“${H(FR('1','x')+' + '+FR('2','y')+' = '+FR('3','x + y'))}”`),B(`اول مخرج مشترک: ${H(FR('y + 2x','xy'))}`,`Common denominator first: ${H(FR('y + 2x','xy'))}`)),
+ afmul:mist(B('وارونه‌کردن کسر اول در تقسیم.','Flipping the first fraction when dividing.'),B('فقط کسر <b>دوم</b> (مقسوم‌علیه) وارونه می‌شود.','Only the <b>second</b> fraction (the divisor) is flipped.')),
+ formula:mist(B(`«در ${M('C = 2πr')} قطر را جای ${M('r')} بگذاریم.»`,`“Put the diameter in place of ${M('r')} in ${M('C = 2πr')}.”`),B(`${M('r')} شعاع است، یعنی نصف قطر.`,`${M('r')} is the radius, half the diameter.`)),
+ rearr:mist(B(`«${M('y = 3x + 6')} ← ${M('x = y / 3 - 6')}»`,`“${M('y = 3x + 6')} → ${M('x = y / 3 - 6')}”`),B(`اول ۶ را کم کنید: ${H('<i>x</i> = '+FR('y - 6','3'))}`,`Subtract 6 first: ${H('<i>x</i> = '+FR('y - 6','3'))}`)),
+ func:mist(B(`«${M('f(3)')} یعنی ${M('f × 3')}»`,`“${M('f(3)')} means ${M('f × 3')}”`),B(`یعنی عدد ۳ را وارد تابع ${M('f')} کنید.`,`It means put 3 into the function ${M('f')}.`)),
+ inverse:mist(B(`«${H('<i>f</i><sup>−1</sup>(<i>x</i>) = '+FR('1','f(x)'))}»`,`“${H('<i>f</i><sup>−1</sup>(<i>x</i>) = '+FR('1','f(x)'))}”`),B('۱− در اینجا توان نیست؛ نشانهٔ «تابع برعکس» است.','Here −1 is not a power; it marks the reverse function.')),
+ compose:mist(B(`«در ${M('fg(x)')} اول ${M('f')} اثر می‌کند.»`,`“In ${M('fg(x)')}, ${M('f')} acts first.”`),B(`تابعِ چسبیده به ${M('x')} اول است: اول ${M('g')}.`,`The function next to ${M('x')} goes first: ${M('g')}.`))});
+
+window.__GL.push(['کسر جبری','algebraic fraction','کسری که در آن حرف به کار رفته','a fraction containing letters'],['فرمول','formula','رابطه‌ای ثابت میان چند مقدار','a fixed rule linking quantities'],['موضوع فرمول','subject of the formula','حرفی که تنها در یک طرف است','the letter on its own on one side'],['تابع','function','قاعده‌ای که به هر ورودی یک خروجی می‌دهد','a rule giving one output for each input'],['تابع وارون','inverse function','تابعی که کار تابع اول را برعکس می‌کند','the function that undoes another'],['تابع مرکب','composite function','اجرای دو تابع پشت سر هم','one function followed by another']);
+}
+</script>
+<script>
 /* start */
 build();{const h=(location.hash||'').slice(1);go(MODS.some(m=>m.id===h)?h:MODS[0].id)}
+S.open.clear();build();
+addEventListener('pageshow',e=>{if(e.persisted){S.open.clear();build()}});
 </script>
 </body>
 </html>
